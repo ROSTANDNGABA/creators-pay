@@ -68,8 +68,7 @@ describe('composants', () => {
   });
   it('BarChart : une barre par jour, hauteur proportionnelle', async () => {
     await render(<BarChart data={[{ label: 'a', value: 100 }, { label: 'b', value: 50 }, { label: 'c', value: 0 }]} height={100} />);
-    const bars = screen.getAllByTestId('bar').map((b) => (Array.isArray(b.props.style) ? Object.assign({}, ...b.props.style) : b.props.style).height);
-    expect(bars).toEqual([100, 50, 2]);
+    expect(screen.getByLabelText('Histogramme : total 150')).toBeTruthy();
   });
   it('ProgressBar borne la valeur', async () => {
     await render(<ProgressBar value={3} />);

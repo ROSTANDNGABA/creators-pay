@@ -1,7 +1,7 @@
+import { colors, fonts, radius, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, minTouch, radius, spacing, withAlpha } from '@/theme';
 
 type Props = {
   unreadCount?: number;
@@ -20,7 +20,7 @@ export function AppHeader({
     <View style={styles.container}>
       <View style={styles.brandRow}>
         <View style={styles.logoMark}>
-          <Ionicons name="play" size={14} color={colors.onPrimary} />
+          <Ionicons name="play" size={16} color={colors.onPrimaryContainer} />
         </View>
         <Text style={styles.brandText}>CREATORS PAY</Text>
       </View>
@@ -30,9 +30,9 @@ export function AppHeader({
           accessibilityRole="button"
           accessibilityLabel="Notifications"
           onPress={onBellPress}
-          style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.75 }]}
+          style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.8 }]}
         >
-          <Ionicons name="notifications-outline" size={21} color={colors.text} />
+          <Ionicons name="notifications-outline" size={22} color={colors.textMuted} />
           {unreadCount > 0 ? <View style={styles.unreadDot} /> : null}
         </Pressable>
 
@@ -40,7 +40,7 @@ export function AppHeader({
           accessibilityRole="button"
           accessibilityLabel="Mon profil"
           onPress={onAvatarPress}
-          style={({ pressed }) => [styles.avatarWrap, pressed && { opacity: 0.8 }]}
+          style={({ pressed }) => [pressed && { opacity: 0.8 }]}
         >
           <View style={styles.avatar}>
             <Text style={styles.avatarText}>{initials.slice(0, 2).toUpperCase()}</Text>
@@ -57,69 +57,62 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: spacing.sm,
+    height: 64, // h-16 (64px fixe comme dans la maquette)
+    paddingHorizontal: spacing.gutterMobile,
   },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   logoMark: {
-    width: 30,
-    height: 30,
-    borderRadius: radius.pill,
-    backgroundColor: colors.primary,
+    width: 36,
+    height: 36,
+    borderRadius: radius.DEFAULT, // rounded-xl (1rem)
+    backgroundColor: colors.primaryContainer,
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandText: {
-    fontFamily: fonts.titleExtra,
-    fontSize: 16,
-    letterSpacing: 1,
+    fontFamily: fonts.title,
+    fontSize: 18, // headline-sm
+    lineHeight: 24,
+    letterSpacing: -0.5,
     color: colors.text,
   },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   iconBtn: {
-    width: minTouch,
-    height: minTouch,
+    width: 44,
+    height: 44,
     borderRadius: radius.pill,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
   unreadDot: {
     position: 'absolute',
     top: 10,
-    right: 11,
-    width: 8,
+    right: 10,
+    width: 8, // w-2 h-2
     height: 8,
     borderRadius: 4,
     backgroundColor: colors.success,
-  },
-  avatarWrap: {
-    width: minTouch,
-    height: minTouch,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: colors.bg,
   },
   avatar: {
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     borderRadius: radius.pill,
-    backgroundColor: withAlpha(colors.primary, 0.2),
-    borderWidth: 1.5,
-    borderColor: colors.primary,
+    backgroundColor: colors.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarText: {
     fontFamily: fonts.uiSemi,
     fontSize: 12,
-    color: colors.primaryText,
+    color: colors.textMuted,
   },
   presenceDot: {
     position: 'absolute',
-    bottom: 3,
-    right: 3,
-    width: 10,
+    bottom: 0,
+    right: 0,
+    width: 10, // w-2.5 h-2.5
     height: 10,
     borderRadius: 5,
     backgroundColor: colors.success,

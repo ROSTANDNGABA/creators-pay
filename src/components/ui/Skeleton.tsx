@@ -1,6 +1,6 @@
+import { colors } from '@/theme';
 import React, { useEffect, useState } from 'react';
 import { Animated, type DimensionValue } from 'react-native';
-import { colors } from '@/theme';
 
 export function Skeleton({ height = 16, width = '100%', radius = 12 }: { height?: number; width?: DimensionValue; radius?: number }) {
   const [o] = useState(() => new Animated.Value(0.4));
