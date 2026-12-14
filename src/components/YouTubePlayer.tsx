@@ -13,9 +13,21 @@ type YouTubePlayerProps = {
  * Sur web, affiche un fallback si la dépendance web manque.
  */
 export function YouTubePlayer({ videoId, height = 220 }: YouTubePlayerProps) {
-  // Charge le module natif une seule fois au montage
+  // Sur web, ne pas charger le module YouTube iframe du tout
+  if (Platform.OS === 'web') {
+    return (
+      <View style={[styles.fallback, { height }]} accessibilityLabel={`Vidéo YouTube ${videoId}`}>
+        <Text style={styles.fallbackText}>Vidéo YouTube</Text>
+        <Text style={styles.fallbackSubtext}>{videoId}</Text>
+        <Text style={styles.fallbackHint}>
+          Visionnez cette vidéo sur l&apos;app mobile
+        </Text>
+      </View>
+    );
+  }
+
+  // Charge le module natif une seule fois au montage (côté mobile uniquement)
   const YoutubePlayerNative = useMemo(() => {
-    if (Platform.OS === 'web') return null;
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       return require('react-native-youtube-iframe').default;
@@ -24,15 +36,10 @@ export function YouTubePlayer({ videoId, height = 220 }: YouTubePlayerProps) {
     }
   }, []);
 
-  if (Platform.OS === 'web' || !YoutubePlayerNative) {
-    // Fallback si dépendance web manque ou erreur de chargement
+  if (!YoutubePlayerNative) {
     return (
       <View style={[styles.fallback, { height }]} accessibilityLabel={`Vidéo YouTube ${videoId}`}>
-        <Text style={styles.fallbackText}>Vidéo YouTube</Text>
-        <Text style={styles.fallbackSubtext}>{videoId}</Text>
-        <Text style={styles.fallbackHint}>
-          Visionnez cette vidéo sur l&apos;app mobile ou installez react-native-web-webview
-        </Text>
+        <Text style={styles.fallbackText}>Lecteur vidéo indisponible</Text>
       </View>
     );
   }
