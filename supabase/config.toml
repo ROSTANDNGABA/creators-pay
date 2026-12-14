@@ -1,0 +1,17 @@
+# Configuration minimale pour `supabase start` / `supabase functions deploy`.
+project_id = "creators-pay"
+
+[functions.payment-webhook]
+verify_jwt = false          # appelé par le fournisseur ; authentifié par signature + re-vérification
+
+[functions.mock-confirm-payment]
+verify_jwt = false          # protégé par le secret MOCK_CONFIRM_SECRET et refusé si APP_ENV=production
+
+[functions.expire-subscriptions]
+verify_jwt = false          # protégé par CRON_SECRET
+
+[functions.initiate-payment]
+verify_jwt = true
+
+[functions.request-withdrawal]
+verify_jwt = true

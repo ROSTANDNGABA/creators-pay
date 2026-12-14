@@ -1,0 +1,3 @@
+# Supabase (valeurs publiques) - Project: vasjxvnvnwurelnradab
+EXPO_PUBLIC_SUPABASE_URL=https://vasjxvnvnwurelnradab.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_D3j59gbvJZTOta3n-uV4aw_Nd721iNf

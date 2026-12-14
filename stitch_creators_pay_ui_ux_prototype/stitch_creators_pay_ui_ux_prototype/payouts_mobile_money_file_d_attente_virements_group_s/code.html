@@ -1,0 +1,858 @@
+<!DOCTYPE html><html class="dark" lang="fr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-container": "#a36700", "on-background": "#e5e2e1", "on-secondary-fixed": "#002117", "secondary-fixed-dim": "#41deb0", "inverse-surface": "#e5e2e1", "inverse-on-surface": "#313030", "on-tertiary": "#472a00", "on-tertiary-fixed": "#2a1700", "on-primary": "#31009a", "surface-container-low": "#1c1b1b", "primary-container": "#7657f6", "on-secondary": "#003829", "secondary": "#41deb0", "error-container": "#93000a", "surface-container": "#201f1f", "on-primary-fixed": "#1c0062", "surface-bright": "#3a3939", "surface-tint": "#cabeff", "primary-fixed-dim": "#cabeff", "on-tertiary-container": "#fffaf9", "on-error": "#690005", "on-surface-variant": "#c9c4d8", "secondary-container": "#00c295", "on-secondary-container": "#004936", "background": "#131313", "surface-container-high": "#2a2a2a", "surface": "#131313", "tertiary-fixed": "#ffddb8", "on-surface": "#e5e2e1", "surface-dim": "#131313", "outline-variant": "#484555", "on-secondary-fixed-variant": "#00513d", "surface-variant": "#353534", "secondary-fixed": "#65fbcb", "inverse-primary": "#603edf", "outline": "#938ea1", "on-error-container": "#ffdad6", "on-tertiary-fixed-variant": "#653e00", "error": "#ffb4ab", "on-primary-fixed-variant": "#481ac7", "on-primary-container": "#fffaff", "primary": "#cabeff", "tertiary": "#ffb95f", "surface-container-highest": "#353534", "primary-fixed": "#e6deff", "tertiary-fixed-dim": "#ffb95f", "surface-container-lowest": "#0e0e0e" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-lg": "1.5rem", "margin": "2rem", "space-xl": "2.5rem", "gutter-mobile": "1rem", "margin-mobile": "1rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-sm": [ "Inter" ], "display-lg": [ "Manrope" ], "headline-lg-mobile": [ "Manrope" ], "metric-num-sm": [ "Inter" ], "body-lg": [ "Inter" ], "body-md": [ "Inter" ], "headline-sm": [ "Manrope" ], "display-lg-mobile": [ "Manrope" ], "label-md": [ "Inter" ], "headline-md": [ "Manrope" ], "label-lg": [ "Inter" ], "metric-num-lg": [ "Inter" ], "headline-lg": [ "Manrope" ], "label-sm": [ "Inter" ], "metric-num-md": [ "Inter" ] }, "fontSize": { "body-sm": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "headline-lg-mobile": [ "26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "metric-num-sm": [ "16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-sm": [ "18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" } ], "display-lg-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" } ], "headline-md": [ "22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "metric-num-lg": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "600" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "metric-num-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between py-space-lg px-space-md shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="flex flex-col gap-space-lg"><div class="flex items-center justify-between px-space-sm"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center shadow-[0_0_16px_rgba(118,87,246,0.35)] bg-surface-container-high shrink-0"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuATOK0EgfMJVih5tHFSpfLch0mTG5wvJDuqazAbx_TRM6gzT6_gGwKwN_CZe-TU7O-i2y-JWNykSay6CLeWrbVIIC3oZClxecQR1cO822S21XiJ8FFSlz92sVkKxI4xkZ7WXR0n9AWmvEXGrmDKfX19fwtOHOjfLL5jrhWedBaKbntmSr2wZfQYI9fhPaXTK4cIPhJ7f3JL-2ZjbCQzbu3FiJ7DKYMFxy9UP6iDlnQu-3Qpo93oXvtoxg" alt="CREATORS PAY Logo" class="w-full h-full object-contain rounded-lg"></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface uppercase">CREATORS PAY</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Administration</span></div></div><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container-highest text-primary font-semibold uppercase tracking-wider">SUPER ADMIN</span></div><div class="px-space-sm py-space-xs"><div class="text-[11px] font-label-sm uppercase tracking-wider text-outline mb-space-xs font-semibold">Module d'Exploitation</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_16px_rgba(118,87,246,0.25)]"><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="vue-densemble-kpis" href="#">Vue d'ensemble / KPIs</a><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="gestion-des-createurs" href="#">Gestion des Créateurs</a><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="moderation-masterclasses-contenus" href="#">Modération Masterclasses</a><a class="flex items-center px-space-sm py-2.5 rounded bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_16px_rgba(118,87,246,0.25)] transition-colors font-label-lg text-label-lg" data-path="payouts-retraits-mobile-money" href="#">Payouts Mobile Money</a><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="journal-daudit-securite" href="#">Journal d'Audit &amp; Sécurité</a><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="parametres-systeme-frais-de-plateforme" href="#">Paramètres Système &amp; Frais</a></nav></div></div><div class="flex flex-col gap-space-sm p-space-sm rounded bg-surface-container"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline uppercase">Nœud Gateway Core</span><span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-secondary"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>En Ligne</span></div><div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden"><div class="bg-secondary h-full w-full rounded-full"></div></div><div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Latence API</span><span class="font-metric-num-sm text-metric-num-sm text-on-surface">14 ms</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 px-gutter shadow-[0_1px_8px_rgba(0,0,0,0.15)] flex items-center justify-between"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><nav class="hidden xl:flex items-center gap-2 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">
+          <span class="hover:text-on-surface transition-colors">Administration</span>
+          <span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+          <span class="text-on-surface font-semibold">Payouts Mobile Money &amp; Virements Groupés</span>
+        </nav><div class="relative w-full max-w-md"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full pl-9 pr-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container transition-all" placeholder="Rechercher un paramètre, une commission, un palier..." type="text"></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-2 px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(65,222,176,0.6)]"></span><span class="font-label-sm text-label-sm text-on-surface">Nœuds Payouts Mobile Money : <span class="text-secondary font-semibold">99.98% Opérationnels</span></span></div><div class="relative cursor-pointer"><button aria-label="Notifications" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><span class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-[10px] font-bold shadow-[0_0_8px_rgba(163,103,0,0.4)]">5</span></div><div class="flex items-center gap-space-sm pl-space-xs py-1 pr-space-sm rounded-full bg-surface-container-low"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-label-sm text-label-sm font-semibold text-on-surface leading-tight">Amadou Diallo</span><span class="font-label-sm text-[10px] text-primary leading-tight font-medium">Lead Ops &amp; Conformité</span></div><span class="material-symbols-outlined text-[16px] text-outline ml-1">expand_more</span></div></div></header><main class="w-full pt-16 px-gutter bg-surface min-h-screen"><div class="flex flex-col w-full gap-space-lg pb-space-xl">
+<!-- Dynamic Shell Sync (Updates Header breadcrumbs, status & active nav without violating outer constraints) -->
+<script>
+    (function syncShell() {
+      // Sync Sidebar Active Item
+      const currentNav = document.querySelectorAll('aside nav a');
+      currentNav.forEach(el => {
+        if (el.getAttribute('data-path') === 'payouts-retraits-mobile-money') {
+          el.className = "flex items-center px-space-sm py-2.5 rounded bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_16px_rgba(118,87,246,0.25)] transition-colors font-label-lg text-label-lg";
+        } else {
+          el.className = "flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg";
+        }
+      });
+      // Sync Breadcrumb Title in Header if present
+      const breadcrumb = document.querySelector('header nav');
+      if (breadcrumb) {
+        breadcrumb.innerHTML = `
+          <span class="hover:text-on-surface transition-colors">Administration</span>
+          <span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+          <span class="text-on-surface font-semibold">Payouts Mobile Money &amp; Virements Groupés</span>
+        `;
+      }
+      // Sync Header Status Badge
+      const statusBadge = document.querySelector('header .hidden.lg\\:flex span:last-child');
+      if (statusBadge) {
+        statusBadge.innerHTML = 'Nœuds Payouts Mobile Money : <span class="text-secondary font-semibold">99.98% Opérationnels</span>';
+      }
+    })();
+  </script>
+<!-- Section 1: En-tête Cockpit & Actions Maîtresses -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-4xl">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+          Payouts &amp; Décaissements Mobile Money
+        </h1>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(65,222,176,0.8)] animate-pulse"></span>
+          Protocole Direct-Node v2.4 Actif
+        </div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+          Rapprochement temps réel BCEAO
+        </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Ordonnancement des règlements créateurs, arbitrage de trésorerie multi-corridors (Wave, Orange Money, MTN MoMo, Moov Flooz) et exécution sécurisée des virements groupés sous contrôle prudentiel strict.
+      </p>
+</div>
+<!-- Actions Rapides En-tête -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface transition-all font-label-lg text-label-lg shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">download_for_offline</span>
+<span>Export Relevé (MT940/CSV)</span>
+</button>
+<button class="flex items-center gap-2 px-space-lg py-2.5 rounded-full bg-primary-container text-on-primary-container hover:brightness-110 active:scale-95 transition-all font-label-lg text-label-lg font-semibold shadow-[0_0_24px_rgba(118,87,246,0.35)]" id="btn-quick-batch">
+<span class="material-symbols-outlined text-[20px] text-on-primary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span>Exécuter le lot sélectionné</span>
+</button>
+</div>
+</div>
+<!-- Section 2: Baromètre Trésorerie & Flottes Opérateurs (Cartes Flottantes) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Wave CI & SN -->
+<div class="flex flex-col p-space-md rounded bg-surface-container-low shadow-sm justify-between gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed-dim/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">waves</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Wave CI &amp; SN</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Pool Principal UEMOA</span>
+</div>
+</div>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 89% Saines
+        </span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Solde flottant disponible</span>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-md text-metric-num-md text-on-surface font-bold">142 850 000</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">FCFA</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 89%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Latence API : <strong class="text-on-surface">2.1s</strong></span>
+<span class="text-secondary font-semibold">Direct Gateway Sync</span>
+</div>
+</div>
+</div>
+<!-- Orange Money OM -->
+<div class="flex flex-col p-space-md rounded bg-surface-container-low shadow-sm justify-between gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed-dim/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">cell_tower</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Orange Money</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">CI / SN / ML</span>
+</div>
+</div>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 65% Flotte Moyenne
+        </span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Solde flottant disponible</span>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-md text-metric-num-md text-on-surface font-bold">85 400 000</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">FCFA</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 65%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Latence API : <strong class="text-on-surface">4.2s</strong></span>
+<button class="text-primary hover:text-surface-tint font-semibold underline underline-offset-2">Recharger flotte</button>
+</div>
+</div>
+</div>
+<!-- MTN MoMo -->
+<div class="flex flex-col p-space-md rounded bg-surface-container-low shadow-sm justify-between gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">contactless</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">MTN MoMo</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">CI / BJ / CM</span>
+</div>
+</div>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 78% Optimal
+        </span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Solde flottant disponible</span>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-md text-metric-num-md text-on-surface font-bold">48 200 000</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">FCFA</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 78%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Latence API : <strong class="text-on-surface">3.0s</strong></span>
+<span class="text-secondary font-semibold">Pool Actif</span>
+</div>
+</div>
+</div>
+<!-- Moov Flooz -->
+<div class="flex flex-col p-space-md rounded bg-surface-container-low shadow-sm justify-between gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Moov Flooz</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">CI / TG / BJ</span>
+</div>
+</div>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container/30 text-error font-label-sm text-label-sm animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> 22% Seuil d'Alerte
+        </span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Solde flottant disponible</span>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-md text-metric-num-md text-error font-bold">18 600 000</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">FCFA</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 22%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Buffer bas (&lt; 20M)</span>
+<button class="text-error font-semibold hover:underline flex items-center gap-1">
+            Approvisionner <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: KPIs de Supervision Financière -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Total en attente -->
+<div class="p-space-md rounded bg-surface-container flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">File en Attente Décaissement</span>
+<span class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-lg text-metric-num-lg text-on-surface font-bold">42 750 000</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">FCFA</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary font-medium mt-1">
+          128 demandes prêtes pour le lot du jour
+        </span>
+</div>
+</div>
+<!-- Décaissements d'aujourd'hui -->
+<div class="p-space-md rounded bg-surface-container flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Décaissements Validés Aujourd'hui</span>
+<span class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-lg text-metric-num-lg text-secondary font-bold">194 650 000</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">FCFA</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">482 transactions exécutées</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">99.85% succès</span>
+</div>
+</div>
+</div>
+<!-- Retenues Suspicion AML -->
+<div class="p-space-md rounded bg-surface-container flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Retenues &amp; Blocages AML</span>
+<span class="w-8 h-8 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">policy</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-lg text-metric-num-lg text-tertiary font-bold">5 250 000</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">FCFA</span>
+</div>
+<span class="font-body-sm text-body-sm text-error font-medium mt-1">
+          3 dossiers requièrent audit 2FA manuel
+        </span>
+</div>
+</div>
+<!-- Économies Frais Corridor -->
+<div class="p-space-md rounded bg-surface-container flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Optimisation Frais Négociés</span>
+<span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-surface-tint">
+<span class="material-symbols-outlined text-[18px]">savings</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-lg text-metric-num-lg text-on-surface font-bold">1 840 000</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">FCFA</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Corridor Routing automatique au taux le plus bas
+        </span>
+</div>
+</div>
+</div>
+<!-- Section 4: Contrôles de File d'Attente & Filtres Intelligents -->
+<div class="flex flex-col gap-space-md p-space-md rounded bg-surface-container-low shadow-sm">
+<!-- Onglets de statut de la file -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex flex-wrap items-center gap-2">
+<button class="px-space-md py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold shadow-[0_0_12px_rgba(118,87,246,0.25)] flex items-center gap-2">
+<span>Prêts pour virement groupé</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-lowest text-primary font-bold text-[10px]">128</span>
+</button>
+<button class="px-space-md py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors flex items-center gap-2">
+<span>En attente validation AML (&gt;2M FCFA)</span>
+<span class="px-1.5 py-0.2 rounded-full bg-tertiary/20 text-tertiary font-bold text-[10px]">3</span>
+</button>
+<button class="px-space-md py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors flex items-center gap-2">
+<span>Traités avec succès (Aujourd'hui)</span>
+<span class="px-1.5 py-0.2 rounded-full bg-secondary/20 text-secondary font-bold text-[10px]">482</span>
+</button>
+<button class="px-space-md py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors flex items-center gap-2">
+<span>Échecs &amp; Rejets Opérateur</span>
+<span class="px-1.5 py-0.2 rounded-full bg-error/20 text-error font-bold text-[10px]">2</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fréquence auto-refresh :</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold bg-surface-container px-2 py-1 rounded-full">30s</span>
+</div>
+</div>
+<!-- Barre de recherche et filtres de précision -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center">
+<div class="relative md:col-span-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-space-md py-2 rounded-full bg-surface-container text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Rechercher créateur, téléphone, #WD-ID, hash..." type="text">
+</div>
+<div class="md:col-span-2">
+<select class="w-full px-space-md py-2 rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container cursor-pointer">
+<option>Tous Corridors (Wave, OM, MTN, Moov)</option>
+<option>Wave Côte d'Ivoire &amp; Sénégal</option>
+<option>Orange Money (OM)</option>
+<option>MTN MoMo</option>
+<option>Moov Flooz</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<select class="w-full px-space-md py-2 rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container cursor-pointer">
+<option>Tous Territoires (UEMOA / CEMAC)</option>
+<option>Côte d'Ivoire (CI)</option>
+<option>Sénégal (SN)</option>
+<option>Bénin (BJ)</option>
+<option>Cameroun (CM)</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<select class="w-full px-space-md py-2 rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container cursor-pointer">
+<option>Tous Paliers Montants</option>
+<option>&lt; 100 000 FCFA</option>
+<option>100k - 500k FCFA</option>
+<option>500k - 2M FCFA</option>
+<option>&gt; 2 000 000 FCFA (AML)</option>
+</select>
+</div>
+<div class="md:col-span-2 flex items-center justify-end gap-2">
+<button class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Filtres Avancés</span>
+</button>
+</div>
+</div>
+<!-- Barre d'Ordonnancement Groupé Active -->
+<div class="flex flex-wrap items-center justify-between px-space-md py-2.5 rounded bg-surface-container-highest text-on-surface gap-space-sm">
+<div class="flex items-center gap-3">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded bg-surface-container border-0 accent-primary-container cursor-pointer" id="select-all" type="checkbox">
+<span class="font-label-lg text-label-lg font-semibold">12 demandes sélectionnées</span>
+</label>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Volume de ce lot : <strong class="text-secondary font-metric-num-sm">9 450 000 FCFA</strong></span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors">
+          Exclure de la sélection
+        </button>
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors">
+          Forcer Corridor Wave
+        </button>
+<button class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold hover:brightness-110 flex items-center gap-1 shadow-sm" id="btn-batch-panel-anchor">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+          Préparer signature HSM
+        </button>
+</div>
+</div>
+</div>
+<!-- Section 5: Data Table Haute Densité des Demandes de Retraits -->
+<div class="overflow-x-auto rounded bg-surface-container-low shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md w-10">
+<span class="sr-only">Sélectionner</span>
+</th>
+<th class="py-3 px-space-md">Réf Demande &amp; Date</th>
+<th class="py-3 px-space-md">Créateur &amp; KYC</th>
+<th class="py-3 px-space-md">Passerelle &amp; Téléphone</th>
+<th class="py-3 px-space-md">Montant &amp; Frais</th>
+<th class="py-3 px-space-md">Net Décaissé</th>
+<th class="py-3 px-space-md">Score Risque</th>
+<th class="py-3 px-space-md">Statut Lot</th>
+<th class="py-3 px-space-md text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-body-sm text-body-sm">
+<!-- Ligne 1 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<input checked="" class="row-checkbox w-4 h-4 rounded bg-surface-container border-0 accent-primary-container cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm font-semibold text-on-surface">#WD-99412</span>
+<span class="text-[11px] text-outline font-label-sm">24 Mai 2024 • 14:48:12</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container/30 flex items-center justify-center font-bold text-primary font-label-sm">YK</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@yvandigital</span>
+<span class="text-[10px] text-secondary font-label-sm">VIP Pro CI • Vérifié</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-semibold text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Wave Côte d'Ivoire
+              </span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface-variant">+225 07 84 92 10 33</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">150 000 FCFA</span>
+<span class="text-[10px] text-outline">Frais créateur : 0 FCFA</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-metric-num-sm text-metric-num-sm text-secondary font-bold">150 000 FCFA</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface">0.02</span>
+<span class="text-[10px] text-outline">Très faible</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-[11px] font-semibold">
+              Prêt au batch
+            </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors">
+                Solo
+              </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 2 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<input checked="" class="row-checkbox w-4 h-4 rounded bg-surface-container border-0 accent-primary-container cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm font-semibold text-on-surface">#WD-99408</span>
+<span class="text-[11px] text-outline font-label-sm">24 Mai 2024 • 14:35:40</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 flex items-center justify-center font-bold text-secondary font-label-sm">AT</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@amina_tech</span>
+<span class="text-[10px] text-secondary font-label-sm">VIP Sénégal • Vérifié</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-semibold text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Orange Money SN
+              </span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface-variant">+221 77 654 32 10</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">850 000 FCFA</span>
+<span class="text-[10px] text-outline">Frais créateur : 0 FCFA</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-metric-num-sm text-metric-num-sm text-secondary font-bold">850 000 FCFA</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface">0.05</span>
+<span class="text-[10px] text-outline">Très faible</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-[11px] font-semibold">
+              Prêt au batch
+            </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors">
+                Solo
+              </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 3 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<input checked="" class="row-checkbox w-4 h-4 rounded bg-surface-container border-0 accent-primary-container cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm font-semibold text-on-surface">#WD-99395</span>
+<span class="text-[11px] text-outline font-label-sm">24 Mai 2024 • 14:12:05</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-on-surface font-label-sm">KM</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@koffi_builder</span>
+<span class="text-[10px] text-outline font-label-sm">Standard BJ • ID Confirmée</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-semibold text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span> MTN MoMo Bénin
+              </span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface-variant">+229 97 12 34 56</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">145 000 FCFA</span>
+<span class="text-[10px] text-outline">Frais créateur : 0 FCFA</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-metric-num-sm text-metric-num-sm text-secondary font-bold">145 000 FCFA</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface">0.12</span>
+<span class="text-[10px] text-outline">Normal</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-[11px] font-semibold">
+              Prêt au batch
+            </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors">
+                Solo
+              </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 4 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-space-md">
+<input checked="" class="row-checkbox w-4 h-4 rounded bg-surface-container border-0 accent-primary-container cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm font-semibold text-on-surface">#WD-99380</span>
+<span class="text-[11px] text-outline font-label-sm">24 Mai 2024 • 13:50:22</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-on-surface font-label-sm">FN</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@studio_dakar</span>
+<span class="text-[10px] text-secondary font-label-sm">Pro Sénégal • Vérifié</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-semibold text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Wave Sénégal
+              </span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface-variant">+221 76 890 12 34</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">420 000 FCFA</span>
+<span class="text-[10px] text-outline">Frais créateur : 0 FCFA</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-metric-num-sm text-metric-num-sm text-secondary font-bold">420 000 FCFA</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface">0.01</span>
+<span class="text-[10px] text-outline">Très faible</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-[11px] font-semibold">
+              Prêt au batch
+            </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors">
+                Solo
+              </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Ligne 5 (Alerte AML / Suspicion mise en exergue) -->
+<tr class="bg-tertiary-container/10 hover:bg-tertiary-container/15 transition-colors">
+<td class="py-3.5 px-space-md">
+<input class="w-4 h-4 rounded bg-surface-container border-0 accent-tertiary cursor-pointer" type="checkbox">
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-metric-num-sm text-metric-num-sm font-semibold text-tertiary">#WD-99371</span>
+<span class="material-symbols-outlined text-tertiary text-[14px]">warning</span>
+</div>
+<span class="text-[11px] text-tertiary font-label-sm">24 Mai 2024 • 13:20:00</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/40 flex items-center justify-center font-bold text-tertiary font-label-sm">MA</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">@crypto_abidjan</span>
+<span class="text-[10px] text-tertiary font-label-sm font-semibold">Standard • Compte Récent (&lt;14j)</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="inline-flex items-center gap-1 font-semibold text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Wave Côte d'Ivoire
+              </span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface-variant">+225 05 11 22 33 44</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-tertiary font-bold">3 500 000 FCFA</span>
+<span class="text-[10px] text-tertiary">Dépassement palier auto (2M)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-bold">3 500 000 FCFA</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<div class="flex flex-col">
+<span class="font-metric-num-sm text-metric-num-sm text-tertiary font-bold">0.88</span>
+<span class="text-[10px] text-tertiary">Vélocité anormale</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-[11px] font-bold shadow-sm">
+              Alerte AML 24h
+            </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<button class="px-3 py-1.5 rounded-full bg-tertiary text-on-tertiary hover:brightness-110 font-label-sm text-label-sm font-semibold transition-all shadow-sm">
+              Examiner &amp; 2FA
+            </button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination & Résumé Bas de Table -->
+<div class="flex flex-wrap items-center justify-between p-space-md bg-surface-container font-body-sm text-body-sm text-on-surface-variant gap-space-sm">
+<div class="flex items-center gap-2">
+<span>Affichage de <strong>1 - 5</strong> sur <strong>128</strong> demandes prêtes</span>
+<span class="text-outline text-xs">•</span>
+<span class="text-secondary font-semibold">12 sélectionnées pour exécution immédiate</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded flex items-center justify-center bg-surface-container-high text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center bg-primary-container text-on-primary-container font-bold font-label-sm text-label-sm">1</button>
+<button class="w-8 h-8 rounded flex items-center justify-center bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-sm text-label-sm">2</button>
+<button class="w-8 h-8 rounded flex items-center justify-center bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-sm text-label-sm">3</button>
+<span class="text-outline px-1">...</span>
+<button class="w-8 h-8 rounded flex items-center justify-center bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-sm text-label-sm">26</button>
+<button class="w-8 h-8 rounded flex items-center justify-center bg-surface-container-high text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section 6: Cockpit d'Exécution & Sécurisation de Lot (Batch Execution Console) -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-[0_16px_40px_rgba(0,0,0,0.5)] flex flex-col gap-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-[0_0_20px_rgba(118,87,246,0.4)]">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Lot d'exécution instantanée</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-metric-num-sm text-metric-num-sm font-semibold">#BATCH-20240524-04</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">
+            Signature cryptographique HSM requise • Conforme instruction BCEAO N° 08/2020
+          </span>
+</div>
+</div>
+<!-- Métrique Rapide du Lot -->
+<div class="flex items-center gap-space-lg">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-outline uppercase">Débit Séquestre Global</span>
+<div class="flex items-baseline justify-end gap-1.5">
+<span class="font-metric-num-lg text-metric-num-lg text-secondary font-bold">9 450 000</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">FCFA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Répartition Multi-Corridor & Jauges -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md p-space-md rounded bg-surface-container">
+<!-- Répartition Wave -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Wave Corridor (8 virements)
+          </span>
+<span class="text-secondary font-metric-num-sm font-bold">6 142 500 FCFA (65%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 65%;"></div>
+</div>
+<span class="text-[10px] text-outline font-label-sm">Impact sur pool Wave : 4.3% de réserve</span>
+</div>
+<!-- Répartition Orange -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Orange Money (3 virements)
+          </span>
+<span class="text-tertiary font-metric-num-sm font-bold">2 362 500 FCFA (25%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 25%;"></div>
+</div>
+<span class="text-[10px] text-outline font-label-sm">Impact sur pool OM : 2.7% de réserve</span>
+</div>
+<!-- Répartition MTN -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span> MTN MoMo (1 virement)
+          </span>
+<span class="text-primary font-metric-num-sm font-bold">945 000 FCFA (10%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 10%;"></div>
+</div>
+<span class="text-[10px] text-outline font-label-sm">Impact sur pool MTN : 1.9% de réserve</span>
+</div>
+</div>
+<!-- Actions Finales de Déclenchement Sécurisé -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span>Clé Admin active : <strong>Amadou Diallo</strong> (Certificat Ed25519 vérifié)</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-md w-full sm:w-auto justify-end">
+<button class="px-space-md py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>Mettre en file de nuit (02h00)</span>
+</button>
+<button class="px-space-xl py-3 rounded-full bg-primary-container hover:brightness-110 active:scale-95 text-on-primary-container font-label-lg text-label-lg font-bold shadow-[0_0_30px_rgba(118,87,246,0.45)] transition-all flex items-center gap-2" id="btn-trigger-payout">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span>Déclencher le paiement instantané (9 450 000 FCFA)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript Handling Table Select All & Dynamic Batching Feedback -->
+<script>
+    (function setupBatchInteractivity() {
+      const selectAll = document.getElementById('select-all');
+      const checkboxes = document.querySelectorAll('.row-checkbox');
+      const triggerBtn = document.getElementById('btn-trigger-payout');
+      const quickBatch = document.getElementById('btn-quick-batch');
+
+      if (selectAll) {
+        selectAll.addEventListener('change', function() {
+          checkboxes.forEach(cb => cb.checked = selectAll.checked);
+        });
+      }
+
+      function handleBatchClick() {
+        if (!triggerBtn) return;
+        const originalText = triggerBtn.innerHTML;
+        triggerBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[20px] animate-spin">refresh</span>
+          <span>Signature HSM & Envoi passerelle en cours...</span>
+        `;
+        triggerBtn.classList.add('opacity-80', 'pointer-events-none');
+
+        setTimeout(() => {
+          triggerBtn.innerHTML = `
+            <span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            <span>Lot exécuté avec succès (12/12 virés)</span>
+          `;
+          triggerBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          triggerBtn.classList.add('bg-secondary', 'text-on-secondary');
+
+          setTimeout(() => {
+            triggerBtn.innerHTML = originalText;
+            triggerBtn.classList.remove('bg-secondary', 'text-on-secondary', 'opacity-80', 'pointer-events-none');
+            triggerBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+          }, 4000);
+        }, 1800);
+      }
+
+      if (triggerBtn) triggerBtn.addEventListener('click', handleBatchClick);
+      if (quickBatch) quickBatch.addEventListener('click', handleBatchClick);
+    })();
+  </script>
+</div></main></div>
+
+</body></html>

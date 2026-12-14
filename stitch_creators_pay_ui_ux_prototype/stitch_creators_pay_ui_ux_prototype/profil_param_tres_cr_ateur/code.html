@@ -1,0 +1,393 @@
+<!DOCTYPE html><html class="dark" lang="fr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#353534", "primary-fixed": "#e6deff", "on-secondary-container": "#004936", "on-secondary-fixed": "#002117", "surface-bright": "#3a3939", "primary-container": "#7657f6", "on-tertiary-container": "#fffaf9", "outline": "#938ea1", "tertiary-fixed": "#ffddb8", "on-tertiary-fixed": "#2a1700", "primary": "#cabeff", "surface-container-low": "#1c1b1b", "on-background": "#e5e2e1", "error-container": "#93000a", "primary-fixed-dim": "#cabeff", "inverse-primary": "#603edf", "on-secondary-fixed-variant": "#00513d", "on-primary-fixed": "#1c0062", "tertiary": "#ffb95f", "surface": "#131313", "on-tertiary": "#472a00", "on-primary-container": "#fffaff", "on-secondary": "#003829", "inverse-surface": "#e5e2e1", "surface-container-lowest": "#0e0e0e", "on-primary-fixed-variant": "#481ac7", "on-surface-variant": "#c9c4d8", "surface-tint": "#cabeff", "tertiary-container": "#a36700", "surface-container-highest": "#353534", "secondary-fixed-dim": "#41deb0", "on-surface": "#e5e2e1", "inverse-on-surface": "#313030", "surface-container": "#201f1f", "secondary": "#41deb0", "surface-container-high": "#2a2a2a", "outline-variant": "#484555", "on-tertiary-fixed-variant": "#653e00", "on-error-container": "#ffdad6", "tertiary-fixed-dim": "#ffb95f", "secondary-fixed": "#65fbcb", "error": "#ffb4ab", "on-primary": "#31009a", "secondary-container": "#00c295", "surface-dim": "#131313", "on-error": "#690005", "background": "#131313" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin": "2rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-xl": "2.5rem", "space-md": "1rem", "gutter": "1.5rem", "margin-mobile": "1rem", "gutter-mobile": "1rem" }, "fontFamily": { "display-lg": ["Manrope"], "metric-num-lg": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Manrope"], "metric-num-sm": ["Inter"], "display-lg-mobile": ["Manrope"], "metric-num-md": ["Inter"], "label-lg": ["Inter"], "headline-md": ["Manrope"], "body-md": ["Inter"], "headline-lg-mobile": ["Manrope"], "headline-sm": ["Manrope"], "label-sm": ["Inter"], "body-lg": ["Inter"], "label-md": ["Inter"] }, "fontSize": { "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "metric-num-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "metric-num-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "500" }], "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "metric-num-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}body{min-height:max(884px,100dvh);}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="CREATORS PAY Logo" class="w-9 h-9 object-contain shrink-0 rounded-xl bg-surface-container-high p-0.5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg0GllfUL0neswta_CCSKUeJXZ5BJAjgV_ZM4zDKd0t6l6bHAk-bJJYN8wqOp8qBOvKzhCUZe-MaYadNrQ_ASbJBLDFrO1bsZzYpXFbe8fj0QbRbhLYDtQdgUDS0h8zasVqGJcva9k3JBo16CGi2bHmA_u8YBziYleZnlCc52KLPYtc-FrIYTgnjFxG-hLLzAzmh4bn8Al5l9Px1oO_FX3p1gBfgjhn3bKXN7Da6zD707UEeU-FfaYNQ"><div class="flex flex-col min-w-0"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface truncate">CREATORS PAY</span><span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-secondary/15 text-secondary text-[10px] font-label-sm leading-none shrink-0"><span class="material-symbols-outlined text-[12px] leading-none">verified</span><span>Vérifié</span></span></div><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Dashboard Créateur</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Raccourci création rapide" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">bolt</span></button><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface"></span></button><div class="relative flex items-center justify-center p-0.5"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNjsE8ER_0VORdZNBNCmURJoXmmEg0W3Cv_E2SF1rakoVcPXwJMSrQ2I1N2UsvIRL-oZVAE2upiLf0ZtOsuK3QcWcAzKcBZ15iKklGMiYr2tN1Bb39O6ezW6nm5xqAX6KBj59JiLwlq26TSXxX1heLXA601Z_0KAq5mWLNzYj0Tp6Qgc3W-Qmq8OOFi9Vl_M7_LwEw4SewH-nU6ml3XBjOp499A5xS5K_qtm0KBQKV"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface"></span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin-mobile space-y-space-lg">
+<!-- En-tête profil créateur & cockpit -->
+<section class="relative w-full rounded-2xl bg-surface-container-low p-space-lg overflow-hidden shadow-xl">
+<!-- Halo décoratif ambiant violet/cyan -->
+<div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-primary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-12 -left-12 w-36 h-36 rounded-full bg-secondary-container/15 blur-2xl pointer-events-none"></div>
+<div class="relative flex flex-col space-y-space-md">
+<!-- Avatar + Badges -->
+<div class="flex items-start justify-between">
+<div class="relative">
+<img class="w-20 h-20 rounded-full object-cover shadow-lg" data-alt="Charismatic African tech influencer and digital educator in a sleek studio, looking confident with soft violet and cyan rim lighting, dressed in smart dark attire, crisp high-end portrait photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzzqDtC8c-bBXHj8mTW3RWlfjb_GjFY7z2IPcATyCj_ZXQJflkFeKITkoY4POpoMtvnK5JTI9SsKeRI1wbI6qB8Fv8yk1Gr5d4EX8JkyuZAnL-qwhEMlr1_SL0WgWsSR0CAliJutzKXkNq6O4JJ1j0uhSrAfv1KjN7tfx_ANI_FGnI-VYV7fmjSpr3ubFd1eW386bZum6RUVxj0TensJ9QUbaWp4vb3lc1M8_XZ59I">
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1.5">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/10 text-secondary text-label-sm font-label-sm shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span>Partenaire Vérifié</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">workspace_premium</span> ID #CP-88421
+          </span>
+</div>
+</div>
+<!-- Identité et bio -->
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface tracking-tight">Yvan K.</h1>
+<span class="text-headline-sm font-headline-sm text-primary font-semibold">(Yvan Digital)</span>
+</div>
+<div class="text-label-md font-label-md text-on-surface-variant flex items-center gap-1">
+<span>@yvandigital</span>
+<span class="w-1 h-1 rounded-full bg-surface-variant"></span>
+<span class="text-secondary font-medium">Abidjan &amp; Dakar</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface/90 pt-1 leading-relaxed">
+          Expert YouTube Growth &amp; Monétisation SaaS en Afrique de l'Ouest. Déjà plus de 50 000 créateurs et solopreneurs formés au streaming payant.
+        </p>
+</div>
+<!-- Métriques clés en Bento -->
+<div class="grid grid-cols-3 gap-space-xs pt-1">
+<div class="flex flex-col items-center justify-center p-space-sm rounded-xl bg-surface-container text-center">
+<span class="text-metric-num-sm font-metric-num-sm text-on-surface font-bold">1 248</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant truncate w-full">Abonnés VIP</span>
+</div>
+<div class="flex flex-col items-center justify-center p-space-sm rounded-xl bg-surface-container text-center">
+<span class="text-metric-num-sm font-metric-num-sm text-on-surface font-bold">12</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant truncate w-full">Masterclasses</span>
+</div>
+<div class="flex flex-col items-center justify-center p-space-sm rounded-xl bg-surface-container text-center">
+<span class="text-metric-num-sm font-metric-num-sm text-secondary font-bold">1.8M</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant truncate w-full">FCFA reçus</span>
+</div>
+</div>
+<!-- Boutons d'action profil -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-surface-container-high hover:bg-surface-variant active:scale-95 transition-all text-on-surface text-label-md font-label-md shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span class="truncate">Aperçu public</span>
+</button>
+<button class="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-primary-container hover:bg-primary-container/90 active:scale-95 transition-all text-on-primary-container text-label-md font-label-md shadow-md" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span class="truncate">Modifier profil</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section Monétisation & Tarifs -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">monetization_on</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Monétisation &amp; Formules</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary text-label-sm font-label-sm">3 actives</span>
+</div>
+<!-- Carte Pass Mensuel -->
+<div class="p-space-md rounded-2xl bg-surface-container-low shadow-sm flex flex-col space-y-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">all_inclusive</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-label-lg font-label-lg text-on-surface">Pass Mensuel Supporters</h3>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Accès canal Discord privé &amp; rediffusions exclusives</p>
+<div class="pt-1 flex items-baseline gap-1">
+<span class="text-metric-num-sm font-metric-num-sm text-on-surface font-bold">2 500</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-medium">FCFA / mois</span>
+</div>
+</div>
+</div>
+<!-- Toggle interactif -->
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 ease-in-out p-0.5" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); this.classList.toggle('bg-primary-container'); this.classList.toggle('bg-surface-variant'); this.firstElementChild.classList.toggle('translate-x-5'); this.firstElementChild.classList.toggle('translate-x-0');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary-container shadow-md ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</div>
+<!-- Carte Pass Annuel VIP Pro -->
+<div class="relative p-space-md rounded-2xl bg-surface-container-low shadow-md flex flex-col space-y-space-sm overflow-hidden">
+<div class="absolute top-0 right-0">
+<div class="px-3 py-1 rounded-bl-xl bg-primary text-on-primary text-[10px] font-label-sm tracking-wide uppercase font-bold flex items-center gap-1 shadow">
+<span class="material-symbols-outlined text-[12px]">auto_awesome</span> Recommandé
+        </div>
+</div>
+<div class="flex items-start justify-between gap-space-sm pt-1">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[22px]">military_tech</span>
+</div>
+<div>
+<h3 class="text-label-lg font-label-lg text-on-surface">Pass Annuel VIP Pro</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Coaching mensuel groupé + 12 Masterclasses débloquées</p>
+<div class="pt-1 flex items-baseline gap-1">
+<span class="text-metric-num-sm font-metric-num-sm text-secondary font-bold">24 000</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-medium">FCFA / an</span>
+<span class="ml-1 text-[11px] text-secondary font-label-sm">(-20%)</span>
+</div>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 ease-in-out p-0.5 mt-2" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); this.classList.toggle('bg-primary-container'); this.classList.toggle('bg-surface-variant'); this.firstElementChild.classList.toggle('translate-x-5'); this.firstElementChild.classList.toggle('translate-x-0');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary-container shadow-md ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</div>
+<!-- Pourboires directs & micro-dons -->
+<div class="p-space-md rounded-2xl bg-surface-container-low shadow-sm flex flex-col space-y-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[22px]">favorite</span>
+</div>
+<div>
+<h3 class="text-label-lg font-label-lg text-on-surface">Pourboires en direct (Tips)</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Paliers suggérés affichés sous vos lives &amp; vidéos</p>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 ease-in-out p-0.5" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); this.classList.toggle('bg-primary-container'); this.classList.toggle('bg-surface-variant'); this.firstElementChild.classList.toggle('translate-x-5'); this.firstElementChild.classList.toggle('translate-x-0');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary-container shadow-md ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Paliers :</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm font-medium">1 000 FCFA</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm font-medium">2 500 FCFA</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm font-medium">5 000 FCFA</span>
+</div>
+</div>
+<!-- Ajustement formules CTA -->
+<button class="w-full flex items-center justify-center gap-2 py-3 px-space-md rounded-2xl bg-surface-container-high hover:bg-surface-variant active:scale-[0.98] transition-all text-on-surface text-label-md font-label-md" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">tune</span>
+<span>Ajuster les paliers et avantages VIP</span>
+</button>
+</section>
+<!-- Comptes de Retrait Mobile Money & Coordonnées -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">account_balance_wallet</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Comptes de Retrait</h2>
+</div>
+<span class="text-body-sm font-body-sm text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Auto-Pay
+      </span>
+</div>
+<!-- Numéro 1 : Wave CI (Défaut) -->
+<div class="p-space-md rounded-2xl bg-surface-container-low shadow-sm flex flex-col space-y-space-sm relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center shadow-inner overflow-hidden">
+<span class="material-symbols-outlined text-[24px] text-[#1da1f2]" style="font-variation-settings: 'FILL' 1;">waves</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-label-lg font-label-lg text-on-surface">Wave Côte d'Ivoire</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant tracking-wider font-mono">+225 07 84 92 10 33</p>
+</div>
+</div>
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 text-label-sm font-label-sm">
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-medium">Par défaut • 0 FCFA de frais</span>
+<span class="text-on-surface-variant">Retrait instantané</span>
+</div>
+</div>
+<!-- Numéro 2 : Orange Money Sénégal -->
+<div class="p-space-md rounded-2xl bg-surface-container-low shadow-sm flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-[24px] text-[#ff7900]" style="font-variation-settings: 'FILL' 1;">cell_tower</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-label-lg font-label-lg text-on-surface">Orange Money Sénégal</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant tracking-wider font-mono">+221 77 123 45 67</p>
+</div>
+</div>
+<button class="text-label-sm font-label-sm text-primary hover:underline" type="button">Définir défaut</button>
+</div>
+</div>
+<!-- Option d'ajout -->
+<button class="w-full flex items-center justify-center gap-2 py-3 px-space-md rounded-2xl bg-surface-container hover:bg-surface-container-high active:scale-[0.98] transition-all text-primary text-label-md font-label-md" type="button">
+<span class="material-symbols-outlined text-[20px]">add_card</span>
+<span>Ajouter un compte Mobile Money ou IBAN</span>
+</button>
+<!-- Fréquence de versement -->
+<div class="p-space-md rounded-2xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-tertiary">bolt</span>
+<div>
+<span class="text-label-md font-label-md text-on-surface">Fréquence de transfert</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Instantané vers wallet mobile</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-secondary text-label-sm font-label-sm font-semibold">
+        À la demande
+      </span>
+</div>
+</section>
+<!-- Intégrations & Protection Anti-Rip™ -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">integration_instructions</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Chaîne &amp; Sécurité Média</h2>
+</div>
+</div>
+<!-- Chaîne YouTube liée -->
+<div class="p-space-md rounded-2xl bg-surface-container-low shadow-sm flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-2xl bg-[#ff0000]/10 flex items-center justify-center text-[#ff4e4e] shrink-0">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+<div class="min-w-0">
+<h3 class="text-label-lg font-label-lg text-on-surface truncate">Yvan Digital Studio</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant">42.8k abonnés • 18 vidéos payantes</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary text-label-sm font-label-sm font-medium">Sync 4K</span>
+</div>
+<div class="flex items-center justify-between pt-1 text-label-sm font-label-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified_user</span> OAuth 2.0 Certifié
+        </span>
+<button class="text-primary hover:underline" type="button">Gérer l'accès</button>
+</div>
+</div>
+<!-- Creators Pay Anti-Rip™ System -->
+<div class="p-space-md rounded-2xl bg-surface-container-low shadow-sm flex flex-col space-y-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">shield_locked</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="text-label-lg font-label-lg text-on-surface">Protection Anti-Rip™</h3>
+<span class="px-1.5 py-0.2 rounded bg-primary/20 text-primary text-[10px] font-label-sm font-semibold">DRM+</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant pt-0.5">Filigrane dynamique invisible &amp; blocage des captures d'écran mobiles pour vos abonnés.</p>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 ease-in-out p-0.5" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); this.classList.toggle('bg-primary-container'); this.classList.toggle('bg-surface-variant'); this.firstElementChild.classList.toggle('translate-x-5'); this.firstElementChild.classList.toggle('translate-x-0');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary-container shadow-md ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Préférences générales & Sécurité -->
+<section class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">tune</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Préférences &amp; Sécurité</h2>
+</div>
+</div>
+<div class="rounded-2xl bg-surface-container-low overflow-hidden shadow-sm flex flex-col">
+<!-- Item Notifications WhatsApp / Push -->
+<div class="p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[22px] text-secondary">notifications_active</span>
+<div>
+<span class="text-label-md font-label-md text-on-surface">Alertes WhatsApp &amp; SMS</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Notification instantanée à chaque achat</p>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 ease-in-out p-0.5" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); this.classList.toggle('bg-primary-container'); this.classList.toggle('bg-surface-variant'); this.firstElementChild.classList.toggle('translate-x-5'); this.firstElementChild.classList.toggle('translate-x-0');" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary-container shadow-md ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<div class="h-px w-full bg-surface-variant/40"></div>
+<!-- Item Sécurité 2FA -->
+<div class="p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[22px] text-primary">lock</span>
+<div>
+<span class="text-label-md font-label-md text-on-surface">Double Authentification (2FA)</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Vérification par code OTP SMS lors du retrait</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary text-label-sm font-label-sm font-semibold">Activé</span>
+</div>
+<div class="h-px w-full bg-surface-variant/40"></div>
+<!-- Item Devise -->
+<div class="p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[22px] text-tertiary">currency_exchange</span>
+<div>
+<span class="text-label-md font-label-md text-on-surface">Devise d'encaissement</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Franc CFA d'Afrique de l'Ouest (XOF)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+<div class="h-px w-full bg-surface-variant/40"></div>
+<!-- Item Langue -->
+<div class="p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant">language</span>
+<div>
+<span class="text-label-md font-label-md text-on-surface">Langue du cockpit</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Français (Afrique)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Bas de page & actions système -->
+<section class="flex flex-col space-y-space-md pt-space-xs">
+<!-- Bascule Mode Acheteur / Public -->
+<button class="w-full flex items-center justify-between p-space-md rounded-2xl bg-surface-container-high hover:bg-surface-variant active:scale-[0.99] transition-all text-on-surface shadow-sm" type="button">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">swap_horiz</span>
+</div>
+<div class="text-left">
+<span class="text-label-md font-label-md font-semibold text-on-surface">Passer en mode Acheteur</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Découvrir les masterclasses des autres créateurs</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">chevron_right</span>
+</button>
+<!-- Support créateur dédié 24/7 -->
+<div class="p-space-md rounded-2xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-on-surface">Conciergerie Créateur 24/7</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Ligne directe WhatsApp réservée aux partenaires</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-variant text-secondary text-label-sm font-label-sm font-semibold transition-all" type="button">
+        Discuter
+      </button>
+</div>
+<!-- Liens annexes & déconnexion -->
+<div class="flex flex-col items-center space-y-space-sm pt-space-xs">
+<button class="flex items-center gap-2 text-label-md font-label-md text-error hover:text-error/80 py-2 px-4 rounded-full hover:bg-error-container/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Se déconnecter de Creators Pay</span>
+</button>
+<!-- Signature sécurité et version -->
+<div class="flex flex-col items-center text-center space-y-0.5 pt-2">
+<div class="flex items-center gap-1.5 text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-secondary">lock</span>
+<span>Chiffrement bancaire bout-en-bout 256-bit</span>
+</div>
+<span class="text-[11px] text-outline">Creators Pay Studio v2.4.1 (Build 2024.10)</span>
+</div>
+</div>
+</section>
+</div></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.5)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center w-14 h-12 text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm">Dashboard</span></a><a class="flex flex-col items-center justify-center w-14 h-12 text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="contenus" href="#"><span class="material-symbols-outlined text-[22px]">video_library</span><span class="font-label-sm text-label-sm">Contenus</span></a><a class="flex flex-col items-center justify-center w-14 h-12 text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="ajouter" href="#"><span class="material-symbols-outlined text-[22px]">add_circle</span><span class="font-label-sm text-label-sm">Ajouter</span></a><a class="flex flex-col items-center justify-center w-14 h-12 text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="revenus" href="#"><span class="material-symbols-outlined text-[22px]">payments</span><span class="font-label-sm text-label-sm">Revenus</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-12 transition-colors gap-0.5 text-primary font-semibold" data-path="profil" href="#"><span class="material-symbols-outlined text-[22px]">account_circle</span><span class="font-label-sm text-label-sm">Profil</span></a></div></nav>
+
+</body></html>

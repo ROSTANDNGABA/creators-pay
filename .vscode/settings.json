@@ -3,5 +3,15 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+  "files.associations": {
+    "supabase/migrations/*.sql": "sql",
+    "supabase/tests/*.sql": "sql"
+  },
+  "[sql]": {
+    "editor.defaultFormatter": null
+  },
+  "sql.linter.run": "off",
+  "mssql.intelliSense.enableErrorChecking": false,
+  "typescript.tsdk": "node_modules/typescript/lib"
 }

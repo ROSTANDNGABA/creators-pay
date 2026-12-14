@@ -1,0 +1,388 @@
+<!DOCTYPE html><html class="dark" lang="fr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#2a1700", "tertiary-fixed": "#ffddb8", "inverse-on-surface": "#313030", "on-secondary": "#003829", "on-secondary-container": "#004936", "on-background": "#e5e2e1", "surface": "#131313", "on-tertiary-container": "#fffaf9", "surface-container": "#201f1f", "outline": "#938ea1", "surface-container-lowest": "#0e0e0e", "error": "#ffb4ab", "on-error-container": "#ffdad6", "inverse-surface": "#e5e2e1", "on-tertiary": "#472a00", "on-primary-fixed": "#1c0062", "on-primary-container": "#fffaff", "primary": "#cabeff", "on-primary": "#31009a", "error-container": "#93000a", "outline-variant": "#484555", "tertiary-fixed-dim": "#ffb95f", "secondary-fixed": "#65fbcb", "surface-variant": "#353534", "surface-container-highest": "#353534", "on-error": "#690005", "secondary": "#41deb0", "primary-container": "#7657f6", "on-surface": "#e5e2e1", "tertiary": "#ffb95f", "on-secondary-fixed-variant": "#00513d", "background": "#131313", "surface-bright": "#3a3939", "tertiary-container": "#a36700", "secondary-container": "#00c295", "secondary-fixed-dim": "#41deb0", "on-surface-variant": "#c9c4d8", "primary-fixed": "#e6deff", "on-secondary-fixed": "#002117", "inverse-primary": "#603edf", "primary-fixed-dim": "#cabeff", "on-primary-fixed-variant": "#481ac7", "surface-tint": "#cabeff", "surface-container-high": "#2a2a2a", "surface-dim": "#131313", "surface-container-low": "#1c1b1b", "on-tertiary-fixed-variant": "#653e00" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "space-lg": "1.5rem", "margin": "2rem", "space-md": "1rem", "gutter": "1.5rem", "margin-mobile": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-mobile": "1rem" }, "fontFamily": { "body-md": ["Inter"], "headline-lg": ["Manrope"], "label-lg": ["Inter"], "metric-num-md": ["Inter"], "display-lg-mobile": ["Manrope"], "body-lg": ["Inter"], "label-md": ["Inter"], "headline-sm": ["Manrope"], "metric-num-lg": ["Inter"], "display-lg": ["Manrope"], "metric-num-sm": ["Inter"], "headline-lg-mobile": ["Manrope"], "headline-md": ["Manrope"], "label-sm": ["Inter"], "body-sm": ["Inter"] }, "fontSize": { "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "metric-num-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "metric-num-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "metric-num-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "500" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="CREATORS PAY Logo" class="w-9 h-9 rounded-DEFAULT object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ2_mQ8eXf0S4us-vgCqzoAeBCi0lKZAlEfqErkLFVEZ3xqS4D_lVUsaMBsvhXRiK9pPdHtLzXDgcU7ToSma6LqxdO-jS8STXhLECBV7E7y7Y2Irh-UuNE-2ZVFGUfyPWXrzco_LfGoFHnBYMcyAPUq5CT8AU5BMYkOASjYKkQxt9jo1n0P3sRkGMqsWBjbGYl8tfQikfbs-nwLtn1vESJmH8xrAcFdm7o1wvghsccYf-YfjU9FoGRtg"><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface truncate">Gestion Des Masterclasses</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate hidden sm:block">CREATORS PAY</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Rechercher ou filtrer" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">tune</span></button><button aria-label="Ajouter un contenu" class="relative w-11 h-11 flex items-center justify-center rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary active:scale-95 transition-all shadow-[0_2px_8px_rgba(118,87,246,0.3)]" type="button"><span class="material-symbols-outlined text-[22px]">add</span></button><div class="relative flex items-center justify-center p-0.5 ml-1"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNjsE8ER_0VORdZNBNCmURJoXmmEg0W3Cv_E2SF1rakoVcPXwJMSrQ2I1N2UsvIRL-oZVAE2upiLf0ZtOsuK3QcWcAzKcBZ15iKklGMiYr2tN1Bb39O6ezW6nm5xqAX6KBj59JiLwlq26TSXxX1heLXA601Z_0KAq5mWLNzYj0Tp6Qgc3W-Qmq8OOFi9Vl_M7_LwEw4SewH-nU6ml3XBjOp499A5xS5K_qtm0KBQKV"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface"></span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-gutter-mobile gap-space-lg pb-space-xl">
+<!-- Header & Overview Block -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-semibold tracking-tight">
+          Mes Masterclasses &amp; Formations
+        </h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          Cockpit Pro
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Gérez vos vidéos monétisées, suivez l'engagement et ajustez vos tarifs.
+      </p>
+</div>
+<!-- Quick CTA Button -->
+<button class="w-full flex items-center justify-center gap-2 py-3 px-space-lg rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-md hover:bg-primary hover:text-on-primary transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+      Publier une nouvelle vidéo
+    </button>
+<!-- 3 Compact KPI Cards (Horizontal Responsive Grid) -->
+<div class="grid grid-cols-3 gap-space-xs">
+<!-- KPI 1 -->
+<div class="flex flex-col p-3 rounded-DEFAULT bg-surface-container-low gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Vidéos</span>
+<span class="material-symbols-outlined text-primary text-[18px]">smart_display</span>
+</div>
+<div class="font-metric-num-md text-metric-num-md text-on-surface font-bold">12</div>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">arrow_upward</span>+2 ce mois
+        </span>
+</div>
+<!-- KPI 2 -->
+<div class="flex flex-col p-3 rounded-DEFAULT bg-surface-container-low gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Vues</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">visibility</span>
+</div>
+<div class="font-metric-num-md text-metric-num-md text-on-surface font-bold">48.2K</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">
+          Complétion 78%
+        </span>
+</div>
+<!-- KPI 3 -->
+<div class="flex flex-col p-3 rounded-DEFAULT bg-surface-container-low gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Revenus</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">payments</span>
+</div>
+<div class="font-label-md text-label-md sm:font-metric-num-sm sm:text-metric-num-sm text-on-surface font-bold truncate">1 420 000 F</div>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">trending_up</span>+24.5%
+        </span>
+</div>
+</div>
+</section>
+<!-- Search, Filters & Sorting Toolbar -->
+<section class="flex flex-col gap-space-sm">
+<!-- Search Bar -->
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-full bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container shadow-inner transition-colors" placeholder="Rechercher parmi mes vidéos..." type="text">
+</div>
+<!-- Scrollable Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container transition-all" type="button">
+        Toutes (12)
+      </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        Actives (9)
+      </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        VIP Exclusif (7)
+      </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        À l'acte / PPV (3)
+      </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        Brouillons (2)
+      </button>
+<button class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" type="button">
+        Archivées (1)
+      </button>
+</div>
+<!-- Quick Sorter -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+<span>Trier par :</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-full">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold" type="button">
+          Plus récentes
+        </button>
+<button class="px-2.5 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" type="button">
+          Plus rentables
+        </button>
+</div>
+</div>
+</section>
+<!-- Interactive Masterclass List -->
+<section class="flex flex-col gap-space-md">
+<!-- Masterclass 1: Phare Haute Rentabilité -->
+<article class="flex flex-col rounded-DEFAULT bg-surface-container-low overflow-hidden shadow-md group hover:bg-surface-container transition-all">
+<!-- Thumbnail Header -->
+<div class="relative w-full aspect-video overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dark aesthetic cinematic tech studio with purple backlight, high-end professional camera, warm neon violet tones, crisp 4k African creator studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8fTXLX-So6Y9cLMAN7_8TWNZItZUWssFtMd5p9g6L9SxN1Jmwhd1nPUY2cM8v9VyWobSxMatY_rd1IBOgi9mhEFxLPHciSn2e2JY3-gTSQrx_eVjxS92eu4yorHYg7qRBbNtFpi-cCabxqjdYrCQD00LpUCTKWpfrqvyj-BAUXSyMEmd3CcVsh6Muw24504pKLYkR-W7gJa0bQZXGKruV1NWDwt_pdJw0pAO-B6Rx">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/40"></div>
+<!-- Live status pill -->
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">En ligne • Monétisée</span>
+</div>
+<!-- Duration & 4k tags -->
+<div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-primary/20 backdrop-blur-md font-label-sm text-label-sm text-primary font-bold">
+            Flux 4K YouTube
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-sm text-label-sm text-on-surface font-semibold">
+            45:20
+          </span>
+</div>
+</div>
+<!-- Card Body -->
+<div class="flex flex-col p-space-md gap-space-sm">
+<!-- Badges Monetization -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold">
+            VIP Exclusif
+          </span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+            Pay-per-view (3 500 FCFA)
+          </span>
+</div>
+<!-- Title -->
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">
+          Masterclass : Dominer les algorithmes YouTube en Afrique de l'Ouest
+        </h2>
+<!-- Key Metrics Strip -->
+<div class="flex items-center justify-between py-2 px-3 rounded-DEFAULT bg-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Audience</span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">14.8K vues</span>
+</div>
+<div class="flex flex-col text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Acheteurs</span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">842 VIP</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Revenus</span>
+<span class="font-metric-num-sm text-metric-num-sm text-secondary font-bold">685 000 F</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between pt-1 gap-2">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-surface-container-high text-on-surface hover:text-primary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">insights</span>
+            Statistiques
+          </button>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-surface-container-high text-on-surface hover:text-secondary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+            Modifier
+          </button>
+<button aria-label="Plus d'actions" class="w-9 h-9 shrink-0 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Masterclass 2: Best-seller Business SaaS -->
+<article class="flex flex-col rounded-DEFAULT bg-surface-container-low overflow-hidden shadow-md group hover:bg-surface-container transition-all">
+<div class="relative w-full aspect-video overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern dark software dashboard mockup on sleek tablet screen with fintech mobile money graphics, subtle ultraviolet reflections and emerald accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX8nXZI2mSc5AJNHrjON8xnbgTjnACB4vAWAd5xm1w_G6Il2WmJa3ejLLE9caLfqIs7QswTusAuUMmWu9WB2p7C-lqukTs8KWCYHoH9um1buZ8sUh_QTgV_65qaI7kIHKw6Hxo00tZZ4pYVMGV4wQ_D6oWTAUs-dovo-CYQYlS-pUSSwZymaJK-LJaxc5b4rnrh5aWjlcnqmgR4TtceHb1ejFHtwM6cXAp-WkdO0vt">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/40"></div>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">En ligne • Monétisée</span>
+</div>
+<div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-secondary/20 backdrop-blur-md font-label-sm text-label-sm text-secondary font-bold">
+            4K HDR
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-sm text-label-sm text-on-surface font-semibold">
+            38:15
+          </span>
+</div>
+</div>
+<div class="flex flex-col p-space-md gap-space-sm">
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold">
+            VIP Exclusif
+          </span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Complétion 84%
+          </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">
+          Créer et Vendre un SaaS en Afrique francophone avec Mobile Money
+        </h2>
+<!-- Completion Micro Bar -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Rétention apprenants</span>
+<span class="text-secondary font-semibold">84%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+<!-- Key Metrics Strip -->
+<div class="flex items-center justify-between py-2 px-3 rounded-DEFAULT bg-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Portée</span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">18.2K vues</span>
+</div>
+<div class="flex flex-col text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Inscrits</span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">1 020 pro</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Revenus</span>
+<span class="font-metric-num-sm text-metric-num-sm text-secondary font-bold">510 000 F</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between pt-1 gap-2">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-surface-container-high text-on-surface hover:text-primary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">insights</span>
+            Statistiques
+          </button>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-surface-container-high text-on-surface hover:text-secondary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+            Modifier
+          </button>
+<button aria-label="Plus d'actions" class="w-9 h-9 shrink-0 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Masterclass 3: Bootcamp PPV Spécifique -->
+<article class="flex flex-col rounded-DEFAULT bg-surface-container-low overflow-hidden shadow-md group hover:bg-surface-container transition-all">
+<div class="relative w-full aspect-video overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Smartphone showing social media sales analytics and notification badges, soft neon atmosphere in dark modern workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrGsuajRMnckpkxTzUus-BsVv6UrLy8c26inpI7xizpNya7jSEgrW7_92twP-38kZ832fVpm2KyzW5NMhVjWxvhpc1ViXhdyEGj3Ng6vVqmjJExWZbh6E_yRvtPMGkN9A96EDuCw77zf_8LGif1cwt-jozrR5WQI24bt7vlzpYBiXDaC46rOguwYiksZB752nhaCdLWFrnXuqVEhB6sP4VOP2SSHP9KsQ3xDM74yI_">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-black/40"></div>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">En ligne</span>
+</div>
+<div class="absolute bottom-2.5 right-2.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-sm text-label-sm text-on-surface font-semibold">
+            1h 12m
+          </span>
+</div>
+</div>
+<div class="flex flex-col p-space-md gap-space-sm">
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+            Pay-per-view uniquement • 5 000 FCFA
+          </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">
+          Bootcamp Copywriting : Vendre avec WhatsApp et Instagram en 2024
+        </h2>
+<!-- Key Metrics Strip -->
+<div class="flex items-center justify-between py-2 px-3 rounded-DEFAULT bg-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Vues</span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">6.4K</span>
+</div>
+<div class="flex flex-col text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ventes directes</span>
+<span class="font-metric-num-sm text-metric-num-sm text-on-surface font-semibold">225 pass</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total PPV</span>
+<span class="font-metric-num-sm text-metric-num-sm text-secondary font-bold">225 000 F</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between pt-1 gap-2">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-surface-container-high text-on-surface hover:text-primary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">insights</span>
+            Statistiques
+          </button>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-surface-container-high text-on-surface hover:text-secondary font-label-md text-label-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+            Modifier
+          </button>
+<button aria-label="Plus d'actions" class="w-9 h-9 shrink-0 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Masterclass 4: Brouillon en cours -->
+<article class="flex flex-col rounded-DEFAULT bg-surface-container-low/70 overflow-hidden shadow-sm">
+<div class="relative w-full aspect-video overflow-hidden bg-surface-container-lowest opacity-60">
+<img class="w-full h-full object-cover filter grayscale" data-alt="Subdued monochrome silhouette of business founders meeting around glass conference table in a modern African incubator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxrd2bUpK_4AHY28cBkzFzFdMThaR96bCJkC4LNsCbK9pqQt7OaLAr32VlyTqovCMJCNUViewUYvF8JTeo5LkOtumFw7uZf9RztHENPV88vOEbImfZwqwQCI8USPG1TXCwcARvITCbDzKI4IJHT96J-MyJM-rm20nw3zySb9zr-rk8Pi4Po5JwFI_ygj09XvfYfs6GoPqfEpy_VU851TvHTZIKn4-Ea7Sj2C9TAbry">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-xs"></div>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/30 text-tertiary backdrop-blur-md">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm font-semibold">Brouillon non publié</span>
+</div>
+<div class="absolute bottom-2.5 right-2.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 font-label-sm text-label-sm text-on-surface-variant">
+            24:00
+          </span>
+</div>
+</div>
+<div class="flex flex-col p-space-md gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-snug">
+          Financement de Startup : Négocier avec des Business Angels africains
+        </h2>
+<div class="flex items-center gap-2 p-2 rounded-DEFAULT bg-surface-container text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">pending</span>
+<span>Étape 2/3 - Règles de prix en attente</span>
+</div>
+<!-- Step Actions -->
+<div class="flex items-center justify-between pt-1 gap-2">
+<button class="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            Reprendre la publication
+          </button>
+<button aria-label="Supprimer le brouillon" class="w-9 h-9 shrink-0 flex items-center justify-center rounded-full bg-surface-container-high text-error hover:bg-error-container hover:text-on-error-container transition-all active:scale-90" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Growth & Monetization Advice Card -->
+<section class="flex flex-col p-space-md rounded-DEFAULT bg-surface-container gap-space-sm shadow-md">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[22px]">lightbulb</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Conseil Creators Pay</span>
+<span class="w-1 h-1 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">+38% conversion</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+          Les masterclasses avec un extrait gratuit de 5 minutes convertissent <strong>38% plus d'abonnés VIP</strong> en Afrique de l'Ouest.
+        </p>
+</div>
+</div>
+<button class="w-full py-2 px-3 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1.5 active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">tune</span>
+      Activer sur mes vidéos
+    </button>
+</section>
+<!-- Security and Anti-Rip Assurance Badge -->
+<footer class="flex items-center justify-center gap-2 py-3 px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span>Chiffrement Anti-Rip actif sur 100% de vos vidéos publiées</span>
+</footer>
+</div>
+<script>
+  // Simple interactive filter toggle without mutating styles
+  document.querySelectorAll('.filter-chip').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary-container');
+        b.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      button.classList.add('bg-primary-container', 'text-on-primary-container');
+      button.classList.remove('bg-surface-container', 'text-on-surface-variant');
+    });
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.5)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center w-14 h-12 text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm">Dashboard</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-12 transition-colors gap-0.5 text-primary font-semibold" data-path="gestion-des-masterclasses" href="#"><span class="material-symbols-outlined text-[22px]">video_library</span><span class="font-label-sm text-label-sm">Contenus</span></a><a class="flex flex-col items-center justify-center w-14 h-12 text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="ajouter" href="#"><span class="material-symbols-outlined text-[22px]">add_circle</span><span class="font-label-sm text-label-sm">Ajouter</span></a><a class="flex flex-col items-center justify-center w-14 h-12 text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="revenus" href="#"><span class="material-symbols-outlined text-[22px]">payments</span><span class="font-label-sm text-label-sm">Revenus</span></a><a class="flex flex-col items-center justify-center w-14 h-12 text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="profil" href="#"><span class="material-symbols-outlined text-[22px]">account_circle</span><span class="font-label-sm text-label-sm">Profil</span></a></div></nav>
+
+</body></html>

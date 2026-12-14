@@ -1,0 +1,572 @@
+<!DOCTYPE html><html class="dark" lang="fr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-container": "#a36700", "on-background": "#e5e2e1", "on-secondary-fixed": "#002117", "secondary-fixed-dim": "#41deb0", "inverse-surface": "#e5e2e1", "inverse-on-surface": "#313030", "on-tertiary": "#472a00", "on-tertiary-fixed": "#2a1700", "on-primary": "#31009a", "surface-container-low": "#1c1b1b", "primary-container": "#7657f6", "on-secondary": "#003829", "secondary": "#41deb0", "error-container": "#93000a", "surface-container": "#201f1f", "on-primary-fixed": "#1c0062", "surface-bright": "#3a3939", "surface-tint": "#cabeff", "primary-fixed-dim": "#cabeff", "on-tertiary-container": "#fffaf9", "on-error": "#690005", "on-surface-variant": "#c9c4d8", "secondary-container": "#00c295", "on-secondary-container": "#004936", "background": "#131313", "surface-container-high": "#2a2a2a", "surface": "#131313", "tertiary-fixed": "#ffddb8", "on-surface": "#e5e2e1", "surface-dim": "#131313", "outline-variant": "#484555", "on-secondary-fixed-variant": "#00513d", "surface-variant": "#353534", "secondary-fixed": "#65fbcb", "inverse-primary": "#603edf", "outline": "#938ea1", "on-error-container": "#ffdad6", "on-tertiary-fixed-variant": "#653e00", "error": "#ffb4ab", "on-primary-fixed-variant": "#481ac7", "on-primary-container": "#fffaff", "primary": "#cabeff", "tertiary": "#ffb95f", "surface-container-highest": "#353534", "primary-fixed": "#e6deff", "tertiary-fixed-dim": "#ffb95f", "surface-container-lowest": "#0e0e0e" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-lg": "1.5rem", "margin": "2rem", "space-xl": "2.5rem", "gutter-mobile": "1rem", "margin-mobile": "1rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-sm": [ "Inter" ], "display-lg": [ "Manrope" ], "headline-lg-mobile": [ "Manrope" ], "metric-num-sm": [ "Inter" ], "body-lg": [ "Inter" ], "body-md": [ "Inter" ], "headline-sm": [ "Manrope" ], "display-lg-mobile": [ "Manrope" ], "label-md": [ "Inter" ], "headline-md": [ "Manrope" ], "label-lg": [ "Inter" ], "metric-num-lg": [ "Inter" ], "headline-lg": [ "Manrope" ], "label-sm": [ "Inter" ], "metric-num-md": [ "Inter" ] }, "fontSize": { "body-sm": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "headline-lg-mobile": [ "26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "metric-num-sm": [ "16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-sm": [ "18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" } ], "display-lg-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" } ], "headline-md": [ "22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "metric-num-lg": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "600" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "metric-num-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between py-space-lg px-space-md shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="flex flex-col gap-space-lg"><div class="flex items-center justify-between px-space-sm"><div class="flex items-center gap-space-sm"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuATOK0EgfMJVih5tHFSpfLch0mTG5wvJDuqazAbx_TRM6gzT6_gGwKwN_CZe-TU7O-i2y-JWNykSay6CLeWrbVIIC3oZClxecQR1cO822S21XiJ8FFSlz92sVkKxI4xkZ7WXR0n9AWmvEXGrmDKfX19fwtOHOjfLL5jrhWedBaKbntmSr2wZfQYI9fhPaXTK4cIPhJ7f3JL-2ZjbCQzbu3FiJ7DKYMFxy9UP6iDlnQu-3Qpo93oXvtoxg" alt="CREATORS PAY Logo" class="w-9 h-9 rounded-lg object-contain bg-surface-container-high shadow-[0_0_16px_rgba(118,87,246,0.35)]"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface uppercase">CREATORS PAY</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Administration</span></div></div><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container-highest text-primary font-semibold uppercase tracking-wider">SUPER ADMIN</span></div><div class="px-space-sm py-space-xs"><div class="text-[11px] font-label-sm uppercase tracking-wider text-outline mb-space-xs font-semibold">Module d'Exploitation</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_16px_rgba(118,87,246,0.25)]"><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="vue-densemble-kpis" href="#">Vue d'ensemble / KPIs</a><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="gestion-des-createurs" href="#">Gestion des Créateurs</a><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="moderation-masterclasses-contenus" href="#">Modération Masterclasses</a><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="payouts-retraits-mobile-money" href="#">Payouts Mobile Money</a><a class="flex items-center px-space-sm py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="journal-daudit-securite" href="#">Journal d'Audit &amp; Sécurité</a><a class="flex items-center px-space-sm py-2.5 rounded bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_16px_rgba(118,87,246,0.25)] transition-colors font-label-lg text-label-lg" data-path="parametres-systeme-frais-de-plateforme" href="#">Paramètres Système &amp; Frais</a></nav></div></div><div class="flex flex-col gap-space-sm p-space-sm rounded bg-surface-container"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline uppercase">Nœud Gateway Core</span><span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-secondary"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>En Ligne</span></div><div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden"><div class="bg-secondary h-full w-full rounded-full"></div></div><div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>Latence API</span><span class="font-metric-num-sm text-metric-num-sm text-on-surface">14 ms</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 px-gutter shadow-[0_1px_8px_rgba(0,0,0,0.15)] flex items-center justify-between"><div class="flex items-center gap-space-md flex-1 max-w-2xl"><nav class="hidden xl:flex items-center gap-2 font-label-md text-label-md text-on-surface-variant whitespace-nowrap"><span class="hover:text-on-surface transition-colors">Administration</span><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><span class="text-on-surface font-semibold">Paramètres Système &amp; Frais de Plateforme</span></nav><div class="relative w-full max-w-md"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full pl-9 pr-space-md py-1.5 rounded-full bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container transition-all" placeholder="Rechercher un paramètre, une commission, un palier..." type="text"></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-2 px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(65,222,176,0.6)]"></span><span class="font-label-sm text-label-sm text-on-surface">Nœud Passerelle Mobile Money : <span class="text-secondary font-semibold">Opérationnel 100%</span></span></div><div class="relative cursor-pointer"><button aria-label="Notifications" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><span class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-[10px] font-bold shadow-[0_0_8px_rgba(163,103,0,0.4)]">5</span></div><div class="flex items-center gap-space-sm pl-space-xs py-1 pr-space-sm rounded-full bg-surface-container-low"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-label-sm text-label-sm font-semibold text-on-surface leading-tight">Amadou Diallo</span><span class="font-label-sm text-[10px] text-primary leading-tight font-medium">Lead Ops &amp; Conformité</span></div><span class="material-symbols-outlined text-[16px] text-outline ml-1">expand_more</span></div></div></header><main class="w-full pt-16 px-gutter bg-surface min-h-screen"><div class="flex flex-col w-full gap-space-lg pb-space-xl">
+<!-- 1. EN-TÊTE DE SECTION & BARRE D'ACTIONS -->
+<div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Journal d'Audit &amp; Sécurité Système</h1>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/15 text-secondary border-0 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">SIEM &amp; SOC Actifs • Surveillance 24/7 (Multi-Nœuds)</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Traçabilité immuable des événements système, détection d'anomalies de transactions Mobile Money, conformité anti-blanchiment BCEAO et intégrité cryptographique DRM.
+      </p>
+</div>
+<!-- Actions Rapides SOC -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+<span>Exporter Registre (SHA-256)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified</span>
+<span>Vérifier Merkle Tree</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-full bg-primary-container text-on-primary-container hover:brightness-110 transition-all font-label-lg text-label-lg shadow-[0_4px_20px_rgba(118,87,246,0.35)]">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Configurer Alertes &amp; Webhooks</span>
+</button>
+</div>
+</div>
+<!-- 2. CARTES KPI DE SANTÉ SÉCURITÉ & AUDIT -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="flex flex-col justify-between p-space-lg rounded bg-surface-container-low shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Événements Audités Aujourd'hui</span>
+<span class="font-metric-num-lg text-metric-num-lg text-on-surface font-bold tracking-tight">142 850</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+          +18% pic de trafic
+        </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Intégrité : <strong class="text-secondary font-semibold">100% immuable</strong></span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="flex flex-col justify-between p-space-lg rounded bg-surface-container-low shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Alertes Fraude &amp; Sécurité</span>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-num-lg text-metric-num-lg text-tertiary font-bold tracking-tight">3</span>
+<span class="font-label-md text-label-md text-on-surface-variant">actives</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">drive_file_rename_outline</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md">
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">2 en cours • 1 neutralisée</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Faux positifs &lt; 0.01%</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="flex flex-col justify-between p-space-lg rounded bg-surface-container-low shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Violations DRM &amp; Screen Rips</span>
+<span class="font-metric-num-lg text-metric-num-lg text-on-surface font-bold tracking-tight">47 bloquées</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">screen_lock_portrait</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md">
+<span class="font-label-sm text-label-sm text-error font-semibold">Anti-mirroring actif</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">100% tokens révoqués</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="flex flex-col justify-between p-space-lg rounded bg-surface-container-low shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Audits BCEAO &amp; Conformité AML</span>
+<span class="font-metric-num-lg text-metric-num-lg text-secondary font-bold tracking-tight">Conforme 100%</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Soumission dans <strong class="text-on-surface">6 jours</strong></span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Clé HSM Opérationnelle</span>
+</div>
+</div>
+</div>
+<!-- 3. BANDEAU DE STATUT DES SYSTÈMES CRITIQUES EN DIRECT -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-sm p-space-sm rounded bg-surface-container-lowest shadow-inner">
+<div class="flex items-center gap-space-sm p-space-sm rounded bg-surface-container-low">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(65,222,176,0.5)]"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Vault KMS Cryptographique</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">En Ligne • Latence 1.8 ms</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm p-space-sm rounded bg-surface-container-low">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(65,222,176,0.5)]"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">BCEAO AML Engine v3.4</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Vélocité &amp; Profiling actif</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm p-space-sm rounded bg-surface-container-low">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(65,222,176,0.5)]"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">DRM Dynamic Watermark</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Flux HLS stéganographique (99.99%)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm p-space-sm rounded bg-surface-container-low">
+<div class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(202,190,255,0.5)]"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Merkle Root Synchronisé</span>
+<span class="font-label-sm text-[11px] text-primary font-mono font-medium">Hash #9f8c...b21e (il y a 14s)</span>
+</div>
+</div>
+</div>
+<!-- 4. FILTRES AVANCÉS & RECHERCHE FORENSIQUE -->
+<div class="flex flex-col gap-space-md p-space-md rounded bg-surface-container-low shadow-sm">
+<!-- Barre Recherche & Période -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">manage_search</span>
+<input class="w-full pl-11 pr-space-md py-2.5 rounded-full bg-surface-container text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container transition-all" placeholder="Rechercher par hash, ID transaction (#TXN-...), IP, admin (Amadou D.), créateur (@yvandigital)..." type="text">
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center p-1 rounded-full bg-surface-container text-on-surface-variant">
+<button class="px-space-sm py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold transition-colors">Dernières 24h</button>
+<button class="px-space-sm py-1.5 rounded-full hover:text-on-surface font-label-sm text-label-sm transition-colors">7 jours</button>
+<button class="px-space-sm py-1.5 rounded-full hover:text-on-surface font-label-sm text-label-sm transition-colors">30 jours</button>
+<button class="px-space-sm py-1.5 rounded-full hover:text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1">
+<span>Personnalisé</span>
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Filtres Pills par Sévérité & Modules -->
+<div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-sm pt-space-xs">
+<!-- Sévérité -->
+<div class="flex items-center gap-2 overflow-x-auto w-full xl:w-auto pb-1 xl:pb-0">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold mr-1">Sévérité :</span>
+<button class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold whitespace-nowrap shadow-sm">Tous (142k)</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm whitespace-nowrap">Info (138k)</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-tertiary hover:bg-surface-container-high font-label-sm text-label-sm whitespace-nowrap">Avertissement (3.2k)</button>
+<button class="px-3 py-1 rounded-full bg-surface-container text-error hover:bg-surface-container-high font-label-sm text-label-sm whitespace-nowrap">Critique / Alerte (14)</button>
+<button class="px-3 py-1 rounded-full bg-error-container/20 text-error font-label-sm text-label-sm font-semibold whitespace-nowrap">Blocages Auto (47)</button>
+</div>
+<!-- Module / Catégorie -->
+<div class="flex items-center gap-2 overflow-x-auto w-full xl:w-auto pb-1 xl:pb-0">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold mr-1">Périmètre :</span>
+<select class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm border-0 focus:ring-1 focus:ring-primary-container cursor-pointer">
+<option>Tous les flux d'exploitation</option>
+<option>Transactions &amp; Payouts Mobile Money</option>
+<option>Conformité KYC / AML (BCEAO)</option>
+<option>Authentification &amp; Accès Admin</option>
+<option>Violations DRM &amp; Contenus</option>
+<option>Modifications Système &amp; Tarifs</option>
+</select>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-outline hover:text-on-surface" title="Réinitialiser filtres">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 5. TABLEAU FORENSIQUE DES LOGS D'AUDIT DÉTAILLÉ (Data Grid) -->
+<div class="flex flex-col rounded bg-surface-container-low overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3.5 px-space-md font-semibold">Horodatage</th>
+<th class="py-3.5 px-space-md font-semibold">Sévérité / Événement</th>
+<th class="py-3.5 px-space-md font-semibold">Périmètre / Module</th>
+<th class="py-3.5 px-space-md font-semibold">Acteur / Contexte Réseau</th>
+<th class="py-3.5 px-space-md font-semibold">Détails de l'Audit Forensique</th>
+<th class="py-3.5 px-space-md font-semibold">Réf / Hash Merkle</th>
+<th class="py-3.5 px-space-md text-right font-semibold">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/40 font-body-sm text-body-sm">
+<!-- Ligne 1 : Critique / DRM -->
+<tr class="hover:bg-surface-container/60 transition-colors bg-error-container/5">
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Aujourd'hui 14:42:05</span>
+<span class="text-[11px] text-error">il y a 3 min</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/25 text-error font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+                CRITIQUE - RIP DÉTECTÉ
+              </span>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-error">shield_locked</span>
+<span class="font-semibold text-on-surface">DRM Protection™</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">User ID #USR-8419</span>
+<span class="font-mono text-[11px] text-on-surface-variant">154.120.45.18 (Abidjan, Orange CI)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md max-w-md">
+<p class="text-on-surface leading-tight">
+                Tentative d'enregistrement d'écran détectée sur Masterclass <strong class="text-primary">#MC-449</strong> (Yvan K.). Filigrane dynamique invisible activé, session révoquée en 64ms.
+              </p>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-1 font-mono text-[11px] text-primary bg-surface-container px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[13px]">key</span>
+<span>HASH_DRM_88c4...f901</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                  Inspecter
+                </button>
+<button class="px-2.5 py-1 rounded-full bg-error text-on-error hover:brightness-110 font-label-sm text-label-sm font-semibold transition-colors">
+                  Bannir
+                </button>
+</div>
+</td>
+</tr>
+<!-- Ligne 2 : Alerte AML / BCEAO -->
+<tr class="hover:bg-surface-container/60 transition-colors bg-tertiary-container/5">
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Aujourd'hui 14:15:32</span>
+<span class="text-[11px] text-tertiary">il y a 30 min</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/25 text-tertiary font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                ALERTE AML / BCEAO
+              </span>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">account_balance_wallet</span>
+<span class="font-semibold text-on-surface">Payouts (Wave SN)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">@amina_tech (#CP-87910)</span>
+<span class="font-mono text-[11px] text-on-surface-variant">197.234.12.89 (Dakar, Sonatel)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md max-w-md">
+<p class="text-on-surface leading-tight">
+                Demande de virement atypique de <strong class="text-tertiary">3 500 000 FCFA</strong> vers Wave Sénégal dépassant le seuil de vélocité habituel. Gel temporaire de 24h appliqué pour contrôle 2FA.
+              </p>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-1 font-mono text-[11px] text-tertiary bg-surface-container px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+<span>TXN_WAVE_SN_49182</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                  Dossier AML
+                </button>
+<button class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary hover:brightness-110 font-label-sm text-label-sm font-semibold transition-colors">
+                  Débloquer
+                </button>
+</div>
+</td>
+</tr>
+<!-- Ligne 3 : Conforme / Système -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Aujourd'hui 13:58:10</span>
+<span class="text-[11px] text-outline">il y a 47 min</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                CONFORME / INFO
+              </span>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">admin_panel_settings</span>
+<span class="font-semibold text-on-surface">Gouvernance Plateforme</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Amadou Diallo (Super Admin)</span>
+<span class="font-mono text-[11px] text-on-surface-variant">160.155.20.104 (Session SSO)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md max-w-md">
+<p class="text-on-surface-variant leading-tight">
+                Mise à jour de la grille tarifaire : Commission Créateurs VIP Pro ajustée à <strong class="text-on-surface">5.5%</strong> pour le palier &gt; 10M FCFA. Signature HSM effectuée.
+              </p>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-1 font-mono text-[11px] text-on-surface-variant bg-surface-container px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[13px]">pin</span>
+<span>AUDIT_CFG_0029</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap text-right">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                Voir Diff
+              </button>
+</td>
+</tr>
+<!-- Ligne 4 : Succès Payout -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Aujourd'hui 13:42:18</span>
+<span class="text-[11px] text-outline">il y a 1h 03</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                TRANSACTION VALIDÉE
+              </span>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">payments</span>
+<span class="font-semibold text-on-surface">Payout Instantané Wave CI</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">@yvandigital (#CP-88421)</span>
+<span class="font-mono text-[11px] text-on-surface-variant">+225 07 84 92 10 33</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md max-w-md">
+<p class="text-on-surface-variant leading-tight">
+                Décaissement instantané de <strong class="text-secondary">150 000 FCFA</strong> réussi vers Wave. Réf #RET-8942-CP. Délai d'exécution 2.4s. Conforme réglementation BCEAO.
+              </p>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-1 font-mono text-[11px] text-secondary bg-surface-container px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>TXN_WAVE_CI_994821</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap text-right">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                Reçu
+              </button>
+</td>
+</tr>
+<!-- Ligne 5 : Avertissement IAM -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Aujourd'hui 12:10:44</span>
+<span class="text-[11px] text-outline">il y a 2h 34</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                BRUTE-FORCE BLOQUÉ
+              </span>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">vpn_key_alert</span>
+<span class="font-semibold text-on-surface">Auth &amp; IAM</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">@koffi_builder (Cible)</span>
+<span class="font-mono text-[11px] text-on-surface-variant">41.202.219.12 (Lagos, Nigéria - Proxy VPN)</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md max-w-md">
+<p class="text-on-surface-variant leading-tight">
+                5 échecs de connexion consécutifs. Blocage temporaire de l'IP pour 60 minutes et notification de sécurité d'urgence transmise par SMS OTP.
+              </p>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap">
+<div class="flex items-center gap-1 font-mono text-[11px] text-on-surface-variant bg-surface-container px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[13px]">block</span>
+<span>SEC_AUTH_5514</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md whitespace-nowrap text-right">
+<button class="px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                Trace IP
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Live Stream Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-space-md bg-surface-container gap-space-sm">
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+          Flux WebSocket Immuable Connecté (100 msg/s)
+        </span>
+<span>•</span>
+<span>Affichage de 5 sur 142 850 événements</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-semibold transition-colors">Précédent</button>
+<span class="px-3 py-1 font-label-sm text-label-sm text-on-surface font-semibold bg-surface-container-lowest rounded-full">Page 1 / 2 857</span>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm font-semibold transition-colors">Suivant</button>
+</div>
+</div>
+</div>
+<!-- 6. VOLET D'INSPECTION FORENSIQUE APPROFONDIE (Focus Incident Actif) -->
+<div class="flex flex-col gap-space-md p-space-lg rounded bg-surface-container-low shadow-sm">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">csv</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">Fiche d'Investigation Forensique &amp; Chronique d'Attaque</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dossier d'incident sélectionné : <strong class="text-error font-mono font-semibold">INCIDENT_DRM_MC449_USR8419</strong></span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-mono">Signé HSM #KMS-WESTAFRICA-01</span>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+<span class="material-symbols-outlined text-[16px]">print</span>
+          Rapport Judiciaire PDF
+        </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md pt-space-xs">
+<!-- Colonne 1 : Empreinte Matérielle & Télémesure -->
+<div class="flex flex-col gap-space-sm p-space-md rounded bg-surface-container">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">1. Empreinte Machine &amp; Télémesure Client</span>
+<div class="flex flex-col gap-2 font-mono text-[12px] text-on-surface">
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-on-surface-variant">OS &amp; Navigateur:</span>
+<span>Android 14 / Chrome 122 Mobile</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-on-surface-variant">Canvas Fingerprint:</span>
+<span>#CFP_e89104fa2</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-on-surface-variant">Capture Method:</span>
+<span class="text-error font-semibold">Screen Recording API Hook</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-on-surface-variant">Fournisseur d'Accès:</span>
+<span>AS37120 Orange Côte d'Ivoire</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-high/40 px-2 rounded">
+<span class="text-on-surface-variant">Résolution &amp; Écran:</span>
+<span>2400 x 1080 @ 120Hz (HDR)</span>
+</div>
+</div>
+</div>
+<!-- Colonne 2 : Filigrane Dynamique Stéganographique -->
+<div class="flex flex-col gap-space-sm p-space-md rounded bg-surface-container">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">2. Preuve Visuelle Filigrane Stéganographique</span>
+<span class="font-label-sm text-[11px] text-secondary font-semibold">Incrustation 100% Retrouvée</span>
+</div>
+<div class="relative w-full h-36 rounded bg-surface-container-lowest overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-60" data-alt="Digital forensic evidence preview showing dark video stream frame with dynamic translucent security watermark reading CREATORS PAY USR 8419 timestamped and glowing neon violet details against high tech dark cockpit background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDJkvAUZ0qwa7rlpljtClVyVlfR6j64pfqyIRhNM-_DIBovK6m93neSgc4_950mNDzZVc1-3yN1J6wVMxz9CxlNHltNCOE4En-r5wM8tSqzzSznyamPmOSWJhxMgG0sot-P1dNZYEGeaVbppZuvj0AOfy5AZG7pAXvhPwhZcOvCiwz4Ja3EeiWoN-qHMY9V9eO6VeruZks0rVl-oPPHVf0ddseQ6hQ0QA5_QQCMNwR">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center pointer-events-none">
+<span class="font-mono text-[11px] text-secondary font-bold tracking-widest bg-background/80 px-2 py-0.5 rounded shadow">CP-PAY-AUDIT #USR-8419 • 154.120.45.18</span>
+<span class="font-label-sm text-[10px] text-error mt-1 bg-error-container/80 text-on-error-container px-2 py-0.5 rounded">RÉVOCATION IMMÉDIATE BUFFER [FRAME 14,892]</span>
+</div>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Ce tag forensique stéganographique permet d'engager des poursuites pour violation de propriété intellectuelle.</span>
+</div>
+<!-- Colonne 3 : Arbre de Décision Automatique SOC -->
+<div class="flex flex-col gap-space-sm p-space-md rounded bg-surface-container">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">3. Réaction Automatisée SIEM (T=0 à T+64ms)</span>
+<div class="flex flex-col gap-2.5">
+<div class="flex items-start gap-2">
+<div class="w-5 h-5 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary mt-0.5">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">T+0ms : Détection Hook Affichage</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Interception API MediaProjection Android</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<div class="w-5 h-5 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary mt-0.5">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">T+18ms : Blackout Tampon Vidéo</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Injection écran noir et purge clé DRM EME</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<div class="w-5 h-5 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary mt-0.5">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">T+34ms : Révocation du Token JWT</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Blacklist Redis propagée sur 6 edge CDNs</span>
+</div>
+</div>
+<div class="flex items-start gap-2">
+<div class="w-5 h-5 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mt-0.5">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">T+64ms : Écriture Immuable au Registre</span>
+<span class="font-label-sm text-[11px] text-primary font-mono font-medium">Bloc chiffré inclus dans Merkle #9f8c...b21e</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 7. FOOTER DE CONFORMITÉ & RASSURANCE BANCAIRE -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-space-md rounded bg-surface-container-lowest gap-space-md text-on-surface-variant">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<p class="font-body-sm text-body-sm leading-tight">
+        Registre d'audit chiffré conforme aux directives de cybersécurité financière de la <strong>BCEAO N° 08/2020/CM/UEMOA</strong> et à la norme <strong>ISO/IEC 27001</strong>. Conservation légale garantie : 5 ans.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm whitespace-nowrap">
+<span class="font-label-sm text-label-sm font-mono text-outline">KMS ID: HSM-CI-001</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-container text-secondary font-semibold">Intégrité Validée</span>
+</div>
+</div>
+</div></main></div>
+
+</body></html>
