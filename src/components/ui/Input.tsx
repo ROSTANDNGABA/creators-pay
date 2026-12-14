@@ -1,6 +1,6 @@
+import { colors, fonts, minTouch, radius, typography } from '@/theme';
 import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
-import { colors, fonts, minTouch, radius, typography, withAlpha } from '@/theme';
 
 type Props = TextInputProps & { label?: string; error?: string; multiline?: boolean };
 
@@ -8,10 +8,10 @@ export function Input({ label, error, multiline, style, ...rest }: Props) {
   const [focused, setFocused] = useState(false);
   return (
     <View style={styles.wrap}>
-      {label ? <Text style={typography.label}>{label}</Text> : null}
+      {label ? <Text style={typography.labelMd}>{label}</Text> : null}
       <TextInput
         accessibilityLabel={label}
-        placeholderTextColor={colors.textFaint}
+        placeholderTextColor={colors.outline} // outline (#938ea1) au lieu de textFaint
         multiline={multiline}
         {...rest}
         onFocus={(e) => {
@@ -26,7 +26,7 @@ export function Input({ label, error, multiline, style, ...rest }: Props) {
           styles.input,
           multiline ? styles.multi : styles.single,
           focused && styles.focus,
-          !!error && { borderColor: colors.failure },
+          !!error && { borderColor: colors.failure, borderWidth: 1 },
           style,
         ]}
       />
@@ -36,10 +36,25 @@ export function Input({ label, error, multiline, style, ...rest }: Props) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: 6 },
-  input: { backgroundColor: colors.well, borderColor: colors.border, borderWidth: 1, color: colors.text, fontFamily: fonts.ui, fontSize: 15, paddingHorizontal: 18 },
+  wrap: { gap: 8 },
+  input: {
+    backgroundColor: colors.well, // surface-container-low
+    borderColor: colors.border, // outline-variant
+    borderWidth: 1,
+    color: colors.text, // on-surface
+    fontFamily: fonts.ui,
+    fontSize: 15,
+    paddingHorizontal: 18,
+  },
   single: { minHeight: minTouch + 4, borderRadius: radius.pill },
-  multi: { borderRadius: radius.field, minHeight: 110, paddingVertical: 14, textAlignVertical: 'top' },
-  focus: { borderColor: colors.primary, shadowColor: colors.primary, shadowOpacity: 0.25, shadowRadius: 2, shadowOffset: { width: 0, height: 0 }, backgroundColor: withAlpha(colors.primary, 0.04) },
-  error: { color: colors.failure, fontFamily: fonts.ui, fontSize: 12 },
+  multi: { borderRadius: radius.DEFAULT, minHeight: 110, paddingVertical: 14, textAlignVertical: 'top' }, // DEFAULT = 1rem
+  focus: {
+    borderColor: colors.primaryContainer,
+    borderWidth: 2,
+    shadowColor: colors.primaryContainer,
+    shadowOpacity: 0.25,
+    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  error: { color: colors.failure, fontFamily: fonts.ui, fontSize: 12, lineHeight: 16 }, // body-sm
 });

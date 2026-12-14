@@ -1,6 +1,6 @@
+import { colors, elevation, motion, radius, withAlpha } from '@/theme';
 import React, { useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
-import { colors, elevation, motion, radius, withAlpha } from '@/theme';
 
 type Props = {
   children: React.ReactNode;
@@ -63,12 +63,18 @@ export function Card({ children, onPress, style, level = 1, testID, accessibilit
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.card, borderWidth: 1, borderColor: colors.border, padding: 16 },
+  card: {
+    borderRadius: radius.lg, // 2rem (32px), conforme DESIGN.md
+    borderWidth: 1,
+    borderColor: colors.border, // outline-variant
+    padding: 16,
+  },
   hover: {
-    borderColor: withAlpha(colors.primary, 0.4),
-    shadowColor: colors.primary,
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 0 },
+    backgroundColor: colors.cardHigh, // surface-container-high au hover
+    borderColor: withAlpha(colors.primaryContainer, 0.4),
+    shadowColor: colors.primaryContainer,
+    shadowOpacity: 0.12,
+    shadowRadius: 32,
+    shadowOffset: { width: 0, height: 12 },
   },
 });

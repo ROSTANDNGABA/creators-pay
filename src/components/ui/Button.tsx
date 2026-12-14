@@ -1,15 +1,15 @@
+import { colors, fonts, minTouch, motion, radius, shadows, withAlpha } from '@/theme';
 import React, { useState } from 'react';
 import {
-  ActivityIndicator,
-  Animated,
-  Easing,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type ViewStyle,
+    ActivityIndicator,
+    Animated,
+    Easing,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+    type ViewStyle,
 } from 'react-native';
-import { colors, fonts, minTouch, motion, radius, shadows, withAlpha } from '@/theme';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'destructive';
 
@@ -79,15 +79,17 @@ const styles = StyleSheet.create({
     minHeight: minTouch + 4,
     borderRadius: radius.pill,
     paddingHorizontal: 24,
+    paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  label: { fontFamily: fonts.uiSemi, fontSize: 15 },
+  label: { fontFamily: fonts.uiSemi, fontSize: 14, lineHeight: 20 }, // label-lg
   focus: {
-    borderColor: colors.primary,
-    shadowColor: colors.primary,
+    borderWidth: 2,
+    borderColor: colors.primaryContainer,
+    shadowColor: colors.primaryContainer,
     shadowOpacity: 0.25,
     shadowRadius: 2,
     shadowOffset: { width: 0, height: 0 },
@@ -96,15 +98,15 @@ const styles = StyleSheet.create({
 
 const variants = {
   primary: {
-    container: { backgroundColor: colors.primary, borderColor: colors.primary },
-    text: { color: colors.onPrimary },
+    container: { backgroundColor: colors.primaryContainer, borderColor: colors.primaryContainer },
+    text: { color: colors.onPrimaryContainer },
   },
   secondary: {
     container: { backgroundColor: colors.card, borderColor: colors.border },
     text: { color: colors.text },
   },
   destructive: {
-    container: { backgroundColor: withAlpha(colors.failure, 0.12), borderColor: withAlpha(colors.failure, 0.3) },
+    container: { backgroundColor: withAlpha(colors.failureContainer, 0.12), borderColor: withAlpha(colors.failure, 0.25) },
     text: { color: colors.failure },
   },
 } as const;

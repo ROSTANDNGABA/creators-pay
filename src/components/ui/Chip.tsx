@@ -1,6 +1,6 @@
+import { colors, fonts, radius } from '@/theme';
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, fonts, minTouch, radius, withAlpha } from '@/theme';
 
 export function Chip({ label, selected, onPress }: { label: string; selected?: boolean; onPress?: () => void }) {
   return (
@@ -11,13 +11,29 @@ export function Chip({ label, selected, onPress }: { label: string; selected?: b
       onPress={onPress}
       style={[styles.chip, selected && styles.selected]}
     >
-      <Text style={[styles.text, selected && { color: colors.text }]}>{label}</Text>
+      <Text style={[styles.text, selected && styles.selectedText]}>{label}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  chip: { minHeight: minTouch, paddingHorizontal: 16, justifyContent: 'center', borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card },
-  selected: { borderColor: colors.primary, backgroundColor: withAlpha(colors.primary, 0.18) },
-  text: { color: colors.textMuted, fontFamily: fonts.uiMedium, fontSize: 14 },
+  chip: {
+    paddingHorizontal: 16,
+    paddingVertical: 6, // px-4 py-1.5 de la maquette
+    justifyContent: 'center',
+    borderRadius: radius.pill,
+    backgroundColor: colors.card, // surface-container (inactif)
+  },
+  selected: {
+    backgroundColor: colors.primaryContainer, // bg-primary-container (actif)
+  },
+  text: {
+    color: colors.textMuted, // on-surface-variant (inactif)
+    fontFamily: fonts.uiMedium,
+    fontSize: 12, // label-md
+    lineHeight: 16,
+  },
+  selectedText: {
+    color: colors.onPrimaryContainer, // on-primary-container (actif)
+  },
 });
