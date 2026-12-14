@@ -1,16 +1,15 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useQuery } from '@tanstack/react-query';
-import React, { useState } from 'react';
-import { Platform, Text, View } from 'react-native';
-import YoutubePlayer from 'react-native-youtube-iframe';
 import { Badge, Button, Card, Chip, Input, Screen, Skeleton } from '@/components/ui';
+import { YouTubePlayer } from '@/components/YouTubePlayer';
 import { getAuthorizedContentSource, getContentById } from '@/services/contentService';
 import { getCreatorOffers } from '@/services/offerService';
 import { submitReport } from '@/services/reportService';
 import { colors, typography } from '@/theme';
 import type { Content, Offer } from '@/types/database';
 import { formatXaf } from '@/utils/format';
-import { getYouTubeEmbedUrl } from '@/utils/youtube';
+import { useQuery } from '@tanstack/react-query';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Text, View } from 'react-native';
 
 const REASONS = ['Contenu inapproprié', 'Droits d’auteur', 'Arnaque', 'Autre'];
 
@@ -51,11 +50,7 @@ export default function ContentDetailScreen() {
     <Screen>
       {videoId ? (
         <Card level={0} style={{ padding: 0, overflow: 'hidden' }} testID="player">
-          {Platform.OS === 'web' ? (
-            <iframe title={content.title} src={getYouTubeEmbedUrl(videoId)} style={{ width: '100%', height: 220, border: 'none' }} allowFullScreen />
-          ) : (
-            <YoutubePlayer height={220} videoId={videoId} />
-          )}
+          <YouTubePlayer height={220} videoId={videoId} />
         </Card>
       ) : (
         <Card testID="locked" style={{ gap: 12, alignItems: 'center', padding: 28 }}>
