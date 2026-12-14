@@ -1,6 +1,6 @@
-import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, radius } from '@/theme';
+import React, { useMemo } from 'react';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 type YouTubePlayerProps = {
   videoId: string;
@@ -13,31 +13,32 @@ type YouTubePlayerProps = {
  * Sur web, affiche un fallback si la dépendance web manque.
  */
 export function YouTubePlayer({ videoId, height = 220 }: YouTubePlayerProps) {
-  if (Platform.OS === 'web') {
-    // Sur web, fallback si react-native-web-webview manque
+  // Charge le module natif une seule fois au montage
+  const YoutubePlayerNative = useMemo(() => {
+    if (Platform.OS === 'web') return null;
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      return require('react-native-youtube-iframe').default;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  if (Platform.OS === 'web' || !YoutubePlayerNative) {
+    // Fallback si dépendance web manque ou erreur de chargement
     return (
       <View style={[styles.fallback, { height }]} accessibilityLabel={`Vidéo YouTube ${videoId}`}>
         <Text style={styles.fallbackText}>Vidéo YouTube</Text>
         <Text style={styles.fallbackSubtext}>{videoId}</Text>
         <Text style={styles.fallbackHint}>
-          Visionnez cette vidéo sur l'app mobile ou installez react-native-web-webview
+          Visionnez cette vidéo sur l&apos;app mobile ou installez react-native-web-webview
         </Text>
       </View>
     );
   }
 
   // Sur mobile, charge le vrai player
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const YoutubePlayerNative = require('react-native-youtube-iframe').default;
-    return <YoutubePlayerNative height={height} videoId={videoId} />;
-  } catch {
-    return (
-      <View style={[styles.fallback, { height }]} accessibilityLabel={`Vidéo YouTube ${videoId}`}>
-        <Text style={styles.fallbackText}>Lecteur vidéo indisponible</Text>
-      </View>
-    );
-  }
+  return <YoutubePlayerNative height={height} videoId={videoId} />;
 }
 
 const styles = StyleSheet.create({

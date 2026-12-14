@@ -1,19 +1,24 @@
-import { Ionicons } from '@expo/vector-icons';
+import { colors, fonts, radius } from '@/theme';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, fonts, radius, shadows } from '@/theme';
 
-type IconName = React.ComponentProps<typeof Ionicons>['name'];
+type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 function icon(name: IconName) {
   const render = ({ color, size }: { color: unknown; size: number }) => (
-    <Ionicons name={name} size={size} color={String(color)} />
+    <MaterialCommunityIcons name={name} size={size} color={String(color)} />
   );
   render.displayName = `TabIcon(${name})`;
   return render;
 }
 
-// Barre de navigation flottante (mobile) : pilule détachée du bord, fond « well », bordure 1 px + safe area.
+/** 
+ * Barre de navigation flottante Obsidian Kinetic :
+ * - Rayon xl (48px), fond surface-container-lowest/90 + backdrop-blur
+ * - Élévation 3, ombre vers le haut
+ * - 5 onglets, icônes Material 22px
+ */
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const bottomOffset = Math.max(insets.bottom, 12);
@@ -27,30 +32,34 @@ export default function TabsLayout() {
         headerTitleStyle: { fontFamily: fonts.title, color: colors.text },
         headerShadowVisible: false,
         sceneStyle: { backgroundColor: colors.bg },
-        tabBarActiveTintColor: colors.primaryText,
+        tabBarActiveTintColor: colors.primaryContainer,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarLabelStyle: { fontFamily: fonts.uiMedium, fontSize: 11 },
+        tabBarLabelStyle: { fontFamily: fonts.uiMedium, fontSize: 11, letterSpacing: 0.5 },
         tabBarStyle: {
           position: 'absolute',
           left: 16,
           right: 16,
           bottom: bottomOffset,
           height: 64,
-          borderRadius: radius.pill,
-          backgroundColor: colors.well,
-          borderTopWidth: 1,
-          borderWidth: 1,
-          borderColor: colors.border,
+          borderRadius: radius.xl, // 48px
+          backgroundColor: `${colors.cardHighest}F0`, // #353534 + F0 (94% opacité)
+          borderTopWidth: 0,
+          borderWidth: 0,
           paddingBottom: 8,
           paddingTop: 6,
-          ...shadows.violetHalo,
+          elevation: 8,
+          shadowColor: colors.bg, // #131313 (noir profond)
+          shadowOpacity: 0.5,
+          shadowRadius: 12,
+          shadowOffset: { width: 0, height: -1 },
         },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Accueil', headerTitle: 'CREATORS PAY', tabBarIcon: icon('home-outline') }} />
-      <Tabs.Screen name="search" options={{ title: 'Explorer', headerTitle: 'Explorer', tabBarIcon: icon('search-outline') }} />
-      <Tabs.Screen name="subscriptions" options={{ title: 'Abonnements', headerTitle: 'Mes abonnements', tabBarIcon: icon('card-outline') }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profil', headerTitle: 'Mon profil', tabBarIcon: icon('person-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Accueil', headerTitle: 'CREATORS PAY', tabBarIcon: icon('home') }} />
+      <Tabs.Screen name="search" options={{ title: 'Explorer', headerTitle: 'Explorer', tabBarIcon: icon('compass') }} />
+      <Tabs.Screen name="subscriptions" options={{ title: 'Abonnements', headerTitle: 'Mes abonnements', tabBarIcon: icon('star-circle') }} />
+      <Tabs.Screen name="revenue" options={{ title: 'Studio', headerTitle: 'Revenus', tabBarIcon: icon('chart-line') }} />
+      <Tabs.Screen name="profile" options={{ title: 'Profil', headerTitle: 'Mon profil', tabBarIcon: icon('account-circle') }} />
     </Tabs>
   );
 }
