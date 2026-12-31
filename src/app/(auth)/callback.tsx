@@ -1,14 +1,19 @@
-
+/**
+ * (auth)/callback — deep link PKCE (confirmations e-mail, OAuth, recovery).
+ * Flux repris À L'IDENTIQUE de l'écran original : code → exchangeCodeForSession,
+ * hash web (access_token/refresh_token) → setSession, session déjà présente → /(tabs).
+ * Anti double-exécution par ref « processed » (Strict Mode / re-renders).
+ */
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { supabase } from '../../services/supabase';
-import { useAuth } from '../../context/AuthContext';
-import { colors } from '@/theme';
+import { router, useLocalSearchParams } from 'expo-router';
 
-export default function AuthCallbackScreen() {
-  const router = useRouter();
+import { Button, Card, Icon, Screen } from '@/components/ui';
+import { useAuth } from '@/context/AuthContext';
+import { supabase } from '@/services/supabase';
+import { alpha, palette, type } from '@/theme';
 
+export default function AuthCallback() {
   const {
     code,
     error,
@@ -23,9 +28,7 @@ export default function AuthCallbackScreen() {
 
   const { session, loading } = useAuth();
 
-  const [message, setMessage] = useState(
-    'Vérification de votre demande...'
-  );
+  const [message, setMessage] = useState('Vérification de votre demande...');
   const [hasError, setHasError] = useState(false);
 
   const processed = useRef(false);
@@ -37,9 +40,7 @@ export default function AuthCallbackScreen() {
       if (error) {
         processed.current = true;
         setHasError(true);
-        setMessage(
-          error_description || 'Le lien est invalide ou expiré.'
-        );
+        setMessage(error_description || 'Le lien est invalide ou expiré.');
         return;
       }
 
@@ -48,8 +49,7 @@ export default function AuthCallbackScreen() {
 
         setMessage('Validation de votre authentification...');
 
-        const { error: exchangeError } =
-          await supabase.auth.exchangeCodeForSession(code);
+        const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
 
         if (exchangeError) {
           setHasError(true);
@@ -106,9 +106,7 @@ export default function AuthCallbackScreen() {
 
       processed.current = true;
       setHasError(true);
-      setMessage(
-        'Aucun code reçu. Le lien est peut-être expiré. Veuillez recommencer.'
-      );
+      setMessage('Aucun code reçu. Le lien est peut-être expiré. Veuillez recommencer.');
     }
 
     handleCallback().catch((err) => {
@@ -127,46 +125,54 @@ export default function AuthCallbackScreen() {
     type,
     loading,
     session,
-    router,
   ]);
 
   return (
-    <View style={styles.container}>
-      {!hasError && (
-        <ActivityIndicator size="large" color={colors.primary} />
-      )}
-
-      <Text style={styles.message}>{message}</Text>
-
-      {hasError && (
-        <Text
-          style={styles.link}
-          onPress={() => router.replace('/(auth)/login')}
+    <Screen scroll={false} glow="top" contentStyle={styles.content}>
+      <Card level="default" radiusSize="cardLg" padding={24} style={styles.card}>
+        <View
+          style={[
+            styles.iconPill,
+            { backgroundColor: hasError ? alpha.danger12 : alpha.primary12 },
+          ]}
         >
-          Retour à la connexion
+          <Icon
+            name={hasError ? 'vpn_key_alert' : 'lock_clock'}
+            size={30}
+            color={hasError ? palette.danger : palette.primary}
+          />
+        </View>
+
+        {!hasError ? <ActivityIndicator size="large" color={palette.primaryContainer} /> : null}
+
+        <Text
+          style={styles.message}
+          accessibilityRole={hasError ? 'alert' : undefined}
+        >
+          {message}
         </Text>
-      )}
-    </View>
+
+        {hasError ? (
+          <Button
+            label="Retour à la connexion"
+            variant="ghost"
+            onPress={() => router.replace('/(auth)/login')}
+          />
+        ) : null}
+      </Card>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  content: { flex: 1, justifyContent: 'center' },
+  card: { gap: 14, alignItems: 'center' },
+  iconPill: {
+    width: 64,
+    height: 64,
+    borderRadius: 9999,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    backgroundColor: colors.bg,
   },
-  message: {
-    marginTop: 20,
-    textAlign: 'center',
-    fontSize: 16,
-    color: colors.text,
-  },
-  link: {
-    marginTop: 24,
-    color: colors.primary,
-    fontWeight: '600',
-  },
+  message: { ...type.bodyLg, color: palette.textPrimary, textAlign: 'center' },
 });

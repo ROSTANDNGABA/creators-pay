@@ -30,9 +30,9 @@ test('compte sans rôle d’administration : accès refusé', async ({ page }) =
 
 test('admin : tableau de bord avec les indicateurs', async ({ page }) => {
   await login(page, 'admin@test.cm');
-  await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible();
-  await expect(page.getByText('Volume brut', { exact: true }).locator('..')).toContainText('5');
-  await expect(page.getByText('@creator_a')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Vue d’ensemble' })).toBeVisible();
+  await expect(page.getByText('Volume des paiements', { exact: true }).locator('..')).toContainText('5');
+  await expect(page.getByText('creator_a')).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: /Paramètres/ })).toBeAttached();
 });
 

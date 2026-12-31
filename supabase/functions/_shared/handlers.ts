@@ -67,7 +67,12 @@ export async function handleInitiate(
     });
     return json({ ok: false, code: "provider_error", error: res.error ?? "Le fournisseur a refusé la demande." }, 502);
   }
-  return json({ ok: true, ...pickPublic(data), payment_url: res.paymentUrl ?? null });
+  return json({
+    ok: true,
+    ...pickPublic(data),
+    provider_transaction_id: res.providerTransactionId ?? null,
+    payment_url: res.paymentUrl ?? null,
+  });
 }
 
 function pickPublic(d: any) {
@@ -86,7 +91,13 @@ export async function handleWebhook(req: Request, deps: { db: Db; provider: Paym
     return json({ ok: false, error: "Requête invalide." }, 400);
   }
 
-  const verified = await deps.provider.verify(parsed.reference);
+  let verified: Awaited<ReturnType<PaymentProvider["verify"]>>;
+  try {
+    verified = await deps.provider.verify(parsed.providerTransactionId ?? parsed.reference, parsed.reference);
+  } catch (e) {
+    if (e instanceof WebhookAuthError) return json({ ok: false, error: "Non autorisé." }, 401);
+    return json({ ok: false, error: "Vérification fournisseur impossible." }, 502);
+  }
   // Le statut annoncé par la requête est ignoré ; seul le statut vérifié compte.
   if (verified.status === "pending") return json({ ok: true, status: "pending", note: "Transaction encore en cours." });
 

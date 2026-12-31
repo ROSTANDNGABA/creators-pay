@@ -1,4 +1,5 @@
-import { formatDateTimeFr, formatXaf } from './format';
+import { formatXaf } from '../lib/format';
+import { formatDateTimeFr } from '../lib/dates';
 
 export type ReceiptLike = {
   amount_xaf: number;

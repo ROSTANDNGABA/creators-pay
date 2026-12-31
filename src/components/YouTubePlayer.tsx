@@ -1,80 +1,117 @@
-import { colors, fonts, radius } from '@/theme';
-import React, { useMemo } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { palette, radius, type } from '@/theme';
+import React, { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 type YouTubePlayerProps = {
   videoId: string;
   height?: number;
 };
 
-/** 
- * Wrapper YouTube avec fallback gracieux si react-native-web-webview manque.
- * Sur mobile, utilise react-native-youtube-iframe.
- * Sur web, affiche un fallback si la dépendance web manque.
- */
-export function YouTubePlayer({ videoId, height = 220 }: YouTubePlayerProps) {
-  // Sur web, ne pas charger le module YouTube iframe du tout
-  if (Platform.OS === 'web') {
-    return (
-      <View style={[styles.fallback, { height }]} accessibilityLabel={`Vidéo YouTube ${videoId}`}>
-        <Text style={styles.fallbackText}>Vidéo YouTube</Text>
-        <Text style={styles.fallbackSubtext}>{videoId}</Text>
-        <Text style={styles.fallbackHint}>
-          Visionnez cette vidéo sur l&apos;app mobile
-        </Text>
-      </View>
-    );
-  }
+// Chargement dynamique pour garder le fallback web sans embarquer la WebView native.
+let YoutubePlayerNative: any = null;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  YoutubePlayerNative = require('react-native-youtube-iframe').default;
+} catch {
+  // Le lecteur natif n'est pas disponible sur cette plateforme.
+}
 
-  // Charge le module natif une seule fois au montage (côté mobile uniquement)
-  const YoutubePlayerNative = useMemo(() => {
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      return require('react-native-youtube-iframe').default;
-    } catch {
-      return null;
-    }
-  }, []);
+export function YouTubePlayer({ videoId, height = 220 }: YouTubePlayerProps) {
+  const [playerError, setPlayerError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  const retry = () => {
+    setPlayerError(false);
+    setAttempt((current) => current + 1);
+  };
 
   if (!YoutubePlayerNative) {
     return (
-      <View style={[styles.fallback, { height }]} accessibilityLabel={`Vidéo YouTube ${videoId}`}>
-        <Text style={styles.fallbackText}>Lecteur vidéo indisponible</Text>
+      <View style={[styles.fallback, { height }]} accessibilityLabel="Vidéo YouTube">
+        <Text style={styles.fallbackText}>Lecteur vidéo indisponible sur cet appareil.</Text>
       </View>
     );
   }
 
-  // Sur mobile, charge le vrai player
-  return <YoutubePlayerNative height={height} videoId={videoId} />;
+  return (
+    <View style={[styles.player, { height }]}>
+      <YoutubePlayerNative
+        key={`${videoId}-${attempt}`}
+        height={height}
+        videoId={videoId}
+        useLocalHTML
+        baseUrlOverride="https://lonelycpp.github.io/react-native-youtube-iframe/iframe.html"
+        onReady={() => setPlayerError(false)}
+        onError={() => setPlayerError(true)}
+        webViewProps={{
+          onError: () => setPlayerError(true),
+        }}
+      />
+      {playerError ? (
+        <View style={styles.errorOverlay} accessibilityLiveRegion="polite">
+          <Text style={styles.fallbackText}>La lecture n’a pas pu démarrer.</Text>
+          <Text style={styles.fallbackHint}>Vérifie ta connexion, puis réessaie.</Text>
+          <View style={styles.actions}>
+            <Pressable accessibilityRole="button" onPress={retry} style={styles.action}>
+              <Text style={styles.actionText}>Réessayer</Text>
+            </Pressable>
+          </View>
+        </View>
+      ) : null}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
+  player: {
+    width: '100%',
+    overflow: 'hidden',
+    borderRadius: radius.card,
+    backgroundColor: palette.lightBlack,
+  },
   fallback: {
-    backgroundColor: colors.card,
-    borderRadius: radius.lg,
+    backgroundColor: palette.surfaceContainerLow,
+    borderRadius: radius.card,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
+    gap: 12,
+  },
+  errorOverlay: {
+    ...StyleSheet.absoluteFill,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
     gap: 8,
+    backgroundColor: palette.surfaceContainerLow,
   },
   fallbackText: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 16,
-    lineHeight: 22,
-    color: colors.text,
-  },
-  fallbackSubtext: {
-    fontFamily: fonts.uiMedium,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.textMuted,
+    ...type.labelLg,
+    color: palette.textPrimary,
+    textAlign: 'center',
   },
   fallbackHint: {
-    fontFamily: fonts.ui,
-    fontSize: 12,
-    lineHeight: 18,
-    color: colors.textFaint,
+    ...type.bodySm,
+    color: palette.textTertiary,
     textAlign: 'center',
-    marginTop: 8,
+  },
+  actions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 10,
+    marginTop: 4,
+  },
+  action: {
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 18,
+    borderRadius: 999,
+    backgroundColor: palette.primary,
+  },
+  actionText: {
+    ...type.labelMd,
+    color: palette.onPrimaryContainer,
   },
 });

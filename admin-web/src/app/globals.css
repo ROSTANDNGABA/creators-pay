@@ -2,8 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
-body { @apply bg-bg text-ink font-sans antialiased; }
+:root { color-scheme: light; }
+html { min-width: 320px; background: #E9E7E7; }
+body { @apply min-h-screen bg-bg text-ink font-sans antialiased; }
+::selection { background: #D9EEE2; color: #07543A; }
 /* Chiffres financiers : tabulaires, zéro barré, cv05 */
 .figure { font-feature-settings: 'tnum', 'cv05', 'zero'; font-variant-numeric: tabular-nums slashed-zero; }
-:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(118,87,246,0.25); border-color: #7657F6; }
+:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(7,84,58,0.2); border-color: #07543A; }

@@ -1,16 +1,45 @@
-import { colors } from '@/theme';
+/**
+ * Skeleton — placeholder pulse (chargement cartes / listes).
+ */
 import React, { useEffect, useState } from 'react';
-import { Animated, type DimensionValue } from 'react-native';
+import { Animated, ViewStyle } from 'react-native';
+import { palette, radius } from '../../theme';
 
-export function Skeleton({ height = 16, width = '100%', radius = 12 }: { height?: number; width?: DimensionValue; radius?: number }) {
-  const [o] = useState(() => new Animated.Value(0.4));
+export interface SkeletonProps {
+  width?: number | string;
+  height?: number;
+  rounded?: 'pill' | 'card' | 'small';
+  style?: ViewStyle;
+}
+
+export function Skeleton({ width = '100%', height = 16, rounded = 'card', style }: SkeletonProps) {
+  const [pulse] = useState(() => new Animated.Value(0.45));
+
   useEffect(() => {
-    const loop = Animated.loop(Animated.sequence([
-      Animated.timing(o, { toValue: 0.9, duration: 700, useNativeDriver: true }),
-      Animated.timing(o, { toValue: 0.4, duration: 700, useNativeDriver: true }),
-    ]));
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 0.9, duration: 900, useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 0.45, duration: 900, useNativeDriver: true }),
+      ]),
+    );
     loop.start();
     return () => loop.stop();
-  }, [o]);
-  return <Animated.View accessibilityLabel="Chargement" style={{ height, width, borderRadius: radius, backgroundColor: colors.card, opacity: o }} />;
+  }, [pulse]);
+
+  const r = rounded === 'pill' ? radius.pill : rounded === 'small' ? radius.small : radius.card;
+
+  return (
+    <Animated.View
+      style={[
+        {
+          width: width as never,
+          height,
+          borderRadius: typeof r === 'number' ? r : 8,
+          backgroundColor: palette.surfaceContainerHighest,
+          opacity: pulse,
+        },
+        style as object,
+      ]}
+    />
+  );
 }

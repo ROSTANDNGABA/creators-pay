@@ -1,269 +1,133 @@
-import { ContentCard } from '@/components/ContentCard';
-import { AppHeader, Chip, EmptyState, Screen, Skeleton } from '@/components/ui';
-import { useAuth } from '@/context/AuthContext';
-import { useIsVip } from '@/hooks/useIsVip';
-import { getCategories, searchContents } from '@/services/contentService';
-import { getApprovedCreators } from '@/services/creatorService';
-import { colors, fonts, radius, spacing } from '@/theme';
-import type { Content } from '@/types/database';
-import { useQuery } from '@tanstack/react-query';
-import { useRouter, type Href } from 'expo-router';
-import React, { useCallback } from 'react';
-import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 
-/**
- * Écran Accueil Obsidian Kinetic :
- * - Salutation personnalisée + badge VIP
- * - Filtres pills horizontaux (catégories)
- * - Créateurs à découvrir (avatars circulaires avec bordure violet)
- * - Contenus populaires (ContentCard horizontal)
- */
+import { ContentCard } from '@/components/ContentCard';
+import { Icon } from '@/components/ui';
+import {
+  lightTab,
+  TabAvatar,
+  TabBadge,
+  TabEmpty,
+  TabHeader,
+  TabIconButton,
+  TabPage,
+  TabSection,
+  TabChip,
+  TabSkeleton,
+} from '@/components/ui/LightUI';
+import { useAuth } from '@/context/AuthContext';
+import { useApprovedCreators, useMyProfile } from '@/features/useCreators';
+import { useCategories, useRecommendations } from '@/features/useContents';
+import { useIsVip } from '@/hooks/useIsVip';
+import { type } from '@/theme';
+
 export default function HomeScreen() {
   const router = useRouter();
-  const { session } = useAuth();
-  const isVip = useIsVip(session?.user.id);
-  const cats = useQuery({ queryKey: ['categories'], queryFn: getCategories });
-  const creators = useQuery({ queryKey: ['creators'], queryFn: () => getApprovedCreators() });
-  const recos = useQuery({ queryKey: ['recommendations'], queryFn: () => searchContents({}) });
-
-  const displayName = session?.user.user_metadata?.display_name ?? session?.user.email?.split('@')[0] ?? 'Membre';
-
-  const renderItem = useCallback(
-    ({ item }: { item: Content }) => (
-      <ContentCard item={item} onPress={() => router.push(`/content/${item.id}` as Href)} />
-    ),
-    [router]
-  );
+  const { user } = useAuth();
+  const account = useMyProfile(user?.id);
+  const isVip = useIsVip(user?.id);
+  const cats = useCategories();
+  const creators = useApprovedCreators();
+  const recos = useRecommendations();
+  const displayName = account.data?.profile?.display_name ?? user?.user_metadata?.display_name ?? user?.email?.split('@')[0] ?? 'Membre';
 
   return (
-    <Screen scroll={false}>
-      <FlatList
-        data={recos.data ?? []}
-        keyExtractor={(item) => item.id}
-        renderItem={renderItem}
-        contentContainerStyle={styles.flatListContent}
-        showsVerticalScrollIndicator={false}
-        initialNumToRender={5}
-        ListHeaderComponent={
-          <View style={styles.header}>
-            <AppHeader
-              onBellPress={() => router.push('/notifications' as Href)}
-              onAvatarPress={() => router.push('/profil' as Href)}
-            />
-
-            {/* Salutation + Badge VIP */}
-            <View style={styles.greetingRow}>
-              <View style={styles.greetingText}>
-                <Text accessibilityRole="header" style={styles.greetingTitle}>
-                  Ravi de vous revoir, {displayName} 👋
-                </Text>
-                <Text style={styles.greetingSubtitle}>
-                  Explorez les masterclasses et flux exclusifs
-                </Text>
-              </View>
-              {isVip && (
-                <View style={styles.vipBadge}>
-                  <View style={styles.vipDot} />
-                  <Text style={styles.vipText}>Membre VIP</Text>
-                </View>
-              )}
-            </View>
-
-            {/* Filtres catégories (pills horizontales) */}
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsRow}>
-              {cats.data?.map((c) => (
-                <Chip
-                  key={c.id}
-                  label={c.name}
-                  onPress={() => router.push({ pathname: '/(tabs)/search', params: { category: c.id } } as never)}
-                />
-              ))}
-            </ScrollView>
-
-            {/* Section Créateurs à découvrir */}
-            <View style={styles.sectionHeader}>
-              <View style={styles.sectionTitleRow}>
-                <View style={styles.sectionIndicator} />
-                <Text style={styles.sectionTitle}>Créateurs à découvrir</Text>
-              </View>
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => router.push('/(tabs)/search' as Href)}
-              >
-                <Text style={styles.sectionLink}>Tout voir</Text>
-              </Pressable>
-            </View>
-
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.creatorsRow}>
-              {creators.isLoading ? <Skeleton height={72} width={72} radius={36} /> : null}
-              {creators.data?.map((c) => (
-                <Pressable
-                  key={c.id}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Créateur ${c.username}`}
-                  onPress={() => router.push(`/creator/${c.id}` as Href)}
-                  style={styles.creatorItem}
-                >
-                  <View style={styles.creatorAvatar}>
-                    {c.profiles?.avatar_url ? (
-                      <Image
-                        source={{ uri: c.profiles.avatar_url }}
-                        style={styles.avatarImage}
-                        resizeMode="cover"
-                      />
-                    ) : null}
-                  </View>
-                  <Text style={styles.creatorName} numberOfLines={1}>
-                    @{c.username}
-                  </Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-
-            {/* Section Contenus populaires */}
-            <View style={styles.sectionHeader}>
-              <View style={styles.sectionTitleRow}>
-                <View style={styles.sectionIndicator} />
-                <Text style={styles.sectionTitle}>Contenus populaires</Text>
-              </View>
-            </View>
-
-            {recos.isLoading ? <Skeleton height={96} radius={radius.lg} /> : null}
-            {recos.error ? (
-              <EmptyState
-                title="Chargement impossible"
-                actionLabel="Réessayer"
-                onAction={() => void recos.refetch()}
-              />
-            ) : null}
-          </View>
-        }
-        ListEmptyComponent={
-          !recos.isLoading && !recos.error ? (
-            <EmptyState
-              title="Aucun contenu pour le moment"
-              message="Revenez bientôt, les créateurs publient régulièrement."
-            />
-          ) : undefined
+    <TabPage>
+      <TabHeader
+        title={`Bonjour, ${displayName}`}
+        subtitle="Les créateurs que vous aimez, au même endroit."
+        right={
+          <>
+            <TabIconButton name="notifications" label="Notifications" onPress={() => router.push('/notifications' as never)} />
+            <Pressable onPress={() => router.push('/(tabs)/profile' as never)} accessibilityRole="button" accessibilityLabel="Mon profil">
+              <TabAvatar uri={account.data?.profile?.avatar_url ?? user?.user_metadata?.avatar_url} initials={displayName} size={42} />
+            </Pressable>
+          </>
         }
       />
-    </Screen>
+
+      {isVip ? (
+        <View style={styles.vipBanner}>
+          <View style={styles.vipIcon}><Icon name="workspace_premium" size={18} color={lightTab.ink} /></View>
+          <View style={styles.vipCopy}><Text style={styles.vipTitle}>Votre communauté grandit</Text><Text style={styles.vipSub}>Vous suivez au moins trois créateurs.</Text></View>
+          <TabBadge label="VIP" tone="warning" />
+        </View>
+      ) : null}
+
+      <View style={styles.categorySection}>
+        <TabSection title="Explorer par thème" action="Tout voir" onAction={() => router.push('/(tabs)/search' as never)} />
+        {cats.isLoading ? <TabSkeleton height={40} /> : (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRail}>
+            <TabChip label="Tout" active onPress={() => router.push('/(tabs)/search' as never)} />
+            {cats.data?.map((category) => (
+              <TabChip key={category.id} label={category.name} onPress={() => router.push({ pathname: '/(tabs)/search', params: { category: category.id } } as never)} />
+            ))}
+          </ScrollView>
+        )}
+      </View>
+
+      <View style={styles.section}>
+        <TabSection title="Une vidéo pour vous" />
+        {recos.isLoading ? <TabSkeleton height={210} /> : recos.data?.[0] ? (
+          <ContentCard item={recos.data[0]} featured onPress={() => router.push(`/content/${recos.data[0].id}` as never)} />
+        ) : null}
+      </View>
+
+      <View style={styles.section}>
+        <TabSection title="Des créateurs à suivre" action="Découvrir" onAction={() => router.push('/(tabs)/search' as never)} />
+        {creators.isLoading ? (
+          <View style={styles.creatorRail}><TabSkeleton width={148} height={154} /><TabSkeleton width={148} height={154} /></View>
+        ) : creators.error ? (
+          <TabEmpty icon="group" title="Créateurs indisponibles" message="Vérifiez votre connexion puis réessayez." />
+        ) : creators.data?.length ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.creatorRail}>
+            {creators.data.map((creator) => (
+              <Pressable key={creator.id} style={({ pressed }) => [styles.creatorCard, pressed && styles.pressed]} onPress={() => router.push(`/creator/${creator.id}` as never)}>
+                <TabAvatar uri={creator.profiles?.avatar_url} initials={creator.username} size={58} />
+                <Text style={styles.creatorName} numberOfLines={1}>{creator.profiles?.display_name ?? creator.username}</Text>
+                <Text style={styles.creatorHandle} numberOfLines={1}>@{creator.username}</Text>
+                <View style={styles.creatorArrow}><Icon name="arrow_outward" size={15} color={lightTab.ink} /></View>
+              </Pressable>
+            ))}
+          </ScrollView>
+        ) : (
+          <TabEmpty icon="group" title="La scène se construit" message="Les nouveaux créateurs apparaîtront ici." />
+        )}
+      </View>
+
+      {recos.isLoading || recos.error || (recos.data?.length ?? 0) > 1 ? (
+        <View style={styles.section}>
+          <TabSection title="Plus à regarder" action="Explorer" onAction={() => router.push('/(tabs)/search' as never)} />
+          {recos.isLoading ? (
+            <View style={styles.recoColumn}><TabSkeleton height={104} /><TabSkeleton height={104} /></View>
+          ) : recos.error ? (
+            <TabEmpty icon="refresh" title="Contenus indisponibles" message="Vérifiez votre connexion puis réessayez." />
+          ) : (
+            <View style={styles.recoColumn}>
+              {recos.data?.slice(1).map((item) => <ContentCard key={item.id} item={item} onPress={() => router.push(`/content/${item.id}` as never)} />)}
+            </View>
+          )}
+        </View>
+      ) : null}
+    </TabPage>
   );
 }
 
 const styles = StyleSheet.create({
-  flatListContent: { 
-    gap: spacing.lg, 
-    paddingBottom: 110, // espace pour tab bar flottante
-  },
-  header: { 
-    gap: spacing.lg,
-  },
-  greetingRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  greetingText: {
-    flex: 1,
-    gap: 4,
-    minWidth: 0,
-  },
-  greetingTitle: {
-    fontFamily: fonts.title,
-    fontSize: 22,
-    lineHeight: 28,
-    letterSpacing: -0.22, // -0.01em
-    color: colors.text,
-  },
-  greetingSubtitle: {
-    fontFamily: fonts.ui,
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.textMuted,
-  },
-  vipBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-    backgroundColor: `${colors.successContainer}26`, // 15% opacité
-    flexShrink: 0,
-  },
-  vipDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: colors.success,
-  },
-  vipText: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 10,
-    lineHeight: 14,
-    letterSpacing: 0.4,
-    color: colors.success,
-  },
-  pillsRow: { 
-    gap: 8,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  sectionTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  sectionIndicator: {
-    width: 6,
-    height: 16,
-    borderRadius: radius.pill,
-    backgroundColor: colors.primaryContainer,
-  },
-  sectionTitle: {
-    fontFamily: fonts.title,
-    fontSize: 18,
-    lineHeight: 24,
-    color: colors.text,
-  },
-  sectionLink: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 10,
-    lineHeight: 14,
-    letterSpacing: 0.4,
-    color: colors.primary,
-  },
-  creatorsRow: { 
-    gap: 14,
-  },
-  creatorItem: {
-    alignItems: 'center',
-    gap: 6,
-    width: 84,
-    minHeight: 44,
-  },
-  creatorAvatar: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    borderWidth: 2,
-    borderColor: colors.primary,
-    overflow: 'hidden',
-    backgroundColor: colors.card,
-  },
-  avatarImage: {
-    width: '100%',
-    height: '100%',
-  },
-  creatorName: {
-    fontFamily: fonts.uiMedium,
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.text,
-  },
+  section: { gap: 14 },
+  categorySection: { gap: 12 },
+  chipRail: { gap: 8, paddingRight: 20 },
+  creatorRail: { gap: 12, paddingRight: 20 },
+  creatorCard: { width: 148, minHeight: 154, padding: 15, borderRadius: 22, backgroundColor: lightTab.soft, gap: 8, justifyContent: 'center' },
+  creatorName: { ...type.labelLg, color: lightTab.ink },
+  creatorHandle: { ...type.bodySm, color: lightTab.muted },
+  creatorArrow: { position: 'absolute', top: 12, right: 12, width: 28, height: 28, borderRadius: 14, backgroundColor: lightTab.bg, alignItems: 'center', justifyContent: 'center' },
+  recoColumn: { gap: 12 },
+  vipBanner: { minHeight: 76, borderRadius: 22, padding: 14, backgroundColor: lightTab.soft, flexDirection: 'row', alignItems: 'center', gap: 11 },
+  vipIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: lightTab.bg, alignItems: 'center', justifyContent: 'center' },
+  vipCopy: { flex: 1, gap: 3 },
+  vipTitle: { ...type.labelLg, color: lightTab.ink },
+  vipSub: { ...type.bodySm, color: lightTab.muted },
+  pressed: { opacity: 0.74 },
 });

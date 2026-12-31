@@ -1,51 +1,51 @@
 import type { Config } from 'tailwindcss';
 
-// Jetons « Obsidian Kinetic » synchronisés avec src/theme/tokens.ts (source : DESIGN.md YAML).
+// Palette claire « Creators Pay Operations » : écrans de gestion lisibles, accents forêt.
 export default {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
         // Surfaces
-        bg: '#131313',
-        well: '#1c1b1b',
-        card: '#201f1f',
-        cardHigh: '#2a2a2a',
-        cardHighest: '#353534',
+        bg: '#E9E7E7',
+        well: '#F5F7F5',
+        card: '#FFFFFF',
+        cardHigh: '#EFF3F0',
+        cardHighest: '#E4ECE7',
         // Bordures
-        border: '#484555',
-        outline: '#938ea1',
+        border: '#DEE5E0',
+        outline: '#A1AAA4',
         // Textes
-        ink: '#e5e2e1',
-        muted: '#c9c4d8',
-        faint: '#938ea1',
-        // Primaire (violet)
-        primary: '#cabeff',
-        primaryContainer: '#7657f6',
-        onPrimary: '#31009a',
-        onPrimaryContainer: '#fffaff',
+        ink: '#15231C',
+        muted: '#68756D',
+        faint: '#89948D',
+        // Vert forêt, accordé aux paiements et à l'identité Creators Pay.
+        primary: '#07543A',
+        primaryContainer: '#0B6847',
+        onPrimary: '#FFFFFF',
+        onPrimaryContainer: '#E7F5ED',
         // États
-        success: '#41deb0',
-        successContainer: '#00c295',
-        pending: '#ffb95f',
-        pendingContainer: '#a36700',
-        failure: '#ffb4ab',
-        failureContainer: '#93000a',
+        success: '#14804A',
+        successContainer: '#DDF3E5',
+        pending: '#94620D',
+        pendingContainer: '#FFF2D7',
+        failure: '#B43434',
+        failureContainer: '#FBE8E6',
         // Alias rétrocompat
-        primaryText: '#cabeff',
-        elevated: '#353534',
-        line: '#484555',
+        primaryText: '#07543A',
+        elevated: '#EDF2EF',
+        line: '#DEE5E0',
       },
       borderRadius: {
         pill: '9999px',
-        xl: '3rem',    // 48px
-        lg: '2rem',    // 32px
-        DEFAULT: '1rem', // 16px
-        md: '1.5rem',  // 24px
+        xl: '1.75rem',
+        lg: '1.5rem',
+        DEFAULT: '1rem',
+        md: '1.25rem',
         sm: '0.5rem',  // 8px
         // Alias rétrocompat
-        card: '2rem',
-        modal: '3rem',
+        card: '1.25rem',
+        modal: '1.75rem',
         field: '1rem',
         bar: '0.5rem',
       },
@@ -82,8 +82,9 @@ export default {
         'metric-num-sm': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '500' }],
       },
       boxShadow: {
-        halo: '0 12px 32px -8px rgba(118,87,246,0.12)',
-        haloStrong: '0 24px 48px -12px rgba(0,0,0,0.85)',
+        halo: '0 8px 24px -8px rgba(7,84,58,0.16)',
+        haloStrong: '0 24px 48px -16px rgba(21,35,28,0.2)',
+        card: '0 8px 28px rgba(24,48,36,0.045)',
       },
       maxWidth: { page: '1440px' },
     },

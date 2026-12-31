@@ -1,5 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
+
+// expo-router tire standard-navigation (ESM non transformé par Jest) via AppHeader.
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ push: jest.fn(), replace: jest.fn(), back: jest.fn() }),
+  useLocalSearchParams: () => ({}),
+}));
+
 import {
     Badge,
     BarChart,
@@ -12,27 +19,25 @@ import {
     SubscriptionCard,
     TransactionRow,
 } from '../src/components/ui';
-import { colors, radius, toneColors, withAlpha } from '../src/theme';
+import { alpha, colors, radius, withAlpha } from '../src/theme';
 
 describe('jetons Obsidian Kinetic', () => {
-  it('valeurs Obsidian Kinetic (DESIGN.md YAML)', async () => {
-    expect([colors.bg, colors.well, colors.card, colors.border]).toEqual(['#131313', '#1c1b1b', '#201f1f', '#484555']);
-    expect([colors.text, colors.textMuted, colors.textFaint]).toEqual(['#e5e2e1', '#c9c4d8', '#938ea1']);
-    expect(colors.primaryContainer).toBe('#7657f6');
-    expect(colors.primary).toBe('#cabeff'); // primary (liens)
-    expect([colors.success, colors.pending, colors.failure]).toEqual(['#41deb0', '#ffb95f', '#ffb4ab']);
+  it('valeurs du système de design clair', async () => {
+    expect([colors.surface, colors.well, colors.card, colors.border]).toEqual(['#F7F9F8', '#FFFFFF', '#FFFFFF', 'rgba(23, 35, 28, 0.10)']);
+    expect([colors.text, colors.textMuted, colors.textFaint]).toEqual(['#111111', '#666666', '#858585']);
+    expect(colors.primaryContainer).toBe('#111111');
+    expect(colors.primary).toBe('#111111');
+    expect([colors.success, colors.warning, colors.danger]).toEqual(['#167D52', '#94620D', '#B43434']);
     expect(radius.pill).toBe(9999);
-    expect(radius.card).toBe(32); // alias de lg (2rem)
-    expect(radius.field).toBe(16); // alias de DEFAULT (1rem)
-    expect(radius.bar).toBe(8);    // alias de sm (0.5rem)
+    expect(radius.card).toBe(16);
+    expect(radius.field).toBe(16);
+    expect(radius.small).toBe(12);
   });
-  it('pastilles : fond 12 % du container, bordure 30 % de la couleur', async () => {
-    const t = toneColors('success');
-    // toneColors utilise successContainer pour le fond, success pour la bordure
-    expect(t.bg).toBe(withAlpha(colors.successContainer, 0.12));
-    expect(t.border).toBe(withAlpha(colors.success, 0.3));
-    expect(withAlpha('#00c295', 0.12)).toBe('#00c2951f');
-    expect(withAlpha('#41deb0', 0.3)).toBe('#41deb04d');
+  it('pastilles : alphas de statut cohérents', async () => {
+    expect(alpha.success10).toBe(withAlpha(colors.success, 0.1));
+    expect(alpha.success30).toBe(withAlpha(colors.success, 0.3));
+    expect(alpha.primary12).toBe(withAlpha(colors.primaryContainer, 0.12));
+    expect(withAlpha('#00c295', 0.12)).toBe('rgba(0, 194, 149, 0.12)');
   });
 });
 
@@ -54,9 +59,10 @@ describe('composants', () => {
     const flat = Array.isArray(style) ? Object.assign({}, ...style.flat(Infinity).filter(Boolean)) : style;
     expect(flat.minHeight).toBeGreaterThanOrEqual(44);
   });
-  it('Badge affiche son libellé', async () => {
+  it('Badge affiche son libellé (en micro-label majuscule)', async () => {
     await render(<Badge label="Payé" tone="success" />);
-    expect(screen.getByText('Payé')).toBeTruthy();
+    expect(screen.getByLabelText('Payé')).toBeTruthy();
+    expect(screen.getByText('PAYÉ')).toBeTruthy();
   });
   it('MobileMoneySelector : choix MTN / Orange', async () => {
     const fn = jest.fn();
@@ -66,13 +72,20 @@ describe('composants', () => {
     await fireEvent.press(screen.getByLabelText('MTN MoMo'));
     expect(fn).toHaveBeenCalledWith('mtn_momo');
   });
-  it('BarChart : une barre par jour, hauteur proportionnelle', async () => {
-    await render(<BarChart data={[{ label: 'a', value: 100 }, { label: 'b', value: 50 }, { label: 'c', value: 0 }]} height={100} />);
-    expect(screen.getByLabelText('Histogramme : total 150')).toBeTruthy();
+  it('BarChart : une barre par jour, labels, pic et maximum', async () => {
+    await render(<BarChart values={[100, 50, 0]} labels={['a', 'b', 'c']} peakIndex={0} height={100} />);
+    expect(screen.getByText('a')).toBeTruthy();
+    expect(screen.getByText('b')).toBeTruthy();
+    expect(screen.getByText('c')).toBeTruthy();
+    expect(screen.getByText(/Max 100/)).toBeTruthy();
+    expect(screen.getByText('Pic')).toBeTruthy();
   });
   it('ProgressBar borne la valeur', async () => {
-    await render(<ProgressBar value={3} />);
-    expect(screen.getByRole('progressbar').props.accessibilityValue.now).toBe(100);
+    await render(<ProgressBar percent={150} />);
+    const bar = screen.getByLabelText('100%');
+    expect(bar.props.accessibilityRole).toBe('progressbar');
+    await render(<ProgressBar percent={-5} />);
+    expect(screen.getByLabelText('0%')).toBeTruthy();
   });
   it('Card cliquable', async () => {
     const fn = jest.fn();

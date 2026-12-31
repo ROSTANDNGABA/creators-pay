@@ -1,39 +1,44 @@
-import { colors, fonts } from '@/theme';
+/**
+ * EmptyState — icône en cercle, titre, sous-titre, bouton action.
+ */
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from './Button';
+import { StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { alpha, palette, type } from '../../theme';
+import { Icon } from './Icon';
+import { Button, ButtonProps } from './Button';
 
-export function EmptyState({ title, message, actionLabel, onAction }: { title: string; message?: string; actionLabel?: string; onAction?: () => void }) {
+export interface EmptyStateProps {
+  icon: string;
+  title: string;
+  message?: string;
+  action?: Omit<ButtonProps, 'style'>;
+  style?: ViewStyle;
+}
+
+export function EmptyState({ icon, title, message, action, style }: EmptyStateProps) {
   return (
-    <View style={styles.wrap} accessibilityRole="summary">
-      <Text style={styles.title}>{title}</Text>
-      {message ? <Text style={styles.message}>{message}</Text> : null}
-      {actionLabel && onAction ? <Button label={actionLabel} onPress={onAction} variant="secondary" /> : null}
+    <View style={[styles.wrap, style as object]} accessibilityLabel={`${title}${message ? `, ${message}` : ''}`}>
+      <View style={styles.circle}>
+        <Icon name={icon} size={26} color={palette.primary} />
+      </View>
+      <Text style={[type.headlineSm, { color: palette.textPrimary, textAlign: 'center' }]}>{title}</Text>
+      {message ? (
+        <Text style={[type.bodyMd, { color: palette.textTertiary, textAlign: 'center' }]}>{message}</Text>
+      ) : null}
+      {action ? <Button {...action} full /> : null}
     </View>
   );
 }
+
 const styles = StyleSheet.create({
-  wrap: {
+  wrap: { alignItems: 'center', gap: 12, paddingVertical: 32, paddingHorizontal: 24 },
+  circle: {
+    width: 64,
+    height: 64,
+    borderRadius: 9999,
+    backgroundColor: alpha.primary12,
     alignItems: 'center',
-    gap: 10,
-    padding: 32,
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: colors.cardHigh,
-    borderStyle: 'dashed',
-  },
-  title: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 20,
-    lineHeight: 28,
-    color: colors.text,
-    textAlign: 'center',
-  },
-  message: {
-    fontFamily: fonts.ui,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.textMuted,
-    textAlign: 'center',
+    justifyContent: 'center',
+    marginBottom: 4,
   },
 });

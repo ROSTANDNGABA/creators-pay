@@ -5,7 +5,7 @@ function assertEquals(actual: unknown, expected: unknown): void {
   }
 }
 import { type Db, handleExpire, handleInitiate, handleMockConfirm, handleWebhook } from "../_shared/handlers.ts";
-import { CinetPayProvider, hmacHex, MockProvider, selectProvider } from "../_shared/providers.ts";
+import { CampayProvider, CinetPayProvider, hmacHex, MockProvider, selectProvider } from "../_shared/providers.ts";
 
 type Call = { fn: string; args: Record<string, unknown> };
 
@@ -42,6 +42,25 @@ const post = (body: unknown, headers: Record<string, string> = {}) =>
 
 const env = (o: Record<string, string>) => ({ get: (k: string) => o[k] });
 
+function base64url(value: string | Uint8Array): string {
+  const bytes = typeof value === "string" ? new TextEncoder().encode(value) : value;
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function campayJwt(secret: string, payload: Record<string, unknown>): Promise<string> {
+  const header = base64url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+  const body = base64url(JSON.stringify(payload));
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const signature = new Uint8Array(
+    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${header}.${body}`)),
+  );
+  return `${header}.${body}.${base64url(signature)}`;
+}
+
 // ---------- initiate-payment ----------
 Deno.test("initiate : sans jeton => 401", async () => {
   const { db } = fakeDb();
@@ -59,6 +78,7 @@ Deno.test("initiate : succès, paiement pending, aucun montant lu du client", as
   const j = await r.json();
   assertEquals(j.status, "pending");
   assertEquals(j.amount_xaf, 5000);
+  assertEquals(j.provider_transaction_id, "MOCK-CP-1");
   assertEquals("amount_xaf" in calls[0].args, false);
   assertEquals(calls[0].args.p_user_id, "user-1");
 });
@@ -172,6 +192,63 @@ Deno.test("cinetpay : verify traduit ACCEPTED / REFUSED / WAITING", async () => 
   assertEquals((await mk("ACCEPTED").verify("r")).status, "succeeded");
   assertEquals((await mk("REFUSED").verify("r")).status, "failed");
   assertEquals((await mk("WAITING_FOR_CUSTOMER").verify("r")).status, "pending");
+});
+
+// ---------- CamPay (fetch simulé, signature JWT réelle) ----------
+Deno.test("campay : signature JWT acceptée, falsifiée refusée", async () => {
+  const p = new CampayProvider({ username: "u", password: "p", webhookKey: "webhook-key-123456", baseUrl: "https://demo.invalid" });
+  const payload = { reference: "CAMPAY-1", external_reference: "CP-1" };
+  const signature = await campayJwt("webhook-key-123456", payload);
+  const json = JSON.stringify({ ...payload, signature });
+  assertEquals(await p.parseWebhook(new Headers(), json), { reference: "CP-1", providerTransactionId: "CAMPAY-1" });
+  let refused = false;
+  try {
+    await p.parseWebhook(new Headers(), JSON.stringify({ ...payload, signature: `${signature}x` }));
+  } catch { refused = true; }
+  assertEquals(refused, true);
+});
+
+Deno.test("campay : collect envoie la référence interne et restitue la référence CamPay", async () => {
+  const calls: Array<{ url: string; body: string }> = [];
+  const fetcher: typeof fetch = (url, init) => {
+    const entry = { url: String(url), body: String(init?.body ?? "") };
+    calls.push(entry);
+    if (entry.url.endsWith("/api/token/")) {
+      return Promise.resolve(new Response(JSON.stringify({ token: "cam-token", expires_in: 300 })));
+    }
+    if (entry.url.endsWith("/api/collect/")) {
+      return Promise.resolve(new Response(JSON.stringify({ reference: "CAMPAY-1" })));
+    }
+    throw new Error(`URL inattendue : ${entry.url}`);
+  };
+  const p = new CampayProvider(
+    { username: "u", password: "p", webhookKey: "k", baseUrl: "https://demo.invalid" }, fetcher,
+  );
+  const result = await p.initiate({
+    reference: "CP-1", amountXaf: 5000, phone: "237677777777", operator: "mtn_momo",
+    description: "Abonnement Creators Pay", notifyUrl: "https://example.invalid/payment-webhook",
+  });
+  assertEquals(result, { ok: true, providerTransactionId: "CAMPAY-1" });
+  assertEquals(calls.length, 2);
+  const collect = JSON.parse(calls[1].body);
+  assertEquals(collect.external_reference, "CP-1");
+  assertEquals(collect.from, "237677777777");
+  assertEquals(collect.amount, "5000");
+});
+
+Deno.test("campay : verify exige SUCCESSFUL et la bonne référence externe", async () => {
+  const cfg = { username: "u", password: "p", webhookKey: "k", baseUrl: "https://demo.invalid" };
+  const fetcher = (status: string): typeof fetch => (url) =>
+    Promise.resolve(String(url).endsWith("/api/token/")
+      ? new Response(JSON.stringify({ token: "cam-token", expires_in: 300 }))
+      : new Response(JSON.stringify({ status, external_reference: "CP-1" })));
+  const ok = new CampayProvider(cfg, fetcher("SUCCESSFUL"));
+  assertEquals((await ok.verify("CAMPAY-1", "CP-1")).status, "succeeded");
+  let mismatch = false;
+  try { await ok.verify("CAMPAY-1", "CP-2"); } catch { mismatch = true; }
+  assertEquals(mismatch, true);
+  const pending = new CampayProvider(cfg, fetcher("PENDING"));
+  assertEquals((await pending.verify("CAMPAY-1", "CP-1")).status, "pending");
 });
 
 // ---------- mock-confirm-payment ----------

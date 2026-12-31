@@ -9,10 +9,12 @@ type SessionState = {
   role: AppRole;
   creator: CreatorState;
   suspended: boolean;
+  explicitLogout: boolean;
   onboardingDone: boolean;
   loading: boolean;
   setSession: (s: Session | null) => void;
   setProfileInfo: (p: { creator: CreatorState; suspended: boolean }) => void;
+  setExplicitLogout: (v: boolean) => void;
   setOnboardingDone: (v: boolean) => void;
   setLoading: (v: boolean) => void;
   reset: () => void;
@@ -28,10 +30,12 @@ export const useSessionStore = create<SessionState>((set) => ({
   role: 'user',
   creator: null,
   suspended: false,
+  explicitLogout: false,
   onboardingDone: false,
   loading: true,
-  setSession: (session) => set({ session, role: roleFromSession(session) }),
+  setSession: (session) => set({ session, role: roleFromSession(session), ...(session ? { explicitLogout: false } : {}) }),
   setProfileInfo: ({ creator, suspended }) => set({ creator, suspended }),
+  setExplicitLogout: (explicitLogout) => set({ explicitLogout }),
   setOnboardingDone: (onboardingDone) => set({ onboardingDone }),
   setLoading: (loading) => set({ loading }),
   reset: () => set({ session: null, role: 'user', creator: null, suspended: false }),

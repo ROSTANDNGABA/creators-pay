@@ -1,72 +1,104 @@
-import { colors, fonts, minTouch, motion, radius, shadows, withAlpha } from '@/theme';
+/**
+ * Button — pill Obsidian Kinetic.
+ * Maquettes : primary = violet plein + glow ; secondary = surface high ;
+ * destructive = tint crimson ; ghost = texte seul. Icône optionnelle, état loading.
+ */
 import React, { useState } from 'react';
-import {
-    ActivityIndicator,
-    Animated,
-    Easing,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
-    type ViewStyle,
-} from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { alpha, minTouch, motion, palette, radius, shadow, type } from '../../theme';
+import { Icon } from './Icon';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'destructive';
+export type ButtonVariant = 'primary' | 'secondary' | 'destructive' | 'ghost';
+export type ButtonSize = 'md' | 'lg' | 'sm';
 
-type Props = {
+export interface ButtonProps {
   label: string;
   onPress?: () => void;
   variant?: ButtonVariant;
+  size?: ButtonSize;
+  icon?: string; // nom Stitch (Icon)
+  iconPosition?: 'left' | 'right';
   loading?: boolean;
   disabled?: boolean;
-  icon?: React.ReactNode;
+  full?: boolean;
   style?: ViewStyle;
-  testID?: string;
+}
+
+const VARIANTS: Record<ButtonVariant, { bg: string; fg: string; sh: ViewStyle; border?: string }> = {
+  primary: { bg: palette.primaryContainer, fg: palette.onPrimaryContainer, sh: shadow.cta },
+  secondary: { bg: palette.surfaceContainerHigh, fg: palette.textPrimary, sh: shadow.card },
+  destructive: { bg: alpha.danger12, fg: palette.danger, sh: shadow.none },
+  ghost: { bg: 'transparent', fg: palette.primary, sh: shadow.none },
 };
 
-const easeOut = Easing.bezier(...motion.easingOut);
-
-export function Button({ label, onPress, variant = 'primary', loading, disabled, icon, style, testID }: Props) {
-  const inactive = disabled || loading;
-  const v = variants[variant];
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  size = 'lg',
+  icon,
+  iconPosition = 'right',
+  loading = false,
+  disabled = false,
+  full = false,
+  style,
+}: ButtonProps) {
   const [scale] = useState(() => new Animated.Value(1));
+  const v = VARIANTS[variant];
+  const busy = loading || disabled;
 
-  function animateTo(toValue: number) {
-    Animated.timing(scale, {
-      toValue,
-      duration: motion.pressDuration,
-      easing: easeOut,
-      useNativeDriver: true,
-    }).start();
-  }
+  const height = size === 'lg' ? 56 : size === 'md' ? 48 : 40;
+  const fontPreset = size === 'sm' ? type.labelMd : type.labelLg;
+  const iconSize = size === 'sm' ? 16 : 18;
+
+  const handlePressIn = () => {
+    Animated.spring(scale, { toValue: motion.pressScale, useNativeDriver: true, speed: 40 }).start();
+  };
+  const handlePressOut = () => {
+    Animated.spring(scale, { toValue: 1, useNativeDriver: true, speed: 40 }).start();
+  };
 
   return (
-    <Animated.View style={{ transform: [{ scale }] }}>
+    <Animated.View
+      style={[
+        { transform: [{ scale }] },
+        full ? styles.fullWrap : styles.wrap,
+        style as object,
+      ]}
+    >
       <Pressable
-        testID={testID}
+        onPress={onPress}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        disabled={busy}
         accessibilityRole="button"
         accessibilityLabel={label}
-        accessibilityState={{ disabled: !!inactive, busy: !!loading }}
-        disabled={!!inactive}
-        onPress={onPress}
-        onPressIn={() => !inactive && animateTo(motion.pressScale)}
-        onPressOut={() => animateTo(1)}
-        style={({ pressed, focused, hovered }: { pressed: boolean; focused?: boolean; hovered?: boolean }) => [
+        accessibilityState={{ disabled, busy: loading }}
+        style={({ pressed }) => [
           styles.base,
-          v.container,
-          hovered && !inactive && variant === 'primary' && shadows.violetHalo,
-          pressed && { opacity: 0.92 },
-          focused && styles.focus,
-          inactive && { opacity: 0.5 },
-          style,
+          { minHeight: Math.max(height, minTouch) },
+          { backgroundColor: v.bg, borderRadius: radius.pill },
+          v.sh,
+          pressed && variant === 'primary' && { shadowOpacity: 0.22 },
+          busy && { opacity: disabled ? 0.45 : 1 },
         ]}
       >
         {loading ? (
-          <ActivityIndicator color={v.text.color} />
+          <Icon name="progress_activity" size={iconSize + 2} color={v.fg} />
         ) : (
           <View style={styles.row}>
-            {icon}
-            <Text style={[styles.label, v.text]}>{label}</Text>
+            {icon && iconPosition === 'left' && (
+              <Icon name={icon} size={iconSize} color={v.fg} />
+            )}
+            <Text
+              style={[fontPreset, { color: v.fg }]}
+              numberOfLines={1}
+            >
+              {label}
+            </Text>
+            {icon && iconPosition === 'right' && (
+              <Icon name={icon} size={iconSize} color={v.fg} />
+            )}
           </View>
         )}
       </Pressable>
@@ -75,38 +107,13 @@ export function Button({ label, onPress, variant = 'primary', loading, disabled,
 }
 
 const styles = StyleSheet.create({
+  wrap: { alignSelf: 'flex-start' },
+  fullWrap: { alignSelf: 'stretch' },
   base: {
-    minHeight: minTouch + 4,
-    borderRadius: radius.pill,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
+    paddingHorizontal: 20,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  label: { fontFamily: fonts.uiSemi, fontSize: 14, lineHeight: 20 }, // label-lg
-  focus: {
-    borderWidth: 2,
-    borderColor: colors.primaryContainer,
-    shadowColor: colors.primaryContainer,
-    shadowOpacity: 0.25,
-    shadowRadius: 2,
-    shadowOffset: { width: 0, height: 0 },
-  },
 });
-
-const variants = {
-  primary: {
-    container: { backgroundColor: colors.primaryContainer, borderColor: colors.primaryContainer },
-    text: { color: colors.onPrimaryContainer },
-  },
-  secondary: {
-    container: { backgroundColor: colors.card, borderColor: colors.border },
-    text: { color: colors.text },
-  },
-  destructive: {
-    container: { backgroundColor: withAlpha(colors.failureContainer, 0.12), borderColor: withAlpha(colors.failure, 0.25) },
-    text: { color: colors.failure },
-  },
-} as const;

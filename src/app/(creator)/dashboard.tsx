@@ -1,123 +1,189 @@
-import { useQuery } from '@tanstack/react-query';
-import { useRouter, type Href } from 'expo-router';
+
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+
 import {
   AppHeader,
-  Badge,
+  Avatar,
   BarChart,
   Button,
   Card,
   EmptyState,
+  Icon,
   MetricCard,
-  PeriodSelector,
+  MoneyText,
   Screen,
+  SectionHeader,
+  SegmentedTabs,
   Skeleton,
-  type PeriodOption,
 } from '@/components/ui';
-import { getCreatorDashboard } from '@/services/walletService';
-import { colors, typography } from '@/theme';
-import { formatXaf } from '@/utils/format';
+import { useAuth } from '@/context/AuthContext';
+import { useMyProfile } from '@/features/useCreators';
+import { useCreatorDashboard } from '@/features/useWallet';
+import { PERIODS, type PeriodKey } from '@/lib/constants';
+import { formatXaf } from '@/lib/format';
 import { chartSeries } from '@/utils/revenue';
+import { palette, radius, type } from '@/theme';
 
 export default function CreatorDashboardScreen() {
   const router = useRouter();
-  const [period, setPeriod] = useState<PeriodOption>('30J');
-  const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['creator-dashboard'],
-    queryFn: getCreatorDashboard,
-  });
+  const { user } = useAuth();
+  const profile = useMyProfile(user?.id);
+  const { data, isLoading, error, refetch } = useCreatorDashboard();
+  const [period, setPeriod] = useState<PeriodKey>('30d');
 
   if (isLoading) {
     return (
-      <Screen>
-        <Skeleton height={90} radius={24} />
-        <Skeleton height={90} radius={24} />
-        <Skeleton height={140} radius={24} />
+      <Screen scroll>
+        <AppHeader title="Espace Créateur" />
+        <Skeleton height={90} style={styles.skeletonCard} />
+        <Skeleton height={90} style={styles.skeletonCard} />
+        <Skeleton height={140} style={styles.skeletonCard} />
       </Screen>
     );
   }
+
   if (error || !data?.ok) {
     return (
-      <Screen>
+      <Screen scroll>
+        <AppHeader title="Espace Créateur" />
         <EmptyState
+          icon="query_stats"
           title="Tableau de bord indisponible"
           message={data?.error ?? 'Vérifiez votre connexion puis réessayez.'}
-          actionLabel="Réessayer"
-          onAction={() => void refetch()}
+          action={{ label: 'Réessayer', icon: 'refresh', onPress: () => void refetch() }}
         />
       </Screen>
     );
   }
 
+  const periodIndex = Math.max(PERIODS.findIndex((p) => p.key === period), 0);
+  const periodLabel = PERIODS[periodIndex]?.label ?? '';
+
+  const full = chartSeries(data.series_30d);
+  const values = period === '7d' ? full.values.slice(-7) : full.values;
+  const labels = period === '7d' ? full.labels.slice(-7) : full.labels;
+  const peakIndex = values.length > 0 ? values.indexOf(Math.max(...values)) : undefined;
+
   const { totals, wallet } = data;
-  const fullSeries = chartSeries(data.series_30d);
-  const displayedSeries = period === '7J' ? fullSeries.slice(-7) : fullSeries;
 
   return (
-    <Screen>
+    <Screen scroll>
       <AppHeader
-        onBellPress={() => router.push('/notifications' as Href)}
-        onAvatarPress={() => router.push('/profil' as Href)}
+        title="Espace Créateur"
+        right={
+          <>
+            <Pressable
+              onPress={() => router.push('/notifications' as never)}
+              accessibilityRole="button"
+              accessibilityLabel="Notifications"
+              style={styles.headerIconBtn}
+            >
+              <Icon name="notifications" size={20} color={palette.textSecondary} />
+            </Pressable>
+            <Pressable
+              onPress={() => router.push('/(tabs)/profile' as never)}
+              accessibilityRole="button"
+              accessibilityLabel="Profil"
+              style={styles.headerIconBtn}
+            >
+              <Avatar uri={profile.data?.profile?.avatar_url ?? user?.user_metadata?.avatar_url ?? undefined} initials={profile.data?.profile?.display_name ?? user?.email?.slice(0, 2)} size={32} />
+            </Pressable>
+          </>
+        }
       />
 
-      <View style={{ gap: 8 }}>
-        <Text accessibilityRole="header" style={typography.headlineLg}>
-          Tableau de bord financier
-        </Text>
-        <View style={{ alignSelf: 'flex-start' }}>
-          <Badge label="CRÉATEUR CERTIFIÉ" tone="success" />
+      {/* Solde disponible (RPC creator_dashboard.wallet) */}
+      <Card level="default" radiusSize="cardLg" glow="success" style={styles.balanceCard}>
+        <Text style={styles.balanceLabel}>Solde disponible</Text>
+        <View testID="available">
+          <MoneyText amount={wallet.available_xaf} size="lg" color={palette.success} />
         </View>
-      </View>
-
-      <PeriodSelector value={period} onChange={setPeriod} />
-
-      <Card style={{ gap: 6 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={typography.labelSm}>SOLDE DISPONIBLE</Text>
-          <Badge label="Prêt" tone="success" />
-        </View>
-        <Text testID="available" style={[typography.metricNumLg, { color: colors.success }]}>
-          {formatXaf(wallet.available_xaf)}
+        <Text style={styles.balancePending}>
+          {formatXaf(wallet.pending_xaf)} en cours de validation
         </Text>
-        <Text style={typography.bodyMd}>{formatXaf(wallet.pending_xaf)} en cours de retrait</Text>
       </Card>
 
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-        <MetricCard label="Revenu brut" value={formatXaf(totals.gross_xaf)} />
-        <MetricCard label="Commission" value={formatXaf(totals.commission_xaf)} tone="failure" />
-        <MetricCard label="Revenu net" value={formatXaf(totals.net_xaf)} tone="success" />
-        <MetricCard label="Déjà retiré" value={formatXaf(data.withdrawn_xaf)} />
-        <MetricCard label="Abonnés actifs" value={String(data.active_subscribers)} />
-      </View>
+      {/* Périodes d'analyse */}
+      <SegmentedTabs
+        items={PERIODS.map((p) => ({ label: p.label }))}
+        activeIndex={periodIndex}
+        onChange={(i) => {
+          const next = PERIODS[i];
+          if (next) setPeriod(next.key);
+        }}
+      />
 
-      <Card>
-        <BarChart
-          title={`Évolution des revenus (${period})`}
-          data={displayedSeries}
+      {/* KPI — 2 rangées flex */}
+      <View style={styles.metricsRow}>
+        <MetricCard label="Revenu brut" value={formatXaf(totals.gross_xaf)} icon="trending_up" tone="primary" />
+        <MetricCard
+          label="Commission"
+          value={formatXaf(totals.commission_xaf)}
+          icon="percent"
+          tone="warning"
+          hint="Prélevée par la plateforme"
         />
+        <MetricCard label="Revenu net" value={formatXaf(totals.net_xaf)} icon="savings" tone="success" />
+      </View>
+      <View style={styles.metricsRow}>
+        <MetricCard label="Déjà retiré" value={formatXaf(data.withdrawn_xaf)} icon="account_balance" />
+        <MetricCard label="Abonnés actifs" value={String(data.active_subscribers)} icon="groups" tone="primary" />
+      </View>
+
+      {/* Évolution des revenus */}
+      <Card level="default" style={styles.chartCard}>
+        <SectionHeader title={`Évolution des revenus (${periodLabel})`} accent={palette.success} />
+        <BarChart values={values} labels={labels} peakIndex={peakIndex} />
       </Card>
 
-      <Button label="Retraits et historique" onPress={() => router.push('/(creator)/wallet' as Href)} />
+      {/* Actions */}
+      <Button
+        label="Retraits et historique"
+        icon="account_balance_wallet"
+        full
+        onPress={() => router.push('/(creator)/wallet' as never)}
+      />
       <Button
         label="Nouveau contenu"
         variant="secondary"
-        onPress={() => router.push('/(creator)/new-content' as Href)}
+        icon="add"
+        full
+        onPress={() => router.push('/(creator)/new-content' as never)}
       />
-      <View style={{ flexDirection: 'row', gap: 12 }}>
+      <View style={styles.actionsRow}>
         <Button
-          style={{ flex: 1 }}
           label="Mes contenus"
           variant="secondary"
-          onPress={() => router.push('/(creator)/contents' as Href)}
+          style={styles.halfBtn}
+          onPress={() => router.push('/(creator)/contents' as never)}
         />
         <Button
-          style={{ flex: 1 }}
           label="Mes offres"
           variant="secondary"
-          onPress={() => router.push('/(creator)/offers' as Href)}
+          style={styles.halfBtn}
+          onPress={() => router.push('/(creator)/offers' as never)}
         />
       </View>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  headerIconBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 9999,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  skeletonCard: { borderRadius: radius.cardLg },
+  balanceCard: { gap: 6 },
+  balanceLabel: { ...type.labelMd, color: palette.textTertiary },
+  balancePending: { ...type.bodySm, color: palette.textTertiary },
+  metricsRow: { flexDirection: 'row', gap: 12 },
+  chartCard: { gap: 12 },
+  actionsRow: { flexDirection: 'row', gap: 12 },
+  halfBtn: { flex: 1 },
+});

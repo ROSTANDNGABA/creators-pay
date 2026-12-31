@@ -27,4 +27,8 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'] };
+// Les ressources publiques (logo, polices, feuilles de style) sont déjà publiques :
+// ne les redirige pas vers /login ou /forbidden.
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpe?g|gif|webp|ico|woff2?|ttf|css|js|map)$).*)'],
+};

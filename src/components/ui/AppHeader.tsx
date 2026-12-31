@@ -1,122 +1,133 @@
-import { colors, fonts, radius, spacing } from '@/theme';
-import { Ionicons } from '@expo/vector-icons';
+/**
+ * AppHeader — header mobile Stitch : fond surface translucide + shadow,
+ * [retour 44] [logo + titre/sous-titre] | [cloche + dot] [avatar + présence].
+ * Variantes : 'screen' (titre centré après retour), 'app' (logo + titre à gauche).
+ */
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { useRouter } from 'expo-router';
+import { palette, type, minTouch, shadow } from '../../theme';
+import { Icon } from './Icon';
+import { Avatar } from './Avatar';
+import { BrandMark } from './BrandMark';
+import { useAuth } from '@/context/AuthContext';
+import { useMyProfile } from '@/features/useCreators';
 
-type Props = {
-  unreadCount?: number;
-  initials?: string;
-  onBellPress?: () => void;
-  onAvatarPress?: () => void;
-};
+export interface AppHeaderProps {
+  title: string;
+  subtitle?: string;
+  showBack?: boolean;
+  onBack?: () => void;
+  notificationCount?: number;
+  avatarUri?: string | null;
+  right?: React.ReactNode;
+  style?: ViewStyle;
+}
 
 export function AppHeader({
-  unreadCount = 0,
-  initials = 'CP',
-  onBellPress,
-  onAvatarPress,
-}: Props) {
+  title,
+  subtitle,
+  showBack = false,
+  onBack,
+  notificationCount = 0,
+  avatarUri,
+  right,
+  style,
+}: AppHeaderProps) {
+  const router = useRouter();
+  const { user } = useAuth();
+  const profile = useMyProfile(user?.id);
+  const resolvedAvatar = avatarUri ?? profile.data?.profile?.avatar_url ?? user?.user_metadata?.avatar_url ?? undefined;
+
   return (
-    <View style={styles.container}>
-      <View style={styles.brandRow}>
-        <View style={styles.logoMark}>
-          <Ionicons name="play" size={16} color={colors.onPrimaryContainer} />
+    <View style={[styles.wrap, shadow.header, style as object]}>
+      {showBack ? (
+        <Pressable
+          onPress={onBack ?? (() => router.back())}
+          accessibilityRole="button"
+          accessibilityLabel="Retour"
+          style={styles.backBtn}
+        >
+          <Icon name="arrow_back_ios_new" size={20} color={palette.textSecondary} />
+        </Pressable>
+      ) : null}
+
+      <View style={styles.center}>
+        <View style={styles.logoRow}>
+          <BrandMark size={24} />
+          <Text style={[type.labelSm, styles.brand]} numberOfLines={1}>
+            CREATORS <Text style={{ color: palette.primary }}>PAY</Text>
+          </Text>
         </View>
-        <Text style={styles.brandText}>CREATORS PAY</Text>
+        <Text style={[type.headlineSm, styles.title]} numberOfLines={1}>
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text style={[type.bodySm, styles.subtitle]} numberOfLines={1}>
+            {subtitle}
+          </Text>
+        ) : null}
       </View>
 
-      <View style={styles.actions}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Notifications"
-          onPress={onBellPress}
-          style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.8 }]}
-        >
-          <Ionicons name="notifications-outline" size={22} color={colors.textMuted} />
-          {unreadCount > 0 ? <View style={styles.unreadDot} /> : null}
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Mon profil"
-          onPress={onAvatarPress}
-          style={({ pressed }) => [pressed && { opacity: 0.8 }]}
-        >
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{initials.slice(0, 2).toUpperCase()}</Text>
-          </View>
-          <View style={styles.presenceDot} />
-        </Pressable>
+      <View style={styles.right}>
+        {right ?? (
+          <>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Notifications"
+              onPress={() => router.push('/notifications' as never)}
+              style={styles.iconBtn}
+            >
+              <Icon name="notifications" size={20} color={palette.textSecondary} />
+              {notificationCount > 0 ? <View style={styles.dot} /> : null}
+            </Pressable>
+            <Pressable onPress={() => router.push('/(tabs)/profile' as never)} accessibilityRole="button" accessibilityLabel="Mon profil">
+              <Avatar uri={resolvedAvatar} initials={profile.data?.profile?.display_name ?? user?.email?.slice(0, 2)} size={36} />
+            </Pressable>
+          </>
+        )}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  wrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    height: 64, // h-16 (64px fixe comme dans la maquette)
-    paddingHorizontal: spacing.gutterMobile,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    backgroundColor: palette.surface,
+    gap: 10,
   },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  logoMark: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.DEFAULT, // rounded-xl (1rem)
-    backgroundColor: colors.primaryContainer,
+  backBtn: {
+    width: minTouch,
+    height: minTouch,
+    borderRadius: 9999,
+    backgroundColor: palette.surfaceContainer,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  brandText: {
-    fontFamily: fonts.title,
-    fontSize: 18, // headline-sm
-    lineHeight: 24,
-    letterSpacing: -0.5,
-    color: colors.text,
-  },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  center: { flex: 1, alignItems: 'center', gap: 1 },
+  logoRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  brand: { color: palette.textSecondary, letterSpacing: 1.4 },
+  title: { color: palette.textPrimary, textAlign: 'center' },
+  subtitle: { color: palette.textTertiary, textAlign: 'center' },
+  right: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   iconBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.pill,
+    width: minTouch - 8,
+    height: minTouch - 8,
+    borderRadius: 9999,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  unreadDot: {
+  dot: {
     position: 'absolute',
-    top: 10,
+    top: 8,
     right: 10,
-    width: 8, // w-2 h-2
+    width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: colors.success,
-    borderWidth: 2,
-    borderColor: colors.bg,
-  },
-  avatar: {
-    width: 32,
-    height: 32,
-    borderRadius: radius.pill,
-    backgroundColor: colors.card,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 12,
-    color: colors.textMuted,
-  },
-  presenceDot: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    width: 10, // w-2.5 h-2.5
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: colors.success,
-    borderWidth: 2,
-    borderColor: colors.bg,
+    backgroundColor: palette.success,
   },
 });

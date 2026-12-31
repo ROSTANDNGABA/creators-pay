@@ -42,7 +42,7 @@ Un client authentifié tente de : (a) insérer une souscription `active`, (b) mo
 - **Admin contre le vrai Supabase.** Playwright utilise `admin-web/e2e/stub-supabase.mjs`. Il vérifie le middleware, les rôles, les actions serveur et l'export CSV, pas la RLS.
 - **Fidélité Stitch.** Le dossier Stitch n'a pas été fourni (voir `design-decisions.md`).
 - **Types Supabase générés.** `supabase gen types` exige le projet distant ; `src/types/database.ts` reste écrit à la main, aligné sur le schéma testé.
-- **Push.** Table et enregistrement du jeton en place, envoi serveur non branché.
+- **Push.** Envoi serveur branché (`send-push`) et testé avec `fetch` simulé, mais pas contre le vrai service Expo ni sur un appareil : la vérification des reçus dépend d'une tâche planifiée à configurer, et la délivrance exige les identifiants FCM V1 / APNs d'un build EAS.
 - **Rôle `support`.** Il ouvre Créateurs et Contenus, mais la RLS actuelle ne lui accorde que les lectures publiques ; la modération reste réservée à `admin`.
 - **Seed.** `scripts/seed.mjs` n'a pas été exécuté (il appelle l'API d'administration d'un vrai Supabase).
 

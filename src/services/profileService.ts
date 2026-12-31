@@ -30,7 +30,15 @@ export async function updateMyProfile(
   return data;
 }
 
-export async function updateMyAvatar(userId: string, avatarUrl: string): Promise<void> {
-  const { error } = await supabase.from('profiles').update({ avatar_url: avatarUrl }).eq('id', userId);
+export async function updateMyAvatar(userId: string, avatarUrl: string): Promise<Profile> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({ avatar_url: avatarUrl })
+    .eq('id', userId)
+    .select('*')
+    .single();
+
   if (error) throw error;
+  if (!data) throw new Error('Profil introuvable. La photo n’a pas été enregistrée.');
+  return data;
 }

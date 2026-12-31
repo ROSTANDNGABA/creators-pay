@@ -1,298 +1,126 @@
-import { useRouter, type Href } from 'expo-router';
-import React, { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Switch,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
-import { pickAndUploadImage } from '../../services/storageService';
-import { useAuth } from '../../context/AuthContext';
-import {
-  createCreatorContent,
-  getCategories,
-} from '../../services/contentService';
-import { getMyCreatorProfile } from '../../services/creatorService';
-import type { Category, ContentAccess } from '../../types/database';
-import {
-  extractYouTubeVideoId,
-  getYouTubeThumbnailUrl,
-} from '../../utils/youtube';
-import { colors, withAlpha } from '@/theme';
+import React, { useState } from 'react';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useQueryClient } from '@tanstack/react-query';
+
+import { Icon, useToast } from '@/components/ui';
+import { lightTab, TabButton, TabChip, TabField, TabHeader, TabPage, TabPanel, TabSegmented, TabSwitch, TabSkeleton } from '@/components/ui/LightUI';
+import { useAuth } from '@/context/AuthContext';
+import { useMyProfile } from '@/features/useCreators';
+import { useCategories } from '@/features/useContents';
+import { createCreatorContent } from '@/services/contentService';
+import { pickAndUploadImage } from '@/services/storageService';
+import { extractYouTubeVideoId, getYouTubeThumbnailUrl } from '@/utils/youtube';
+import type { ContentAccess } from '@/types/database';
+import { type } from '@/theme';
 
 export default function NewContentScreen() {
   const router = useRouter();
+  const toast = useToast();
+  const queryClient = useQueryClient();
   const { user } = useAuth();
-
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const profile = useMyProfile(user?.id);
+  const categories = useCategories();
   const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
   const [youtubeUrl, setYoutubeUrl] = useState('');
+  const [description, setDescription] = useState('');
+  const [selectedCategoryOverride, setSelectedCategoryOverride] = useState<string | null>(null);
   const [accessType, setAccessType] = useState<ContentAccess>('paid');
   const [publishNow, setPublishNow] = useState(true);
+  const [customThumb, setCustomThumb] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [customThumb, setCustomThumb] = useState<string | null>(null);
-
-  useEffect(() => {
-    getCategories()
-      .then((cats) => {
-        setCategories(cats);
-        if (cats.length > 0) setSelectedCategoryId(cats[0].id);
-      })
-      .catch(() => {});
-  }, []);
-
+  const selectedCategoryId = selectedCategoryOverride ?? categories.data?.[0]?.id ?? null;
   const videoId = extractYouTubeVideoId(youtubeUrl);
+  const previewUri = customThumb ?? (videoId ? getYouTubeThumbnailUrl(videoId) : null);
+
+  async function pickThumb() {
+    try {
+      const url = await pickAndUploadImage('thumbnails');
+      if (url) {
+        setCustomThumb(url);
+        toast.show('Miniature mise à jour.');
+      }
+    } catch (err) {
+      toast.show(err instanceof Error ? err.message : 'Image non envoyée.', 'danger');
+    }
+  }
 
   async function handleSave() {
-    if (!user?.id) return;
     setErrorMsg('');
-
-    if (!title.trim()) {
-      setErrorMsg('Le titre est obligatoire.');
-      return;
-    }
-    if (!videoId) {
-      setErrorMsg('Saisis une URL YouTube valide (youtube.com/watch?v=... ou youtu.be/...).');
-      return;
-    }
-
+    if (!title.trim()) return setErrorMsg('Le titre est obligatoire.');
+    if (!videoId) return setErrorMsg('Saisis une URL YouTube valide (youtube.com/watch?v=... ou youtu.be/...).');
+    const creator = profile.data?.creator;
+    if (!creator) return setErrorMsg('Profil créateur introuvable.');
     try {
       setSaving(true);
-      const creator = await getMyCreatorProfile(user.id);
-      if (!creator) throw new Error('Profil créateur introuvable.');
-
-      await createCreatorContent(creator.id, {
-        title,
-        description,
-        youtubeUrl,
-        categoryId: selectedCategoryId,
-        accessType,
-        publishNow,
-        thumbnailUrl: customThumb,
-      });
-
-      router.replace('/(creator)/contents' as Href);
+      const createdContent = await createCreatorContent(creator.id, { title, description, youtubeUrl, categoryId: selectedCategoryId, accessType, publishNow, thumbnailUrl: customThumb });
+      await queryClient.invalidateQueries({ queryKey: ['creator-contents'] });
+      if (accessType === 'paid') {
+        toast.show('Vidéo enregistrée. Configure maintenant son offre d’abonnement.');
+        router.replace({ pathname: '/(creator)/offers', params: { contentId: createdContent.id } } as never);
+      } else {
+        toast.show('Contenu créé.');
+        router.replace('/(creator)/contents' as never);
+      }
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : 'Erreur lors de la création.'
-      );
+      toast.show(err instanceof Error ? err.message : 'Erreur lors de la création.', 'danger');
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.label}>Titre de la vidéo</Text>
-      <TextInput
-        style={styles.input}
-        value={title}
-        onChangeText={setTitle}
-        placeholder="Ex: Maîtriser React Native en 2026"
-      />
+    <TabPage>
+      <TabHeader title="Nouveau contenu" subtitle="Prépare une vidéo pour ta communauté." back={() => router.back()} />
+      <TabPanel style={styles.form}>
+        <View style={styles.fieldGroup}><Text style={styles.label}>Titre de la vidéo</Text><TabField value={title} onChangeText={setTitle} placeholder="Ex. Maîtriser React Native" icon="edit" maxLength={120} /></View>
+        <View style={styles.fieldGroup}><Text style={styles.label}>Lien YouTube</Text><TabField value={youtubeUrl} onChangeText={setYoutubeUrl} placeholder="https://youtube.com/watch?v=…" icon="link" autoCapitalize="none" keyboardType="url" /></View>
 
-      <Text style={styles.label}>Lien YouTube</Text>
-      <TextInput
-        style={styles.input}
-        value={youtubeUrl}
-        onChangeText={setYoutubeUrl}
-        autoCapitalize="none"
-        placeholder="https://www.youtube.com/watch?v=..."
-      />
+        {previewUri ? (
+          <TabPanel style={styles.preview}>
+            <Image source={{ uri: previewUri }} style={styles.previewImage} accessibilityLabel="Aperçu de la miniature" />
+            {videoId ? <View style={styles.previewCaption}><Icon name="check_circle" size={15} color={lightTab.success} /><Text style={styles.previewText}>Vidéo reconnue · {videoId}</Text></View> : null}
+          </TabPanel>
+        ) : null}
+        <TabButton label={customThumb ? 'Changer la miniature' : 'Ajouter une miniature'} icon="image" variant="secondary" onPress={() => void pickThumb()} />
 
-      {videoId && (
-        <View style={styles.previewCard}>
-          <Image
-            source={{ uri: getYouTubeThumbnailUrl(videoId) }}
-            style={styles.thumbnail}
-          />
-          <Text style={styles.previewText}>ID YouTube détecté : {videoId}</Text>
+        <View style={styles.fieldGroup}>
+          <Text style={styles.label}>Catégorie</Text>
+          {categories.isLoading ? <TabSkeleton height={40} /> : categories.error || !categories.data?.length ? <Text style={styles.hint}>Les catégories sont momentanément indisponibles.</Text> : (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+              {categories.data.map((category) => <TabChip key={category.id} label={category.name} active={category.id === selectedCategoryId} onPress={() => setSelectedCategoryOverride(category.id)} />)}
+            </ScrollView>
+          )}
         </View>
-      )}
 
-      <Pressable
-        accessibilityRole="button"
-        style={styles.chip}
-        onPress={async () => {
-          try {
-            setErrorMsg('');
-            const url = await pickAndUploadImage('thumbnails');
-            if (url) setCustomThumb(url);
-          } catch (e) {
-            setErrorMsg(e instanceof Error ? e.message : 'Image non envoyée.');
-          }
-        }}
-      >
-        <Text style={styles.chipText}>{customThumb ? 'Miniature personnalisée ✓ (changer)' : 'Choisir une miniature (facultatif)'}</Text>
-      </Pressable>
-
-      <Text style={styles.label}>Catégorie</Text>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.chipsRow}
-      >
-        {categories.map((cat) => {
-          const active = cat.id === selectedCategoryId;
-          return (
-            <Pressable
-              key={cat.id}
-              style={[styles.chip, active && styles.chipActive]}
-              onPress={() => setSelectedCategoryId(cat.id)}
-            >
-              <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                {cat.name}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
-
-      <Text style={styles.label}>Type d’accès</Text>
-      <View style={styles.segmentRow}>
-        <Pressable
-          style={[styles.segment, accessType === 'free' && styles.segmentActive]}
-          onPress={() => setAccessType('free')}
-        >
-          <Text
-            style={[
-              styles.segmentText,
-              accessType === 'free' && styles.segmentTextActive,
-            ]}
-          >
-            Gratuit
-          </Text>
-        </Pressable>
-        <Pressable
-          style={[styles.segment, accessType === 'paid' && styles.segmentActive]}
-          onPress={() => setAccessType('paid')}
-        >
-          <Text
-            style={[
-              styles.segmentText,
-              accessType === 'paid' && styles.segmentTextActive,
-            ]}
-          >
-            Payant (Abonnés)
-          </Text>
-        </Pressable>
-      </View>
-
-      <Text style={styles.label}>Description</Text>
-      <TextInput
-        style={[styles.input, styles.textArea]}
-        value={description}
-        onChangeText={setDescription}
-        multiline
-        placeholder="Décris le contenu de cette vidéo..."
-      />
-
-      <View style={styles.switchRow}>
-        <Text style={styles.switchLabel}>Publier immédiatement</Text>
-        <Switch
-          value={publishNow}
-          onValueChange={setPublishNow}
-          trackColor={{ true: colors.primary, false: colors.border }}
-          thumbColor={publishNow ? colors.primary : colors.bg}
-        />
-      </View>
-
-      {errorMsg !== '' && <Text style={styles.errorText}>{errorMsg}</Text>}
-
-      <Pressable
-        style={[styles.button, saving && styles.disabled]}
-        onPress={handleSave}
-        disabled={saving}
-      >
-        {saving ? (
-          <ActivityIndicator color={colors.text} />
-        ) : (
-          <Text style={styles.buttonText}>Enregistrer le contenu</Text>
-        )}
-      </Pressable>
-    </ScrollView>
+        <View style={styles.fieldGroup}>
+          <Text style={styles.label}>Accès au contenu</Text>
+          <TabSegmented items={[{ label: 'Abonnement' }, { label: 'Gratuit' }]} selected={accessType === 'paid' ? 0 : 1} onChange={(index) => setAccessType(index === 0 ? 'paid' : 'free')} />
+          {accessType === 'paid' ? <Text style={styles.hint}>Le prix est défini dans une offre d’abonnement. Après l’enregistrement, tu pourras choisir le tarif et inclure cette vidéo.</Text> : null}
+        </View>
+        <View style={styles.fieldGroup}><Text style={styles.label}>Description <Text style={styles.optional}>(facultatif)</Text></Text><TabField value={description} onChangeText={setDescription} placeholder="Présente le contenu à tes abonnés…" multiline maxLength={1000} /></View>
+        <View style={styles.publishRow}><View style={styles.publishCopy}><Text style={styles.publishTitle}>Publier dès maintenant</Text><Text style={styles.hint}>Sinon, le contenu sera enregistré en brouillon.</Text></View><TabSwitch value={publishNow} onValueChange={setPublishNow} accessibilityLabel="Publier immédiatement" /></View>
+        {errorMsg ? <Text style={styles.error} accessibilityRole="alert">{errorMsg}</Text> : null}
+        <TabButton label={accessType === 'paid' ? 'Enregistrer et définir le prix' : 'Enregistrer le contenu'} icon={accessType === 'paid' ? 'sell' : 'save'} loading={saving} onPress={() => void handleSave()} />
+      </TabPanel>
+    </TabPage>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: 20, paddingBottom: 40 },
-  label: { fontSize: 13, fontWeight: '600', color: colors.text, marginBottom: 6 },
-  input: {
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: colors.text,
-    marginBottom: 14,
-  },
-  textArea: { minHeight: 90, textAlignVertical: 'top' },
-  previewCard: {
-    backgroundColor: colors.card,
-    borderRadius: 12,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: colors.border,
-    marginBottom: 14,
-  },
-  thumbnail: { width: '100%', height: 180, backgroundColor: colors.well },
-  previewText: { padding: 10, fontSize: 12, color: colors.success, fontWeight: '600' },
-  chipsRow: { marginBottom: 14 },
-  chip: {
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 999,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    marginRight: 8,
-  },
-  chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  chipText: { fontSize: 13, color: colors.text, fontWeight: '600' },
-  chipTextActive: { color: colors.text },
-  segmentRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
-  segment: {
-    flex: 1,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  segmentActive: { backgroundColor: withAlpha(colors.primary, 0.12), borderColor: colors.primary },
-  segmentText: { color: colors.textMuted, fontWeight: '600', fontSize: 14 },
-  segmentTextActive: { color: colors.primary, fontWeight: '700' },
-  switchRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: colors.card,
-    padding: 14,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    marginBottom: 16,
-  },
-  switchLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
-  errorText: { color: colors.failure, fontSize: 14, marginBottom: 12 },
-  button: {
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    paddingVertical: 15,
-    alignItems: 'center',
-  },
-  buttonText: { color: colors.text, fontSize: 15, fontWeight: '700' },
-  disabled: { opacity: 0.6 },
+  form: { gap: 15 },
+  fieldGroup: { gap: 7 },
+  label: { ...type.labelMd, color: lightTab.body },
+  optional: { ...type.bodySm, color: lightTab.muted },
+  hint: { ...type.bodySm, color: lightTab.muted },
+  chips: { gap: 8, paddingRight: 18 },
+  preview: { padding: 0, overflow: 'hidden', gap: 0 },
+  previewImage: { width: '100%', aspectRatio: 16 / 9, backgroundColor: lightTab.soft },
+  previewCaption: { flexDirection: 'row', alignItems: 'center', gap: 7, padding: 12 },
+  previewText: { ...type.bodySm, color: lightTab.success },
+  publishRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 4 },
+  publishCopy: { flex: 1, gap: 3 },
+  publishTitle: { ...type.labelLg, color: lightTab.ink },
+  error: { ...type.bodySm, color: lightTab.danger },
 });

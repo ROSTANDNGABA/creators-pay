@@ -1,39 +1,77 @@
-import { colors, fonts, radius } from '@/theme';
+/**
+ * Chip — filtre pill (catégories, statuts avec compteurs).
+ * Maquettes : inactif = surfaceHighest + texte tertiary ; actif = violet plein.
+ */
 import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, ViewStyle } from 'react-native';
+import { minTouch, palette, type } from '../../theme';
+import { Icon } from './Icon';
 
-export function Chip({ label, selected, onPress }: { label: string; selected?: boolean; onPress?: () => void }) {
+export interface ChipProps {
+  label: string;
+  icon?: string;
+  active?: boolean;
+  count?: number; // compteur de filtre (ex: « Actives (9) »)
+  onPress?: () => void;
+  tone?: 'primary' | 'success' | 'warning';
+  style?: ViewStyle;
+}
+
+export function Chip({ label, icon, active = false, count, onPress, tone = 'primary', style }: ChipProps) {
+  const activeBg =
+    tone === 'success' ? palette.successContainer : tone === 'warning' ? palette.warning : palette.primaryContainer;
+  const activeFg =
+    tone === 'success' ? palette.onSuccessContainer : tone === 'warning' ? palette.onWarningDark : palette.onPrimaryContainer;
+  const activeFont = type.labelLg;
+
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected: !!selected }}
-      accessibilityLabel={label}
       onPress={onPress}
-      style={[styles.chip, selected && styles.selected]}
+      disabled={!onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      style={({ pressed }) => [
+        styles.base,
+        { minHeight: minTouch - 8, paddingHorizontal: 14 },
+        active ? { backgroundColor: activeBg } : { backgroundColor: palette.surfaceContainerHighest },
+        pressed && { opacity: 0.8 },
+        style as object,
+      ]}
     >
-      <Text style={[styles.text, selected && styles.selectedText]}>{label}</Text>
+      {icon ? <Icon name={icon} size={14} color={active ? activeFg : palette.textTertiary} /> : null}
+      <Text
+        style={[active ? activeFont : type.labelMd, { color: active ? activeFg : palette.textTertiary }]}
+        numberOfLines={1}
+      >
+        {label}
+        {typeof count === 'number' ? ` (${count})` : ''}
+      </Text>
     </Pressable>
   );
 }
 
+/** Rail horizontal scrollable de chips (overflow-x-auto des maquettes) */
+export function ChipRail({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={[styles.railContent, style as object]}
+      style={styles.rail}
+    >
+      {children}
+    </ScrollView>
+  );
+}
+
 const styles = StyleSheet.create({
-  chip: {
-    paddingHorizontal: 16,
-    paddingVertical: 6, // px-4 py-1.5 de la maquette
+  base: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderRadius: 9999,
     justifyContent: 'center',
-    borderRadius: radius.pill,
-    backgroundColor: colors.card, // surface-container (inactif)
   },
-  selected: {
-    backgroundColor: colors.primaryContainer, // bg-primary-container (actif)
-  },
-  text: {
-    color: colors.textMuted, // on-surface-variant (inactif)
-    fontFamily: fonts.uiMedium,
-    fontSize: 12, // label-md
-    lineHeight: 16,
-  },
-  selectedText: {
-    color: colors.onPrimaryContainer, // on-primary-container (actif)
-  },
+  rail: { marginHorizontal: -16 },
+  railContent: { paddingHorizontal: 16, gap: 8, alignItems: 'center' },
 });

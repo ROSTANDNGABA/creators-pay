@@ -1,65 +1,64 @@
-import { colors, fonts, radius } from '@/theme';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+/**
+ * Navigation basse claire avec cinq destinations stables.
+ * revenue.tsx (cassé) est remplacé par studio.tsx — bouton « Publier » pointe
+ * désormais vers une route réelle (/(creator)/new-content).
+ */
 import { Tabs } from 'expo-router';
-import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
-function icon(name: IconName) {
-  const render = ({ color, size }: { color: unknown; size: number }) => (
-    <MaterialCommunityIcons name={name} size={size} color={String(color)} />
-  );
-  render.displayName = `TabIcon(${name})`;
-  return render;
-}
+import { Icon } from '@/components/ui';
+import { palette, type } from '@/theme';
 
-/** 
- * Barre de navigation flottante Obsidian Kinetic :
- * - Rayon xl (48px), fond surface-container-lowest/90 + backdrop-blur
- * - Élévation 3, ombre vers le haut
- * - 5 onglets, icônes Material 22px
- */
+const TABS = [
+  { name: 'index', label: 'Accueil', icon: 'home' },
+  { name: 'search', label: 'Explorer', icon: 'explore' },
+  { name: 'subscriptions', label: 'Abonnements', icon: 'subscriptions' },
+  { name: 'studio', label: 'Studio', icon: 'video_library' },
+  { name: 'profile', label: 'Vous', icon: 'person' },
+];
+
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
-  const bottomOffset = Math.max(insets.bottom, 12);
 
   return (
     <Tabs
       screenOptions={{
-        headerShown: true,
-        headerStyle: { backgroundColor: colors.bg },
-        headerTintColor: colors.text,
-        headerTitleStyle: { fontFamily: fonts.title, color: colors.text },
-        headerShadowVisible: false,
-        sceneStyle: { backgroundColor: colors.bg },
-        tabBarActiveTintColor: colors.primaryContainer,
-        tabBarInactiveTintColor: colors.textMuted,
-        tabBarLabelStyle: { fontFamily: fonts.uiMedium, fontSize: 11, letterSpacing: 0.5 },
+        headerShown: false,
+        tabBarHideOnKeyboard: true,
+        tabBarActiveTintColor: palette.primary,
+        tabBarInactiveTintColor: palette.lightMuted,
+        tabBarLabelStyle: { ...type.labelSm, fontSize: 10, letterSpacing: 0.15 },
+        tabBarIconStyle: { marginBottom: 2, marginTop: 2 },
         tabBarStyle: {
           position: 'absolute',
-          left: 16,
-          right: 16,
-          bottom: bottomOffset,
-          height: 64,
-          borderRadius: radius.xl, // 48px
-          backgroundColor: `${colors.cardHighest}F0`, // #353534 + F0 (94% opacité)
-          borderTopWidth: 0,
-          borderWidth: 0,
-          paddingBottom: 8,
-          paddingTop: 6,
-          elevation: 8,
-          shadowColor: colors.bg, // #131313 (noir profond)
-          shadowOpacity: 0.5,
-          shadowRadius: 12,
-          shadowOffset: { width: 0, height: -1 },
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 68 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 8),
+          borderRadius: 0,
+          backgroundColor: palette.lightWhite,
+          borderTopWidth: 1,
+          borderTopColor: palette.lightBorder,
+          marginHorizontal: 0,
+          shadowColor: palette.lightBlack,
+          shadowOpacity: 0.15,
+          shadowRadius: 14,
+          shadowOffset: { width: 0, height: -4 },
+          elevation: 12,
         },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Accueil', headerTitle: 'CREATORS PAY', tabBarIcon: icon('home') }} />
-      <Tabs.Screen name="search" options={{ title: 'Explorer', headerTitle: 'Explorer', tabBarIcon: icon('compass') }} />
-      <Tabs.Screen name="subscriptions" options={{ title: 'Abonnements', headerTitle: 'Mes abonnements', tabBarIcon: icon('star-circle') }} />
-      <Tabs.Screen name="revenue" options={{ title: 'Studio', headerTitle: 'Revenus', tabBarIcon: icon('chart-line') }} />
-      <Tabs.Screen name="profile" options={{ title: 'Profil', headerTitle: 'Mon profil', tabBarIcon: icon('account-circle') }} />
+      {TABS.map((tab) => (
+        <Tabs.Screen
+          key={tab.name}
+          name={tab.name}
+          options={{
+            title: tab.label,
+            tabBarIcon: ({ color }) => <Icon name={tab.icon} size={22} color={String(color)} />,
+          }}
+        />
+      ))}
     </Tabs>
   );
 }

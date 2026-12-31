@@ -29,7 +29,7 @@ export async function getPublishedContents(params?: {
   let query = supabase
     .from('contents')
     .select(
-      'id, creator_id, category_id, title, description, youtube_video_id, thumbnail_url, access_type, status, published_at, created_at, updated_at, creators(id, username, status, profiles(display_name, avatar_url)), categories(id, name, slug)'
+      'id, creator_id, category_id, title, description, youtube_video_id, thumbnail_url, access_type, status, published_at, created_at, updated_at, creators(id, username, status, profiles!creators_user_id_fkey(display_name, avatar_url)), categories(id, name, slug)'
     )
     .eq('status', 'published')
     .order('published_at', { ascending: false, nullsFirst: false })
@@ -91,7 +91,7 @@ export async function getContentById(contentId: string): Promise<Content | null>
   const { data, error } = await supabase
     .from('contents')
     .select(
-      'id, creator_id, category_id, title, description, youtube_video_id, thumbnail_url, access_type, status, published_at, created_at, updated_at, creators(id, username, status, profiles(display_name, avatar_url)), categories(id, name, slug)'
+      'id, creator_id, category_id, title, description, youtube_video_id, thumbnail_url, access_type, status, published_at, created_at, updated_at, creators(id, username, status, profiles!creators_user_id_fkey(display_name, avatar_url)), categories(id, name, slug)'
     )
     .eq('id', contentId)
     .maybeSingle();

@@ -1,168 +1,129 @@
+import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
-import {
-  Badge,
-  Button,
-  Card,
-  Input,
-  MobileMoneySelector,
-  PaymentSteps,
-  ProgressBar,
-  Screen,
-  Skeleton,
-  type Operator,
-} from '@/components/ui';
-import { useAuth } from '@/context/AuthContext';
+import React, { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+
+import { Icon } from '@/components/ui';
+import { lightTab, TabBadge, TabButton, TabChip, TabEmpty, TabField, TabHeader, TabPage, TabPanel, TabSkeleton } from '@/components/ui/LightUI';
+import { useInitiatePayment } from '@/features/usePayments';
 import { usePaymentStatus } from '@/hooks/usePaymentStatus';
+import { formatXaf } from '@/lib/format';
 import { getOfferById } from '@/services/offerService';
-import { initiateMobileMoneyPayment, PaymentInitError, type InitiateResult } from '@/services/subscriptionService';
-import { colors, figureStyle, typography } from '@/theme';
-import type { Offer } from '@/types/database';
-import { formatXaf } from '@/utils/format';
+import { PaymentInitError, type InitiateResult } from '@/services/subscriptionService';
+import { type } from '@/theme';
 import { isValidCmPhone } from '@/utils/phone';
 import { paymentStateLabel, type PaymentState } from '@/utils/payment';
 
-function newKey() {
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+function newKey(): string { return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`; }
+const BACKEND_OPERATOR: Record<'orange' | 'mtn', 'orange_money' | 'mtn_momo'> = { orange: 'orange_money', mtn: 'mtn_momo' };
+const STATUS_MESSAGES: Record<PaymentState, string> = {
+  pending: 'Valide la demande sur ton téléphone. Cette page se met à jour automatiquement.',
+  succeeded: 'Ton abonnement est actif.',
+  failed: 'Le paiement a échoué. Aucun abonnement n’a été activé.',
+  cancelled: 'Tu as annulé le paiement. Aucun montant n’a été débité.',
+  expired: 'Nous n’avons pas reçu de confirmation à temps. Si tu as été débité, le paiement sera régularisé automatiquement ; sinon réessaie.',
+};
+
+function StepIndicator({ reached }: { reached: 2 | 3 }) {
+  const steps = [{ label: 'Offre', icon: 'sell' }, { label: 'Paiement', icon: 'phone_android' }, { label: 'Confirmation', icon: 'check_circle' }];
+  return <View style={styles.steps}>{steps.map((step, index) => { const done = index < reached - 1; const active = index === reached - 1; return <React.Fragment key={step.label}>{index > 0 ? <View style={[styles.stepLine, index < reached && styles.stepLineOn]} /> : null}<View style={styles.stepItem}><View style={[styles.stepDot, (done || active) && styles.stepDotActive]}><Icon name={done ? 'check' : step.icon} size={14} color={done || active ? lightTab.bg : lightTab.muted} /></View><Text style={[styles.stepLabel, (done || active) && styles.stepLabelActive]}>{step.label}</Text></View></React.Fragment>;})}</View>;
 }
 
-/**
- * Paiement Mobile Money. Ce client ne confirme JAMAIS un paiement : il initie la demande,
- * puis attend que le serveur (webhook ou fournisseur) passe le paiement à « succeeded ».
- */
 export default function CheckoutScreen() {
   const { offerId } = useLocalSearchParams<{ offerId: string }>();
   const router = useRouter();
-  const { user } = useAuth();
-
-  const [offer, setOffer] = useState<Offer | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [operator, setOperator] = useState<Operator | null>(null);
+  const offerQuery = useQuery({ queryKey: ['offer', offerId ?? ''], queryFn: () => getOfferById(offerId as string), enabled: !!offerId });
+  const offer = offerQuery.data ?? null;
+  const [operator, setOperator] = useState<'orange' | 'mtn' | null>(null);
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [payment, setPayment] = useState<InitiateResult | null>(null);
   const [idemKey, setIdemKey] = useState(newKey);
-
-  useEffect(() => {
-    (async () => {
-      try {
-        setOffer(offerId ? await getOfferById(offerId) : null);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, [offerId]);
-
+  const initiate = useInitiatePayment();
   const state = usePaymentStatus(payment?.payment_id ?? null);
 
-  async function submit() {
+  function submit() {
     setError('');
-    if (!operator) return setError('Choisissez MTN MoMo ou Orange Money.');
-    if (!isValidCmPhone(phone)) return setError('Numéro invalide : 9 chiffres commençant par 6 (ex. 677 12 34 56).');
-    if (!offerId || !user) return;
-    try {
-      setSubmitting(true);
-      const res = await initiateMobileMoneyPayment({ offerId, phone, operator, idempotencyKey: idemKey });
-      setPayment(res);
-    } catch (e) {
-      setError(e instanceof PaymentInitError ? e.message : 'Le paiement n’a pas pu être lancé.');
-    } finally {
-      setSubmitting(false);
-    }
+    if (!operator) { setError('Choisis MTN MoMo ou Orange Money.'); return; }
+    if (!isValidCmPhone(phone)) { setError('Numéro invalide : 9 chiffres commençant par 6.'); return; }
+    if (!offerId) return;
+    setSubmitting(true);
+    initiate.mutate({ offerId, phone: phone.trim(), operator: BACKEND_OPERATOR[operator], idempotencyKey: idemKey }, {
+      onSuccess: (result) => setPayment(result),
+      onError: (err) => setError(err instanceof PaymentInitError ? err.message : 'Le paiement n’a pas pu être lancé.'),
+      onSettled: () => setSubmitting(false),
+    });
   }
 
-  function retry() {
-    setIdemKey(newKey());
-    setPayment(null);
-    setError('');
-  }
+  function retry() { setIdemKey(newKey()); setPayment(null); setError(''); }
 
-  if (loading) {
-    return (
-      <Screen>
-        <Skeleton height={120} radius={24} />
-        <Skeleton height={56} radius={9999} />
-      </Screen>
-    );
-  }
-  if (!offer) {
-    return (
-      <Screen>
-        <Text style={typography.h3}>Offre introuvable.</Text>
-        <Button label="Retour" variant="secondary" onPress={() => router.back()} />
-      </Screen>
-    );
-  }
-
-  const summary = (
-    <Card>
-      <Text style={typography.label}>Offre</Text>
-      <Text style={typography.h3}>{offer.name}</Text>
-      <Text style={typography.muted}>@{offer.creators?.username} · {offer.duration_days} jours</Text>
-      <Text style={[figureStyle, { color: colors.text, fontSize: 28, marginTop: 8 }]} testID="checkout-amount">{formatXaf(offer.price_xaf)}</Text>
-    </Card>
-  );
-
-  if (payment) {
-    return (
-      <Screen>
-        <PaymentSteps currentStep={state === 'succeeded' ? 3 : 2} />
-        {summary}
-        <StatusPanel state={state} reference={payment.provider_reference} />
-        {state === 'succeeded' ? (
-          <>
-            <Button label="Voir le reçu" onPress={() => router.replace(`/receipt/${payment.payment_id}` as never)} />
-            <Button label="Accéder aux contenus" variant="secondary" onPress={() => router.replace('/(tabs)/subscriptions')} />
-          </>
-        ) : null}
-        {state === 'failed' || state === 'cancelled' || state === 'expired' ? (
-          <>
-            <Button label="Réessayer" onPress={retry} />
-            <Button label="Retour" variant="secondary" onPress={() => router.back()} />
-          </>
-        ) : null}
-      </Screen>
-    );
-  }
+  if (offerQuery.isLoading) return <TabPage><TabHeader title="Paiement" subtitle="Paiement Mobile Money" back={() => router.back()} /><StepIndicator reached={2} /><TabSkeleton height={142} /><TabSkeleton height={240} /><TabSkeleton height={54} /></TabPage>;
+  if (offerQuery.isError) return <TabPage><TabHeader title="Paiement" back={() => router.back()} /><TabEmpty icon="refresh" title="Offre indisponible" message="L’offre n’a pas pu être chargée." action={<TabButton label="Réessayer" icon="refresh" variant="secondary" onPress={() => void offerQuery.refetch()} />} /></TabPage>;
+  if (!offer) return <TabPage><TabHeader title="Paiement" back={() => router.back()} /><TabEmpty icon="sell" title="Offre introuvable" message="Cette offre n’existe plus ou n’est plus active." action={<TabButton label="Retour" icon="arrow_back" variant="secondary" onPress={() => router.back()} />} /></TabPage>;
 
   return (
-    <Screen>
-      <PaymentSteps currentStep={2} />
-      {summary}
-      <Text style={typography.label}>Opérateur</Text>
-      <MobileMoneySelector value={operator} onChange={setOperator} />
-      <Input label="Numéro Mobile Money" value={phone} onChangeText={setPhone} keyboardType="phone-pad" placeholder="6 77 12 34 56" error={error || undefined} testID="phone-input" />
-      <Text style={typography.muted}>Vous recevrez une demande de confirmation sur ce numéro. Votre abonnement ne s’active qu’après confirmation du paiement.</Text>
-      <Button label={`Payer ${formatXaf(offer.price_xaf)}`} onPress={submit} loading={submitting} testID="pay-button" />
-    </Screen>
-  );
-}
+    <TabPage>
+      <TabHeader title={payment ? 'Confirmation' : 'Paiement'} subtitle={payment ? 'Suis ta demande jusqu’à son statut final.' : 'Choisis ton opérateur et confirme le numéro.'} back={() => router.back()} />
+      <StepIndicator reached={payment && state === 'succeeded' ? 3 : 2} />
+      <TabPanel style={styles.summary}>
+        <Text style={styles.summaryLabel}>Offre sélectionnée</Text>
+        <Text style={styles.summaryName}>{offer.name}</Text>
+        <Text style={styles.summaryMeta}>@{offer.creators?.username ?? 'créateur'} · {offer.duration_days} jours</Text>
+        <Text testID="checkout-amount" style={styles.amount}>{formatXaf(offer.price_xaf)}</Text>
+      </TabPanel>
 
-export function StatusPanel({ state, reference }: { state: PaymentState; reference: string }) {
-  const tone = state === 'succeeded' ? 'success' : state === 'pending' ? 'pending' : 'failure';
-  const message =
-    state === 'pending'
-      ? 'Validez la demande sur votre téléphone. Cette page se met à jour automatiquement.'
-      : state === 'succeeded'
-        ? 'Votre abonnement est actif.'
-        : state === 'cancelled'
-          ? 'Vous avez annulé le paiement. Aucun montant n’a été débité.'
-          : state === 'expired'
-            ? 'Nous n’avons pas reçu de confirmation à temps. Si vous avez été débité, le paiement sera régularisé automatiquement ; sinon réessayez.'
-            : 'Le paiement a échoué. Aucun abonnement n’a été activé.';
-  return (
-    <Card testID={`status-${state}`} style={{ gap: 10 }}>
-      <Badge label={paymentStateLabel(state)} tone={tone} />
-      {state === 'pending' ? (
-        <View style={{ gap: 10 }}>
-          <ActivityIndicator color={colors.primary} />
-          <ProgressBar value={0.5} />
+      {payment ? (
+        <View testID={`status-${state}`}>
+          <TabPanel style={styles.statusCard}>
+            <TabBadge label={paymentStateLabel(state)} tone={state === 'pending' ? 'warning' : state === 'succeeded' ? 'success' : 'danger'} />
+            <Text style={styles.statusMessage}>{STATUS_MESSAGES[state]}</Text>
+            {state === 'pending' ? <View style={styles.pendingRow}><Icon name="progress_activity" size={20} color={lightTab.ink} /><View style={styles.progressTrack}><View style={styles.progressFill} /></View></View> : null}
+            <Text style={styles.reference}>Réf. {payment.provider_reference}</Text>
+          </TabPanel>
+          {state === 'succeeded' ? <View style={styles.actions}><TabButton label="Voir le reçu" icon="receipt_long" onPress={() => router.replace(`/receipt/${payment.payment_id}` as never)} /><TabButton label="Accéder aux contenus" icon="video_library" variant="secondary" onPress={() => router.replace('/(tabs)/subscriptions')} /></View> : null}
+          {state !== 'pending' && state !== 'succeeded' ? <View style={styles.actions}><TabButton label="Réessayer" icon="restart_alt" onPress={retry} /><TabButton label="Retour" icon="arrow_back" variant="secondary" onPress={() => router.back()} /></View> : null}
         </View>
-      ) : null}
-      <Text style={typography.body}>{message}</Text>
-      <Text style={typography.label}>Réf. {reference}</Text>
-    </Card>
+      ) : (
+        <TabPanel style={styles.form}>
+          <View style={styles.fieldGroup}><Text style={styles.label}>Opérateur Mobile Money</Text><View style={styles.operators}><TabChip label="Orange Money" active={operator === 'orange'} onPress={() => setOperator('orange')} /><TabChip label="MTN MoMo" active={operator === 'mtn'} onPress={() => setOperator('mtn')} /></View></View>
+          <View style={styles.fieldGroup}><Text style={styles.label}>Numéro Mobile Money</Text><TabField value={phone} onChangeText={setPhone} placeholder="677 12 34 56" icon="phone_android" keyboardType="phone-pad" autoCapitalize="none" /><Text style={styles.hint}>9 chiffres commençant par 6</Text></View>
+          {error ? <Text style={styles.error} accessibilityRole="alert">{error}</Text> : null}
+          <TabPanel style={styles.notice}><Icon name="sms" size={18} color={lightTab.ink} /><Text style={styles.noticeText}>Tu recevras une demande de confirmation sur ce numéro. L’abonnement s’active après confirmation du paiement.</Text></TabPanel>
+          <TabButton label={`Payer ${formatXaf(offer.price_xaf)}`} icon="payments" loading={submitting} onPress={submit} />
+        </TabPanel>
+      )}
+    </TabPage>
   );
 }
+
+const styles = StyleSheet.create({
+  steps: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4 },
+  stepItem: { alignItems: 'center', gap: 5 },
+  stepDot: { width: 30, height: 30, borderRadius: 15, backgroundColor: lightTab.soft, alignItems: 'center', justifyContent: 'center' },
+  stepDotActive: { backgroundColor: lightTab.black },
+  stepLine: { flex: 1, height: 1, backgroundColor: lightTab.line },
+  stepLineOn: { backgroundColor: lightTab.black },
+  stepLabel: { ...type.labelSm, color: lightTab.muted },
+  stepLabelActive: { color: lightTab.ink },
+  summary: { gap: 6 },
+  summaryLabel: { ...type.labelMd, color: lightTab.muted },
+  summaryName: { ...type.headlineSm, color: lightTab.ink },
+  summaryMeta: { ...type.bodySm, color: lightTab.muted },
+  amount: { ...type.metricMd, color: lightTab.ink, marginTop: 4 },
+  form: { gap: 15 },
+  fieldGroup: { gap: 7 },
+  label: { ...type.labelMd, color: lightTab.body },
+  operators: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  hint: { ...type.bodySm, color: lightTab.muted },
+  error: { ...type.bodySm, color: lightTab.danger },
+  notice: { flexDirection: 'row', alignItems: 'flex-start', backgroundColor: lightTab.soft, gap: 9, borderWidth: 0 },
+  noticeText: { ...type.bodySm, color: lightTab.body, flex: 1 },
+  statusCard: { gap: 13 },
+  statusMessage: { ...type.bodyMd, color: lightTab.body },
+  pendingRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  progressTrack: { flex: 1, height: 7, borderRadius: 4, backgroundColor: lightTab.soft, overflow: 'hidden' },
+  progressFill: { width: '48%', height: 7, backgroundColor: lightTab.black, borderRadius: 4 },
+  reference: { ...type.labelSm, color: lightTab.muted },
+  actions: { gap: 10 },
+});

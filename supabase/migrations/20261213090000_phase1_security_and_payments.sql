@@ -89,6 +89,10 @@ create table if not exists public.private_profiles (
   updated_at timestamptz not null default now()
 );
 alter table public.private_profiles enable row level security;
+-- La migration peut être rejouée sur une base partiellement initialisée.
+drop policy if exists "private_profiles_owner_read" on public.private_profiles;
+drop policy if exists "private_profiles_owner_insert" on public.private_profiles;
+drop policy if exists "private_profiles_owner_update" on public.private_profiles;
 create policy "private_profiles_owner_read" on public.private_profiles for select
   using (auth.uid() = user_id or public.is_admin());
 create policy "private_profiles_owner_insert" on public.private_profiles for insert
@@ -104,6 +108,7 @@ create table if not exists public.account_flags (
   updated_at timestamptz not null default now()
 );
 alter table public.account_flags enable row level security;
+drop policy if exists "account_flags_owner_read" on public.account_flags;
 create policy "account_flags_owner_read" on public.account_flags for select
   using (auth.uid() = user_id or public.is_admin());
 
@@ -131,17 +136,26 @@ $$;
 -- 3. Contraintes et index
 -- ---------------------------------------------------------
 
-alter table public.payments
-  add constraint payments_provider_check
-  check (provider in ('mock', 'mtn_momo', 'orange_money', 'cinetpay', 'notchpay'));
-
-alter table public.withdrawals
-  add constraint withdrawals_method_check
-  check (payment_method in ('mtn_momo', 'orange_money'));
-
-alter table public.offers
-  add constraint offers_active_price_check
-  check (status <> 'active' or price_xaf >= 100);
+-- Ces contraintes peuvent déjà exister (et avoir été élargies par une migration
+-- postérieure, ex. CamPay) : on ne les ajoute que si elles sont absentes.
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'payments_provider_check') then
+    alter table public.payments
+      add constraint payments_provider_check
+      check (provider in ('mock', 'mtn_momo', 'orange_money', 'cinetpay', 'notchpay'));
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'withdrawals_method_check') then
+    alter table public.withdrawals
+      add constraint withdrawals_method_check
+      check (payment_method in ('mtn_momo', 'orange_money'));
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'offers_active_price_check') then
+    alter table public.offers
+      add constraint offers_active_price_check
+      check (status <> 'active' or price_xaf >= 100);
+  end if;
+end $$;
 
 -- Une seule souscription en cours ou active par utilisateur et par offre.
 create unique index if not exists uq_subscriptions_open

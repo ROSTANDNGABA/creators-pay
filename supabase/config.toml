@@ -1,6 +1,9 @@
 # Configuration minimale pour `supabase start` / `supabase functions deploy`.
 project_id = "creators-pay"
 
+[auth.email]
+otp_length = 6
+
 [functions.payment-webhook]
 verify_jwt = false          # appelé par le fournisseur ; authentifié par signature + re-vérification
 
@@ -15,3 +18,9 @@ verify_jwt = true
 
 [functions.request-withdrawal]
 verify_jwt = true
+
+[functions.legal-pages]
+verify_jwt = false         # pages légales publiques, sans données utilisateur
+
+[functions.send-push]
+verify_jwt = false         # Database Webhook notifications + contrôle des reçus (secrets dédiés)

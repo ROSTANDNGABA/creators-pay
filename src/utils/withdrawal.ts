@@ -1,4 +1,3 @@
-import type { StatusTone } from '../theme/tokens';
 import { isValidCmPhone } from './phone';
 
 export const MIN_WITHDRAWAL_XAF = 1000;
@@ -17,6 +16,13 @@ export function validateWithdrawal(i: { amount: string; operator: string | null;
 export function withdrawalLabel(status: string): string {
   return ({ pending: 'En attente', approved: 'Approuvé', processing: 'En cours', paid: 'Versé', rejected: 'Refusé' } as Record<string, string>)[status] ?? status;
 }
-export function withdrawalTone(status: string): StatusTone {
-  return status === 'paid' ? 'success' : status === 'rejected' ? 'failure' : 'pending';
+
+/**
+ * Ton Badge du NOUVEAU kit UI (Chantier 0).
+ * Migration : l'ancien 'failure' → 'danger' ; 'pending' → 'warning' (ambre).
+ */
+export type WithdrawalTone = 'success' | 'warning' | 'danger';
+
+export function withdrawalTone(status: string): WithdrawalTone {
+  return status === 'paid' ? 'success' : status === 'rejected' ? 'danger' : 'warning';
 }

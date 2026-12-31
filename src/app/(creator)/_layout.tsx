@@ -1,23 +1,17 @@
-import { Stack } from 'expo-router';
-import { colors, fonts } from '@/theme';
+
+import { Redirect, Stack } from 'expo-router';
+
+import { useAuth } from '@/context/AuthContext';
+import { useSessionStore } from '@/store/session';
+import { canAccessCreatorArea } from '@/utils/guard';
 
 export default function CreatorLayout() {
-  return (
-    <Stack
-      screenOptions={{
-        headerShown: true,
-        headerTintColor: colors.text,
-        headerStyle: { backgroundColor: colors.bg },
-        headerTitleStyle: { fontFamily: fonts.title, color: colors.text },
-        headerShadowVisible: false,
-        contentStyle: { backgroundColor: colors.bg },
-      }}
-    >
-      <Stack.Screen name="dashboard" options={{ title: 'Espace Créateur' }} />
-      <Stack.Screen name="contents" options={{ title: 'Mes contenus' }} />
-      <Stack.Screen name="new-content" options={{ title: 'Nouveau contenu' }} />
-      <Stack.Screen name="offers" options={{ title: 'Mes offres' }} />
-      <Stack.Screen name="wallet" options={{ title: 'Revenus & Retraits' }} />
-    </Stack>
-  );
+  const { loading, user } = useAuth();
+  const creator = useSessionStore((s) => s.creator);
+
+  if (!loading && user && !canAccessCreatorArea(creator?.status)) {
+    return <Redirect href="/become-creator" />;
+  }
+
+  return <Stack screenOptions={{ headerShown: false }} />;
 }

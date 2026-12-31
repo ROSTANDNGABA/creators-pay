@@ -1,36 +1,71 @@
-import { colors, spacing } from '@/theme';
-import React from 'react';
-import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-
 /**
- * Conteneur d'écran Obsidian Kinetic :
- * - Safe area top uniquement (bottom géré par tab bar flottante)
- * - Padding gutter (24px desktop, 16px mobile)
- * - ScrollView optionnel avec paddingBottom pour tab bar (80px + safe area)
+ * Screen — conteneur d'écran : safe-areas, fond clair, gutter 16,
+ * scroll optionnel, halo vert optionnel (héros onboarding/paiement),
+ * réserve bottom-nav si tab bar flottante.
  */
-export function Screen({ children, scroll = true, style }: { children: React.ReactNode; scroll?: boolean; style?: ViewStyle }) {
-  const insets = useSafeAreaInsets();
-  const bottomPadding = Math.max(insets.bottom, 12) + 80; // tab bar height 64px + offset 16px
+import React from 'react';
+import { ScrollView, StyleSheet, View, ViewStyle } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { alpha, palette, spacing } from '../../theme';
+
+export interface ScreenProps {
+  children: React.ReactNode;
+  scroll?: boolean;
+  padded?: boolean; // marge horizontale gutter
+  bottomNav?: boolean; // réserve sous la bottom-nav flottante
+  glow?: 'top' | 'none'; // faisceau violet ambiant en haut
+  style?: ViewStyle;
+  contentStyle?: ViewStyle;
+}
+
+export function Screen({
+  children,
+  scroll = true,
+  padded = true,
+  bottomNav = false,
+  glow = 'none',
+  style,
+  contentStyle,
+}: ScreenProps) {
+  const inner = (
+    <View style={[styles.inner, padded && styles.padded, contentStyle as object]}>{children}</View>
+  );
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={[styles.safe, style as object]} edges={['top']}>
+      {glow === 'top' && <View style={styles.glowBlob} pointerEvents="none" />}
       {scroll ? (
         <ScrollView
-          contentContainerStyle={[styles.content, { paddingBottom: bottomPadding }, style]}
-          keyboardShouldPersistTaps="handled"
+          style={styles.scroll}
+          contentContainerStyle={[styles.scrollContent, bottomNav && { paddingBottom: spacing.bottomNav }]}
           showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
         >
-          {children}
+          {inner}
         </ScrollView>
       ) : (
-        <View style={[styles.content, { flex: 1, paddingBottom: bottomPadding }, style]}>{children}</View>
+        <View style={[styles.fill, bottomNav && styles.bottomNavPad]}>{inner}</View>
       )}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: spacing.gutterMobile, gap: spacing.lg }, // 16px mobile (cible principale)
+  safe: { flex: 1, backgroundColor: palette.surface },
+  fill: { flex: 1 },
+  scroll: { flex: 1 },
+  scrollContent: { flexGrow: 1 },
+  inner: { gap: 16 },
+  padded: { paddingHorizontal: spacing.screenH, paddingTop: 8 },
+  bottomNavPad: { paddingBottom: spacing.bottomNav },
+  glowBlob: {
+    position: 'absolute',
+    top: -80,
+    alignSelf: 'center',
+    width: 300,
+    height: 160,
+    borderRadius: 160,
+    backgroundColor: alpha.primary12,
+    opacity: 0.8,
+  },
 });

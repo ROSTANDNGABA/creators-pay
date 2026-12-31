@@ -63,12 +63,21 @@ Rôles possibles : `admin`, `finance`, `support`. L'utilisateur doit se reconnec
 ```bash
 cp supabase/functions/.env.example supabase/functions/.env   # remplir les secrets (32 caractères minimum)
 supabase secrets set --env-file supabase/functions/.env
-supabase functions deploy initiate-payment payment-webhook mock-confirm-payment expire-subscriptions request-withdrawal
+supabase functions deploy initiate-payment payment-webhook mock-confirm-payment expire-subscriptions request-withdrawal send-push
 ```
 
 - En **développement** : `PAYMENT_PROVIDER=mock`, `APP_ENV=development`. Après un paiement lancé depuis l'application, confirmez-le avec `scripts/mock-confirm.sh <référence> succeeded` ou avec le bouton « Simuler » de la page Transactions de l'admin.
-- En **production** : `APP_ENV=production` désactive `mock-confirm-payment` et le fournisseur `mock`. Choisir `PAYMENT_PROVIDER=cinetpay` (clés sandbox d'abord) et configurer `PAYMENT_NOTIFY_URL`.
+- En **production** : `APP_ENV=production` désactive `mock-confirm-payment` et le fournisseur `mock`. Choisir `PAYMENT_PROVIDER=cinetpay` ou `campay` (démo d'abord) et configurer `PAYMENT_NOTIFY_URL`.
 - Expiration automatique : si `pg_cron` est activé sur le projet (Database > Extensions), la migration planifie tout toute seule. Sinon, planifiez un appel POST toutes les 15 minutes sur `/functions/v1/expire-subscriptions` avec l'en-tête `x-cron-secret`.
+
+### Notifications push
+
+1. Définir `PUSH_WEBHOOK_SECRET` (32 caractères minimum) avec les autres secrets, puis déployer `send-push`.
+2. Dans Supabase > Database > Webhooks, créer un webhook sur `public.notifications`, événement `INSERT`, endpoint `https://<ref>.supabase.co/functions/v1/send-push`, en-tête `x-webhook-secret: <PUSH_WEBHOOK_SECRET>`.
+3. Planifier un second appel POST toutes les 15 minutes sur `https://<ref>.supabase.co/functions/v1/send-push` avec l'en-tête `x-cron-secret: <CRON_SECRET>` et le corps `{"kind":"receipt-check"}` : il vérifie les reçus Expo et retire les jetons `DeviceNotRegistered`.
+4. La sécurité push d'Expo est désactivée par défaut. Si elle est activée dans le dashboard Expo, ajouter le secret `EXPO_ACCESS_TOKEN`.
+
+Sans webhook, les notifications restent visibles dans l'application mais aucun push n'est envoyé. La délivrance sur appareil exige les identifiants FCM V1 / APNs configurés dans Expo (build EAS, pas Expo Go).
 
 ## Données de démonstration
 

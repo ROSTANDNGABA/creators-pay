@@ -4,7 +4,7 @@ import { supabase } from './supabase';
 export async function getMySubscriptions(userId: string): Promise<Subscription[]> {
   const { data, error } = await supabase
     .from('subscriptions')
-    .select('*, offers(*, creators(id, username, profiles(display_name, avatar_url)))')
+    .select('*, offers(*, creators(id, username, profiles!creators_user_id_fkey(display_name, avatar_url)))')
     .eq('user_id', userId)
     .neq('status', 'pending')
     .order('created_at', { ascending: false });
@@ -83,4 +83,19 @@ export async function getMyPayments(userId: string): Promise<PaymentReceipt[]> {
     .limit(100);
   if (error) throw error;
   return (data ?? []) as unknown as PaymentReceipt[];
+}
+
+/**
+ * Reçu unitaire (jointures incluses) — remplace le chargement des 100 paiements
+ * + find() de l'ancien écran reçu (fragile au-delà de 100 paiements et juste
+ * après création, quand le cache n'est pas encore rafraîchi).
+ */
+export async function getPaymentReceiptById(paymentId: string): Promise<PaymentReceipt | null> {
+  const { data, error } = await supabase
+    .from('payments')
+    .select('id, provider_reference, provider, amount_xaf, status, paid_at, created_at, subscriptions(offers(name, creators(username)))')
+    .eq('id', paymentId)
+    .maybeSingle();
+  if (error) throw error;
+  return data as unknown as PaymentReceipt | null;
 }

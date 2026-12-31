@@ -11,8 +11,10 @@ step "Mobile : ESLint"           npx eslint . --max-warnings=0
 step "Mobile : Jest"             npx jest
 step "Mobile : export Android"   npx expo export --platform android --output-dir /tmp/cp-export
 step "SQL : migrations + tests"  scripts/run-sql-tests.sh
-step "Edge Functions : Deno"     bash -c "cd supabase/functions && deno test --no-check tests/handlers_test.ts"
-step "Edge Functions : types"    bash -c "cd supabase/functions && deno check _shared/handlers.ts _shared/providers.ts tests/handlers_test.ts"
+# --config évite que Deno 2 remonte jusqu'au tsconfig.json du root (jsx=react-native,
+# option React Native non supportée par le compilateur Deno).
+step "Edge Functions : Deno"     bash -c "cd supabase/functions && npx -y deno test --no-check --config tsconfig.json tests/handlers_test.ts tests/push_test.ts"
+step "Edge Functions : types"    bash -c "cd supabase/functions && npx -y deno check --config tsconfig.json deno.d.ts _shared/handlers.ts _shared/providers.ts _shared/push.ts send-push/index.ts tests/handlers_test.ts tests/push_test.ts"
 (cd admin-web
   step "Admin : TypeScript"      npx tsc --noEmit
   step "Admin : ESLint"          npx eslint . --max-warnings=0

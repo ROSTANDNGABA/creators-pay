@@ -82,7 +82,7 @@ export async function submitCreatorRequest(
 export async function getApprovedCreators(search?: string): Promise<Creator[]> {
   let query = supabase
     .from('creators')
-    .select('*, profiles(display_name, avatar_url, bio)')
+    .select('*, profiles!creators_user_id_fkey(display_name, avatar_url, bio)')
     .eq('status', 'approved')
     .order('created_at', { ascending: false });
 
@@ -99,7 +99,7 @@ export async function getApprovedCreators(search?: string): Promise<Creator[]> {
 export async function getCreatorById(creatorId: string): Promise<Creator | null> {
   const { data, error } = await supabase
     .from('creators')
-    .select('*, profiles(display_name, avatar_url, bio)')
+    .select('*, profiles!creators_user_id_fkey(display_name, avatar_url, bio)')
     .eq('id', creatorId)
     .maybeSingle();
 

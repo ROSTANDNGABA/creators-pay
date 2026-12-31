@@ -14,6 +14,8 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
   const [from, to] = rangeFor(query.page);
   let q = supabase.from('profiles').select('id, display_name, created_at, account_flags(suspended_at)', { count: 'exact' }).order(query.sort, { ascending: query.dir === 'asc' }).range(from, to);
   if (query.q) q = q.ilike('display_name', `%${query.q}%`);
+  if (query.status === 'active') q = q.filter('account_flags.suspended_at', 'is', null);
+  else if (query.status === 'suspended') q = q.filter('account_flags.suspended_at', 'not.is', null);
   const { data, count } = await q;
   const { error, done } = sp as { error?: string; done?: string };
   const suspended = (r: Row) => { const f = Array.isArray(r.account_flags) ? r.account_flags[0] : r.account_flags; return !!f?.suspended_at; };
@@ -21,7 +23,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
     <>
       <PageHeader title="Comptes" />
       <Flash error={error} done={done} />
-      <FilterBar action="/accounts" query={query} />
+      <FilterBar action="/accounts" query={query} statuses={['active', 'suspended']} />
       <DataTable<Row & Record<string, unknown>>
         base="/accounts" query={query} total={count ?? 0} rows={(data as unknown as (Row & Record<string, unknown>)[]) ?? []}
         columns={[

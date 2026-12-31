@@ -1,71 +1,97 @@
-import { colors, radius, typography } from '@/theme';
+/**
+ * BarChart — histogramme 7 jours « Évolution des revenus ».
+ * Maquette dashboard créateur : colonnes 24px radius 6, gradient violet
+ * (#7657F6 → alpha 0.2), PIC en vert ; axes hairline + labels jours.
+ */
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { alpha, palette, type, figureStyle } from '../../theme';
+import { formatXaf } from '../../lib/format';
 
-export type BarDatum = { label: string; value: number };
-
-/** Histogramme « Obsidian Kinetic » : dégradé vertical violet, barre pic en vert. */
-export function BarChart({
-  data,
-  height = 120,
-  title,
-  highlightPeak = true,
-}: {
-  data: BarDatum[];
+export interface BarChartProps {
+  values: number[]; // 7 valeurs
+  labels: string[]; // Lun…Dim
+  peakIndex?: number; // barre en vert (pic)
   height?: number;
-  title?: string;
-  highlightPeak?: boolean;
-}) {
-  const max = Math.max(...data.map((d) => d.value), 1);
-  const total = data.reduce((s, d) => s + d.value, 0);
-  const hasPositive = data.some((d) => d.value > 0);
-  const barWidth = 100 / data.length - 2; // largeur en %
+  style?: ViewStyle;
+}
+
+export function BarChart({ values, labels, peakIndex, height = 130, style }: BarChartProps) {
+  const max = Math.max(...values, 1);
+  const gridLines = [0.25, 0.5, 0.75, 1];
+  const peaks = [formatXaf(Math.round(max * 0.25), { compact: true }), formatXaf(Math.round(max * 0.5), { compact: true }), formatXaf(max, { compact: true })];
 
   return (
-    <View accessibilityLabel={`${title ?? 'Histogramme'} : total ${total}`}>
-      {title ? <Text style={[typography.labelMd, { marginBottom: 8 }]}>{title}</Text> : null}
-      <View style={{ height }}>
-        <Svg width="100%" height={height}>
-          <Defs>
-            <LinearGradient id="violetGradient" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={colors.primaryContainer} stopOpacity="1" />
-              <Stop offset="1" stopColor={colors.primaryContainer} stopOpacity="0.2" />
-            </LinearGradient>
-          </Defs>
-          {data.map((d, i) => {
-            const isPeak = highlightPeak && hasPositive && d.value === max;
-            const barHeight = Math.max((d.value / max) * height, d.value > 0 ? 4 : 2);
-            const x = (100 / data.length) * i + 1; // position en %
-            const fill = isPeak ? colors.success : 'url(#violetGradient)';
-            
+    <View style={[styles.wrap, style as object]}>
+      <View style={styles.chartArea}>
+        {gridLines.map((g) => (
+          <View key={g} style={[styles.grid, { bottom: `${g * 100}%` }]} />
+        ))}
+        <View style={[styles.bars, { height }]}>
+          {values.map((v, i) => {
+            const isPeak = i === peakIndex;
+            const h = `${Math.max((v / max) * 100, 4)}%`;
             return (
-              <Rect
-                key={`${d.label}-${i}`}
-                x={`${x}%`}
-                y={height - barHeight}
-                width={`${barWidth}%`}
-                height={barHeight}
-                fill={fill}
-                rx={radius.sm / 2} // rayons top arrondis
-                ry={radius.sm / 2}
-                opacity={d.value > 0 ? 1 : 0.25}
-              />
+              <View key={i} style={styles.barCol}>
+                <View
+                  style={[
+                    styles.bar,
+                    { height: h, backgroundColor: isPeak ? palette.success : palette.primaryContainer },
+                  ]}
+                />
+                {isPeak ? <View style={[styles.barGlow, { backgroundColor: alpha.success15 }]} /> : null}
+              </View>
             );
           })}
-        </Svg>
-      </View>
-      {data.length > 1 ? (
-        <View style={styles.axis}>
-          <Text style={styles.tick}>{data[0].label}</Text>
-          <Text style={styles.tick}>{data[data.length - 1].label}</Text>
         </View>
-      ) : null}
+      </View>
+      <View style={styles.axisRow}>
+        {labels.map((l) => (
+          <Text key={l} style={[type.labelSm, styles.axisLabel]}>
+            {l}
+          </Text>
+        ))}
+      </View>
+      <View style={styles.legend}>
+        <View style={styles.legendItem}>
+          <View style={[styles.legendDot, { backgroundColor: palette.primaryContainer }]} />
+          <Text style={[type.bodySm, { color: palette.textTertiary }]}>Revenus</Text>
+        </View>
+        <View style={styles.legendItem}>
+          <View style={[styles.legendDot, { backgroundColor: palette.success }]} />
+          <Text style={[type.bodySm, { color: palette.textTertiary }]}>Pic</Text>
+        </View>
+        <View style={{ flex: 1 }} />
+        <Text style={[type.bodySm, figureStyle, { color: palette.textTertiary }]}>
+          Max {peaks[2]}
+        </Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  axis: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
-  tick: { color: colors.outline, fontSize: 11, lineHeight: 14 }, // outline (#938ea1)
+  wrap: { alignSelf: 'stretch', gap: 8 },
+  chartArea: { position: 'relative' },
+  grid: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: 1,
+    backgroundColor: palette.surfaceContainerHigh,
+  },
+  bars: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    paddingTop: 8,
+  },
+  barCol: { flex: 1, alignItems: 'center', height: '100%', justifyContent: 'flex-end' },
+  bar: { width: 24, maxWidth: 32, borderRadius: 6, opacity: 0.95 },
+  barGlow: { position: 'absolute', bottom: 0, width: 40, height: 40, borderRadius: 20, opacity: 0.35, zIndex: -1 },
+  axisRow: { flexDirection: 'row' },
+  axisLabel: { flex: 1, textAlign: 'center', color: palette.textTertiary },
+  legend: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendDot: { width: 8, height: 8, borderRadius: 4 },
 });

@@ -1,27 +1,38 @@
-import { colors, radius } from '@/theme';
+/**
+ * ProgressBar — piste claire avec remplissage vert de marque.
+ * Maquettes : complétion 84%, répartition VIP 65%, santé trésorerie.
+ */
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, ViewStyle } from 'react-native';
+import { palette } from '../../theme';
 
-export function ProgressBar({ value, variant = 'success' }: { value: number; variant?: 'success' | 'primary' }) {
-  const pct = Math.round(Math.min(Math.max(value, 0), 1) * 100);
-  const fillColor = variant === 'success' ? colors.success : colors.primaryContainer;
-  
+export interface ProgressBarProps {
+  percent: number; // 0-100
+  tone?: 'success' | 'primary' | 'warning';
+  height?: number;
+  style?: ViewStyle;
+}
+
+export function ProgressBar({ percent, tone = 'success', height = 8, style }: ProgressBarProps) {
+  const clamped = Math.min(100, Math.max(0, percent));
+  const color =
+    tone === 'primary' ? palette.primaryContainer
+    : tone === 'warning' ? palette.warning
+    : palette.success;
+
   return (
-    <View accessible accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: pct }} style={styles.track}>
-      <View style={[styles.fill, { width: `${pct}%`, backgroundColor: fillColor }]} />
+    <View style={[styles.track, { height }, style as object]} accessibilityRole="progressbar" accessibilityLabel={`${clamped}%`}>
+      <View
+        style={[
+          styles.fill,
+          { width: `${clamped}%`, backgroundColor: color, borderRadius: height / 2 },
+        ]}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  track: {
-    height: 8,
-    borderRadius: radius.pill, // pill pour les extrémités arrondies
-    backgroundColor: colors.cardHighest, // surface-container-highest (#353534)
-    overflow: 'hidden',
-  },
-  fill: {
-    height: '100%',
-    borderRadius: radius.pill,
-  },
+  track: { borderRadius: 9999, backgroundColor: palette.chartTrack, overflow: 'hidden', alignSelf: 'stretch' },
+  fill: { height: '100%', shadowColor: palette.success, shadowOpacity: 0.3, shadowRadius: 4 },
 });

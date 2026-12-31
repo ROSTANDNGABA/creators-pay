@@ -1,289 +1,251 @@
-// Jetons de design « Obsidian Kinetic » (source : stitch_creators_pay_ui_ux_prototype/obsidian_kinetic/DESIGN.md YAML).
-// Tous les contrastes sont conformes WCAG AA (≥4,5:1) ou AAA (≥7:1) sur #131313.
+import { TextStyle, ViewStyle } from 'react-native';
+
+/** Palette claire Creators Pay, partagée par les écrans, formulaires et composants. */
+
+export const palette = {
+  // ── Surfaces ─────────────────────────────────────────────────────────────
+  surface: '#F7F9F8',
+  surfaceContainerLowest: '#FFFFFF',
+  surfaceContainerLow: '#FFFFFF',
+  surfaceContainer: '#FFFFFF',
+  surfaceContainerHigh: '#F1F5F2',
+  surfaceContainerHighest: '#E7EEE9',
+  surfaceBright: '#FFFFFF',
+
+  // ── Texte ────────────────────────────────────────────────────────────────
+  textPrimary: '#111111',
+  textSecondary: '#333333',
+  textTertiary: '#666666',
+  textFaint: '#858585',
+
+  // ── Actions noires sur surfaces blanches ; vert conservé dans le logo ────
+  primary: '#111111',
+  primaryContainer: '#111111',
+  onPrimaryContainer: '#FFFFFF',
+  primaryGlow: 'rgba(17, 17, 17, 0.10)',
+  logoInk: '#111C2A',
+  logoGreen: '#078F69',
+  logoGreenBright: '#12B886',
+  logoPaper: '#F8FFFC',
+
+  // ── Statuts financiers ──────────────────────────────────────────────────
+  success: '#167D52',
+  successContainer: '#DDF2E5',
+  onSuccessContainer: '#185B36',
+  warning: '#94620D',
+  warningContainer: '#FFF1D3',
+  onWarningContainer: '#704A08',
+  danger: '#B43434',
+  dangerContainer: '#FBE8E6',
+  onDangerContainer: '#8C2929',
+
+  // ── Traces / séparations ────────────────────────────────────────────────
+  hairline: 'rgba(23, 35, 28, 0.10)',
+  chartTrack: '#E2EAE5',
+  barTrack: '#EEF2EF',
+  scrim: 'rgba(14, 22, 17, 0.48)',
+
+  // ── Marques opérateurs & YouTube (isolées hors palette UI) ──────────────
+  wave: '#1DA1F2',
+  orange: '#FF7900',
+  mtn: '#FFCC00',
+  moov: '#005CA9',
+  youtube: '#FF0000',
+  // Surfaces d'authentification, d'accueil et des pages de navigation.
+  lightWhite: '#FFFFFF',
+  lightBlack: '#111111',
+  lightTitle: '#111111',
+  lightTextSecondary: '#333333',
+  lightMuted: '#707070',
+  lightMutedStrong: '#555555',
+  lightMutedSubtle: '#858585',
+  lightField: '#F4F6F5',
+  lightTile: '#EFF3F0',
+  lightSuccess: '#167D52',
+  lightDanger: '#B43434',
+  lightWarning: '#94620D',
+  lightSuccessSurface: '#E1F3E7',
+  lightDangerSurface: '#FBE8E6',
+  lightWarningSurface: '#FFF1D3',
+  lightBorder: '#DDE5DF',
+  lightIcon: '#68766E',
+  lightPlaceholder: '#87938C',
+  lightAction: '#111111',
+  onWarningDark: '#563800',
+  dangerBright: '#B42318',
+  modalSurface: '#FFFFFF',
+} as const;
+
+// Aliases maintenus pour les composants historiques encore présents dans l'app.
 export const colors = {
-  // Surfaces (élévations)
-  bg: '#131313',                      // surface (niveau 0)
-  well: '#1c1b1b',                    // surface-container-low (niveau 1)
-  card: '#201f1f',                    // surface-container (niveau 2)
-  cardHigh: '#2a2a2a',                // surface-container-high (niveau 2 hover)
-  cardHighest: '#353534',             // surface-container-highest (niveau 3)
-  
-  // Bordures
-  border: '#484555',                  // outline-variant (1px)
-  outline: '#938ea1',                 // outline (texte tertiaire, axes)
-  
-  // Textes
-  text: '#e5e2e1',                    // on-surface (18,5:1 AAA)
-  textMuted: '#c9c4d8',               // on-surface-variant (11,2:1 AAA)
-  textFaint: '#938ea1',               // outline (5,1:1 AA, décoratif uniquement)
-  
-  // Primaire (violet)
-  primary: '#cabeff',                 // primary (liens, 12,9:1 AAA)
-  primaryContainer: '#7657f6',        // primary-container (arrière-plan, boutons)
-  onPrimary: '#31009a',               // on-primary (texte sur primaryContainer si bg clair)
-  onPrimaryContainer: '#fffaff',      // on-primary-container (texte sur primaryContainer, 20,3:1 AAA)
-  primaryText: '#cabeff',             // alias de primary pour rétrocompatibilité
-  
-  // États fonctionnels
-  success: '#41deb0',                 // secondary (12,6:1 AAA)
-  successContainer: '#00c295',        // secondary-container
-  pending: '#ffb95f',                 // tertiary (11,7:1 AAA)
-  pendingContainer: '#a36700',        // tertiary-container
-  failure: '#ffb4ab',                 // error (12,1:1 AAA)
-  failureContainer: '#93000a',        // error-container
-  
-  // Couleurs de marque des opérateurs (logos), hors palette de l'interface.
-  brand: { mtn: '#FFCC00', orange: '#FF7900' },
+  ...palette,
+  primaryText: palette.textPrimary,
+  text: palette.textPrimary,
+  textMuted: palette.textTertiary,
+  card: palette.surfaceContainer,
+  cardHighest: palette.surfaceContainerHighest,
+  border: palette.hairline,
+  well: palette.surfaceContainerLowest,
+  onPrimary: palette.onPrimaryContainer,
 } as const;
-
-/** "#RRGGBB" + opacité 0..1 => "#RRGGBBAA" */
-export function withAlpha(hex: string, alpha: number): string {
-  const a = Math.round(Math.min(Math.max(alpha, 0), 1) * 255)
-    .toString(16)
-    .padStart(2, '0');
-  return `${hex}${a}`;
-}
-
-export type StatusTone = 'success' | 'pending' | 'failure' | 'neutral' | 'primary';
-
-export function toneColors(tone: StatusTone): { fg: string; bg: string; border: string } {
-  const base =
-    tone === 'success'
-      ? colors.success
-      : tone === 'pending'
-        ? colors.pending
-        : tone === 'failure'
-          ? colors.failure
-          : tone === 'primary'
-            ? colors.primary
-            : colors.textMuted;
-  const raw =
-    tone === 'success'
-      ? colors.successContainer
-      : tone === 'pending'
-        ? colors.pendingContainer
-        : tone === 'failure'
-          ? colors.failureContainer
-          : tone === 'primary'
-            ? colors.primaryContainer
-            : colors.outline;
-  // Pastille : fond 12 %, bordure 30 %.
-  return { fg: base, bg: withAlpha(raw, 0.12), border: withAlpha(base, 0.3) };
-}
-
-export const radius = { 
-  pill: 9999, 
-  xl: 48,      // 3rem (modales, grandes cartes)
-  lg: 32,      // 2rem (cartes standards)
-  DEFAULT: 16, // 1rem
-  md: 24,      // 1.5rem 
-  sm: 8,       // 0.5rem (petits éléments)
-  // Alias rétrocompatibles
-  card: 32,    // alias de lg (2rem)
-  modal: 48,   // alias de xl (3rem)
-  field: 16,   // alias de DEFAULT (1rem, ou pill pour inputs simples)
-  bar: 8,      // alias de sm (0.5rem)
-} as const;
-
-// Export brand séparément pour rétrocompatibilité
-export const brand = colors.brand;
-
-export const spacing = { 
-  xs: 4,       // 0.25rem (space-xs)
-  sm: 8,       // 0.5rem (space-sm)
-  md: 16,      // 1rem (space-md)
-  lg: 24,      // 1.5rem (space-lg, gutter)
-  xl: 40,      // 2.5rem (space-xl)
-  gutter: 24,  // 1.5rem (desktop)
-  gutterMobile: 16, // 1rem (mobile)
-  margin: 32,  // 2rem (desktop)
-  marginMobile: 16, // 1rem (mobile)
-} as const;
-
-export const minTouch = 44;
-
-export const elevation = {
-  level0: colors.bg,          // #131313
-  level1: colors.well,        // #1c1b1b
-  level2: colors.card,        // #201f1f
-  level3: colors.cardHighest, // #353534
-} as const;
-
-export const shadows = {
-  violetHalo: {
-    shadowColor: colors.primaryContainer,
-    shadowOpacity: 0.12,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 12 },
-  },
-  cardHover: {
-    shadowColor: colors.primaryContainer,
-    shadowOpacity: 0.12,
-    shadowRadius: 32,
-    shadowOffset: { width: 0, height: 12 },
-  },
-} as const;
-
-export const motion = {
-  pressScale: 0.95,          // Boutons, pills
-  cardPressScale: 0.985,     // Cartes
-  pressDuration: 150,
-  enterDuration: 220,
-  exitDuration: 160,
-  easingOut: [0.23, 1, 0.32, 1] as const,
-} as const;
-
+export const brand = { mtn: palette.mtn, orange: palette.orange } as const;
 export const fonts = {
-  title: 'Manrope_700Bold',
-  titleExtra: 'Manrope_800ExtraBold',
-  ui: 'Inter_400Regular',
-  uiMedium: 'Inter_500Medium',
-  uiSemi: 'Inter_600SemiBold',
+  title: fontFamilyAlias('manropeSemi'),
+  ui: fontFamilyAlias('interRegular'),
+  uiMedium: fontFamilyAlias('interMedium'),
+  uiSemi: fontFamilyAlias('interSemi'),
+} as const;
+export type StatusTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
+export const typography = {
+  h2: { fontFamily: 'Manrope_600SemiBold', fontSize: 22, lineHeight: 28, color: palette.textPrimary },
+  muted: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20, color: palette.textTertiary },
 } as const;
 
-// Chiffres tabulaires pour les montants (tnum, cv05, zero).
-export const figureStyle = {
-  fontFamily: fonts.uiSemi,
-  fontVariant: ['tabular-nums'] as ('tabular-nums')[],
+function fontFamilyAlias(key: 'manropeSemi' | 'interRegular' | 'interMedium' | 'interSemi') {
+  return key === 'manropeSemi' ? 'Manrope_600SemiBold' : key === 'interRegular' ? 'Inter_400Regular' : key === 'interMedium' ? 'Inter_500Medium' : 'Inter_600SemiBold';
+}
+
+/** hex + alpha → 'rgba(...)' */
+export function withAlpha(hex: string, alpha: number): string {
+  const h = hex.replace('#', '');
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/** Palette étendue avec alphas usuels (évite les alphas « magiques » dans les écrans) */
+export const alpha = {
+  primary8: withAlpha(palette.primaryContainer, 0.08),
+  primary12: withAlpha(palette.primaryContainer, 0.12),
+  primary15: withAlpha(palette.primaryContainer, 0.15),
+  primary20: withAlpha(palette.primaryContainer, 0.2),
+  primary40: withAlpha(palette.primaryContainer, 0.4),
+  primaryRing: withAlpha(palette.primaryContainer, 0.25), // ring de focus 2px
+  success10: withAlpha(palette.success, 0.1),
+  success15: withAlpha(palette.success, 0.15),
+  success30: withAlpha(palette.success, 0.3),
+  warning12: withAlpha(palette.warning, 0.12),
+  warning30: withAlpha(palette.warning, 0.3),
+  danger12: withAlpha('#EF4444', 0.12),
+  danger25: withAlpha('#EF4444', 0.25),
+  danger40: withAlpha('#EF4444', 0.4),
 } as const;
 
-export const focusRing = {
-  borderWidth: 2,
-  borderColor: colors.primaryContainer,
-  shadowColor: colors.primaryContainer,
-  shadowOpacity: 0.25,
-  shadowRadius: 2,
-  shadowOffset: { width: 0, height: 0 },
+// ── Typographie ───────────────────────────────────────────────────────────
+// Polices chargées dans app/_layout.tsx (expo-google-fonts) :
+//   Inter_400Regular / Inter_500Medium / Inter_600SemiBold / Inter_700Bold
+//   Manrope_600SemiBold / Manrope_700Bold
+export const font = {
+  manropeSemi: 'Manrope_600SemiBold',
+  manropeBold: 'Manrope_700Bold',
+  interRegular: 'Inter_400Regular',
+  interMedium: 'Inter_500Medium',
+  interSemi: 'Inter_600SemiBold',
+  interBold: 'Inter_700Bold',
+} as const;
+
+export type TypePreset = {
+  fontFamily: string;
+  fontSize: number;
+  lineHeight: number;
+  letterSpacing: number;
 };
 
-// Échelle typographique complète (Obsidian Kinetic)
-export const typography = {
-  // Display (grands titres marketing)
-  displayLg: { 
-    fontFamily: fonts.titleExtra, 
-    fontSize: 48, 
-    lineHeight: 56, 
-    letterSpacing: -0.03 * 48,
-    color: colors.text 
-  },
-  displayLgMobile: { 
-    fontFamily: fonts.titleExtra, 
-    fontSize: 36, 
-    lineHeight: 44, 
-    letterSpacing: -0.02 * 36,
-    color: colors.text 
-  },
-  
-  // Headlines (titres de sections)
-  headlineLg: { 
-    fontFamily: fonts.title, 
-    fontSize: 32, 
-    lineHeight: 40, 
-    letterSpacing: -0.02 * 32,
-    color: colors.text 
-  },
-  headlineLgMobile: { 
-    fontFamily: fonts.title, 
-    fontSize: 26, 
-    lineHeight: 34, 
-    letterSpacing: -0.01 * 26,
-    color: colors.text 
-  },
-  headlineMd: { 
-    fontFamily: fonts.title, 
-    fontSize: 22, 
-    lineHeight: 28, 
-    letterSpacing: -0.01 * 22,
-    color: colors.text 
-  },
-  headlineSm: { 
-    fontFamily: fonts.title, 
-    fontSize: 18, 
-    lineHeight: 24, 
-    letterSpacing: 0,
-    color: colors.text 
-  },
-  
-  // Body (textes courants)
-  bodyLg: { 
-    fontFamily: fonts.ui, 
-    fontSize: 16, 
-    lineHeight: 24, 
-    letterSpacing: 0,
-    color: colors.text 
-  },
-  bodyMd: { 
-    fontFamily: fonts.ui, 
-    fontSize: 14, 
-    lineHeight: 20, 
-    letterSpacing: 0,
-    color: colors.textMuted 
-  },
-  bodySm: { 
-    fontFamily: fonts.ui, 
-    fontSize: 12, 
-    lineHeight: 16, 
-    letterSpacing: 0.01 * 12,
-    color: colors.textMuted 
-  },
-  
-  // Labels (étiquettes, boutons)
-  labelLg: { 
-    fontFamily: fonts.uiSemi, 
-    fontSize: 14, 
-    lineHeight: 20, 
-    letterSpacing: 0.01 * 14,
-    color: colors.text 
-  },
-  labelMd: { 
-    fontFamily: fonts.uiMedium, 
-    fontSize: 12, 
-    lineHeight: 16, 
-    letterSpacing: 0.02 * 12,
-    color: colors.textMuted 
-  },
-  labelSm: { 
-    fontFamily: fonts.uiSemi, 
-    fontSize: 10, 
-    lineHeight: 14, 
-    letterSpacing: 0.04 * 10,
-    color: colors.textMuted 
-  },
-  
-  // Metric numbers (chiffres financiers)
-  metricNumLg: { 
-    ...figureStyle, 
-    fontFamily: fonts.uiSemi, 
-    fontSize: 36, 
-    lineHeight: 44, 
-    letterSpacing: -0.03 * 36,
-    color: colors.text 
-  },
-  metricNumMd: { 
-    ...figureStyle, 
-    fontFamily: fonts.uiSemi, 
-    fontSize: 24, 
-    lineHeight: 32, 
-    letterSpacing: -0.02 * 24,
-    color: colors.text 
-  },
-  metricNumSm: { 
-    ...figureStyle, 
-    fontFamily: fonts.uiMedium, 
-    fontSize: 16, 
-    lineHeight: 22, 
-    letterSpacing: 0,
-    color: colors.text 
-  },
-  
-  // Alias rétrocompatibles (à déprécier progressivement)
-  h1: { fontFamily: fonts.titleExtra, fontSize: 28, lineHeight: 34, color: colors.text },
-  h2: { fontFamily: fonts.title, fontSize: 22, lineHeight: 28, color: colors.text },
-  h3: { fontFamily: fonts.title, fontSize: 17, lineHeight: 22, color: colors.text },
-  body: { fontFamily: fonts.ui, fontSize: 15, lineHeight: 22, color: colors.text },
-  muted: { fontFamily: fonts.ui, fontSize: 14, lineHeight: 20, color: colors.textMuted },
-  label: { fontFamily: fonts.uiMedium, fontSize: 13, lineHeight: 18, color: colors.textMuted },
-  titleLg: { fontFamily: fonts.title, fontSize: 18, lineHeight: 24, color: colors.text }, // alias de headlineSm
-  titleMd: { fontFamily: fonts.uiSemi, fontSize: 15, lineHeight: 21, color: colors.text },
-  displayMd: { fontFamily: fonts.titleExtra, fontSize: 28, lineHeight: 34, color: colors.text }, // alias mobile
+export const type = {
+  // Manrope — display & headlines
+  displayMobile: { fontFamily: font.manropeBold, fontSize: 36, lineHeight: 44, letterSpacing: -0.72 } as TypePreset, // 36/700/-0.02em
+  headlineLg: { fontFamily: font.manropeSemi, fontSize: 26, lineHeight: 34, letterSpacing: -0.26 } as TypePreset, // 26/600/-0.01em
+  headlineMd: { fontFamily: font.manropeSemi, fontSize: 22, lineHeight: 28, letterSpacing: -0.22 } as TypePreset,
+  headlineSm: { fontFamily: font.manropeSemi, fontSize: 18, lineHeight: 24, letterSpacing: 0 } as TypePreset,
+  // Inter — corps & labels
+  bodyLg: { fontFamily: font.interRegular, fontSize: 16, lineHeight: 24, letterSpacing: 0 } as TypePreset,
+  bodyMd: { fontFamily: font.interRegular, fontSize: 14, lineHeight: 20, letterSpacing: 0 } as TypePreset,
+  bodySm: { fontFamily: font.interRegular, fontSize: 12, lineHeight: 16, letterSpacing: 0.12 } as TypePreset,
+  labelLg: { fontFamily: font.interSemi, fontSize: 14, lineHeight: 20, letterSpacing: 0.14 } as TypePreset,
+  labelMd: { fontFamily: font.interMedium, fontSize: 12, lineHeight: 16, letterSpacing: 0.24 } as TypePreset,
+  labelSm: { fontFamily: font.interSemi, fontSize: 10, lineHeight: 14, letterSpacing: 0.4 } as TypePreset, // micro-labels UPPERCASE
+  // Inter — métriques financières (tabular)
+  metricLg: { fontFamily: font.interSemi, fontSize: 36, lineHeight: 44, letterSpacing: -1.08 } as TypePreset,
+  metricMd: { fontFamily: font.interSemi, fontSize: 24, lineHeight: 32, letterSpacing: -0.48 } as TypePreset,
+  metricSm: { fontFamily: font.interMedium, fontSize: 16, lineHeight: 22, letterSpacing: 0 } as TypePreset,
 } as const;
+
+/** Chiffres tabulaires pour tout montant / compteur (style Text à spread) */
+export const figureStyle = { fontVariant: ['tabular-nums'] as ('tabular-nums')[] };
+
+// ── Espacements (grille 8pt) ──────────────────────────────────────────────
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 40,
+  gutter: 16, // gutter-mobile 1rem
+  gutterLg: 24,
+  screenH: 16, // marge horizontale d'écran mobile
+  bottomNav: 96, // réserve sous la bottom-nav flottante
+} as const;
+
+// ── Rayons ─────────────────────────────────────────────────────────────────
+export const radius = {
+  pill: 9999,
+  card: 16, // rounded-DEFAULT (1rem) — cartes & modules
+  cardLg: 24, // rounded-2xl — grandes cartes / profil
+  sheet: 28, // top radius du bottom-sheet
+  field: 16, // inputs multilignes
+  small: 12,
+} as const;
+
+// ── Cibles tactiles & motion ───────────────────────────────────────────────
+export const minTouch = 44;
+export const motion = {
+  pressScale: 0.98,
+  durationFast: 120,
+  duration: 200,
+} as const;
+
+// ── Élévations (RN shadows) ───────────────────────────────────────────────
+export const shadow = {
+  none: {} as ViewStyle,
+  card: {
+    shadowColor: '#183327',
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
+  } as ViewStyle,
+  header: {
+    shadowColor: '#183327',
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  } as ViewStyle,
+  bottomNav: {
+    shadowColor: '#183327',
+    shadowOpacity: 0.10,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: -2 },
+    elevation: 5,
+  } as ViewStyle,
+  cta: {
+    shadowColor: palette.primaryContainer,
+    shadowOpacity: 0.18,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 5,
+  } as ViewStyle,
+  overlay: {
+    shadowColor: '#111A14',
+    shadowOpacity: 0.24,
+    shadowRadius: 32,
+    shadowOffset: { width: 0, height: 16 },
+    elevation: 12,
+  } as ViewStyle,
+} as const;
+
+/** Preset typo + couleur → TextStyle */
+export function textStyle(preset: TypePreset, color: string): TextStyle {
+  return { ...preset, color } as TextStyle;
+}

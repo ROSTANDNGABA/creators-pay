@@ -10,7 +10,13 @@ type AuthContextType = {
   user: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string, displayName: string, phone?: string) => Promise<void>;
+  signUp: (
+    email: string,
+    password: string,
+    displayName: string,
+    phone?: string,
+    intendedRole?: 'subscriber' | 'creator'
+  ) => Promise<void>;
   verifyEmailOtp: (email: string, token: string, type?: 'signup' | 'recovery') => Promise<void>;
   resendEmailOtp: (email: string, type?: 'signup' | 'recovery') => Promise<void>;
   signOut: () => Promise<void>;
@@ -42,8 +48,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       supabase.from('creators').select('id, status').eq('user_id', uid).maybeSingle(),
       supabase.from('account_flags').select('suspended_at').eq('user_id', uid).maybeSingle(),
     ]);
+    // An unavailable suspension table must not block creator/profile refresh.
+    if (creatorRes.error) return;
     const creator = creatorRes.data ? { id: creatorRes.data.id as string, status: creatorRes.data.status as 'pending' | 'approved' | 'rejected' | 'suspended' } : null;
-    setProfileInfo({ creator, suspended: !!flagRes.data?.suspended_at });
+    const suspended = flagRes.error
+      ? useSessionStore.getState().suspended
+      : !!flagRes.data?.suspended_at;
+    setProfileInfo({ creator, suspended });
   }, [setProfileInfo]);
 
   useEffect(() => {
@@ -84,12 +95,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) throw error;
   }
 
-  async function signUp(email: string, password: string, displayName: string, phone?: string) {
+  async function signUp(
+    email: string,
+    password: string,
+    displayName: string,
+    phone?: string,
+    intendedRole?: 'subscriber' | 'creator'
+  ) {
     const { error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
-        data: { display_name: displayName.trim(), ...(phone ? { phone: phone.trim() } : {}) },
+        data: {
+          display_name: displayName.trim(),
+          ...(phone ? { phone: phone.trim() } : {}),
+          // intended_role : simple métadonnée d'intention (segmentation marketing / stats).
+          // AUCUN effet métier : le rôle réel est toujours résolu côté serveur plus tard.
+          ...(intendedRole ? { intended_role: intendedRole } : {}),
+        },
         emailRedirectTo: getAuthRedirectUrl(),
       },
     });
@@ -97,8 +120,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   async function signOut() {
+    useSessionStore.getState().setExplicitLogout(true);
     const { error } = await supabase.auth.signOut();
-    if (error) throw error;
+    if (error) {
+      useSessionStore.getState().setExplicitLogout(false);
+      throw error;
+    }
     reset();
   }
 

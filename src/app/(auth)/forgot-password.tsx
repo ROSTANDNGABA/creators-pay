@@ -1,196 +1,61 @@
-
+import { Link, router } from 'expo-router';
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  StyleSheet,
-  ActivityIndicator,
-} from 'react-native';
-import { Link, useRouter, type Href } from 'expo-router';
-import { useAuth } from '../../context/AuthContext';
-import { colors, withAlpha } from '@/theme';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-export default function ForgotPasswordScreen() {
-  const router = useRouter();
+import { useToast } from '@/components/ui';
+import { lightTab, TabButton, TabField, TabHeader, TabPanel, TabPage } from '@/components/ui/LightUI';
+import { useAuth } from '@/context/AuthContext';
+import { type } from '@/theme';
+
+export default function ForgotPassword() {
   const { resetPassword } = useAuth();
+  const toast = useToast();
   const [email, setEmail] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
-  const [hasError, setHasError] = useState(false);
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  async function handleReset() {
-    setMessage('');
-    setHasError(false);
-
+  async function handleSubmit() {
+    setError('');
     if (!email.trim()) {
-      setHasError(true);
-      setMessage('Saisis ton adresse e-mail.');
+      setError('Saisis ton adresse e-mail.');
       return;
     }
-
     try {
-      setLoading(true);
-      await resetPassword(email);
-      router.push({
-        pathname: '/(auth)/verify-otp',
-        params: { email: email.trim(), mode: 'recovery' },
-      } as Href);
-    } catch (error: unknown) {
-      setHasError(true);
-      setMessage(
-        error instanceof Error ? error.message : "Impossible d'envoyer la demande."
-      );
+      setSubmitting(true);
+      await resetPassword(email.trim());
+      toast.show('Un code vient d’être envoyé à ton adresse e-mail.', 'success');
+      router.push({ pathname: '/(auth)/verify-otp', params: { email: email.trim(), mode: 'recovery' } } as never);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Impossible d’envoyer la demande.');
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.logo}>CREATORS PAY</Text>
-        <Text style={styles.title}>Mot de passe oublié ?</Text>
-        <Text style={styles.subtitle}>
-          Saisis ton adresse e-mail pour recevoir les instructions de réinitialisation.
-        </Text>
-
-        <Text style={styles.label}>Adresse e-mail</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="exemple@email.com"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          value={email}
-          onChangeText={setEmail}
-        />
-
-        {message !== '' && (
-          <View
-            style={[
-              styles.feedbackBox,
-              hasError ? styles.feedbackError : styles.feedbackSuccess,
-            ]}
-          >
-            <Text
-              style={[
-                styles.feedbackText,
-                hasError ? styles.feedbackErrorText : styles.feedbackSuccessText,
-              ]}
-            >
-              {message}
-            </Text>
-          </View>
-        )}
-
-        <Pressable
-          style={styles.button}
-          onPress={handleReset}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color={colors.text} />
-          ) : (
-            <Text style={styles.buttonText}>Envoyer les instructions</Text>
-          )}
-        </Pressable>
-
-        <Link href="/(auth)/login" style={styles.link}>
-          Retour à la connexion
-        </Link>
-      </View>
-    </View>
+    <TabPage contentStyle={styles.page}>
+      <TabHeader title="Mot de passe oublié ?" subtitle="Saisis ton adresse e-mail pour recevoir un code de réinitialisation." />
+      <TabPanel style={styles.form}>
+        <View style={styles.fieldGroup}>
+          <Text style={styles.label}>Adresse e-mail</Text>
+          <TabField value={email} onChangeText={setEmail} placeholder="nom@gmail.com" icon="alternate_email" keyboardType="email-address" autoCapitalize="none" autoComplete="email" returnKeyType="send" onSubmitEditing={() => void handleSubmit()} />
+        </View>
+        {error ? <Text style={styles.error} accessibilityRole="alert">{error}</Text> : null}
+        <TabButton label="Envoyer les instructions" icon="arrow_forward" loading={submitting} onPress={() => void handleSubmit()} />
+      </TabPanel>
+      <Link href="/(auth)/login" asChild>
+        <Pressable accessibilityRole="link" style={styles.footer}><Text style={styles.footerText}>Retour à la connexion</Text></Pressable>
+      </Link>
+    </TabPage>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.bg,
-    justifyContent: 'center',
-    padding: 24,
-  },
-  content: {
-    width: '100%',
-    maxWidth: 440,
-    alignSelf: 'center',
-  },
-  logo: {
-    color: colors.primary,
-    fontSize: 17,
-    fontWeight: '900',
-    letterSpacing: 2,
-    marginBottom: 35,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: colors.text,
-    marginBottom: 10,
-  },
-  subtitle: {
-    color: colors.textMuted,
-    fontSize: 15,
-    lineHeight: 22,
-    marginBottom: 30,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: colors.text,
-    marginBottom: 8,
-  },
-  input: {
-    height: 54,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 15,
-    marginBottom: 22,
-    color: colors.text,
-  },
-  button: {
-    height: 54,
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonText: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  link: {
-    color: colors.primary,
-    textAlign: 'center',
-    marginTop: 25,
-    fontWeight: '700',
-  },
-  feedbackBox: {
-    borderRadius: 10,
-    borderWidth: 1,
-    padding: 12,
-    marginBottom: 16,
-  },
-  feedbackError: {
-    backgroundColor: withAlpha(colors.failure, 0.12),
-    borderColor: withAlpha(colors.failure, 0.3),
-  },
-  feedbackSuccess: {
-    backgroundColor: withAlpha(colors.success, 0.12),
-    borderColor: withAlpha(colors.success, 0.3),
-  },
-  feedbackText: {
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  feedbackErrorText: {
-    color: colors.failure,
-  },
-  feedbackSuccessText: {
-    color: colors.success,
-  },
+  page: { paddingTop: 26, gap: 22 },
+  form: { gap: 16, padding: 18 },
+  fieldGroup: { gap: 7 },
+  label: { ...type.labelMd, color: lightTab.body },
+  error: { ...type.bodySm, color: lightTab.danger },
+  footer: { alignSelf: 'center', minHeight: 48, justifyContent: 'center', paddingHorizontal: 12 },
+  footerText: { ...type.labelLg, color: lightTab.ink },
 });

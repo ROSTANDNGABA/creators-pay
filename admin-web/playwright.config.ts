@@ -6,7 +6,14 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],
-  use: { baseURL: 'http://localhost:3100', launchOptions: { executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] } },
+  use: {
+    baseURL: 'http://localhost:3100',
+    // Sans CHROME_PATH, Playwright utilise son Chromium interne (portable Windows/macOS/Linux).
+    launchOptions: {
+      ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+      args: ['--no-sandbox'],
+    },
+  },
   webServer: [
     { command: 'node e2e/stub-supabase.mjs', url: `${STUB}/__calls`, reuseExistingServer: true },
     {

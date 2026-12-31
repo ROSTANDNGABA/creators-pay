@@ -77,7 +77,7 @@ erDiagram
 
 ## Notifications push
 
-La table `push_tokens` et l'enregistrement du jeton côté application sont en place. **L'envoi n'est pas branché** : il faut une Edge Function (ou un Database Webhook sur `notifications`) qui appelle `https://exp.host/--/api/v2/push/send`. Les notifications restent visibles dans l'application (écran Notifications).
+La table `push_tokens` et l'enregistrement du jeton côté application sont en place. `send-push` reçoit les `INSERT` de `public.notifications` via un Database Webhooks, lit les jetons de l'utilisateur avec `service_role` et appelle `https://exp.host/--/api/v2/push/send` par lots de 100. Un marqueur dans `notifications.data` rend l'envoi idempotent ; les tickets sont conservés pour une vérification ultérieure des reçus (`getReceipts`, appel planifié toutes les 15 minutes), avec suppression des jetons `DeviceNotRegistered`. Les notifications restent aussi visibles dans l'application (écran Notifications). La délivrance réelle demande les identifiants FCM V1 / APNs dans Expo et un build EAS (Expo Go ne reçoit pas ces pushes).
 
 ## Remplacer le fournisseur
 

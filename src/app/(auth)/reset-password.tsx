@@ -1,202 +1,70 @@
-
+import { Link, router } from 'expo-router';
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  StyleSheet,
-  ActivityIndicator,
-} from 'react-native';
-import { useRouter } from 'expo-router';
-import { supabase } from '../../services/supabase';
-import { colors } from '@/theme';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-export default function ResetPasswordScreen() {
-  const router = useRouter();
+import { Icon, useToast } from '@/components/ui';
+import { lightTab, TabButton, TabField, TabHeader, TabPanel, TabPage } from '@/components/ui/LightUI';
+import { supabase } from '@/services/supabase';
+import { type } from '@/theme';
 
+export default function ResetPassword() {
+  const toast = useToast();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
-  const [hasError, setHasError] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  async function handleUpdatePassword() {
-    setMessage('');
-    setHasError(false);
-
+  async function handleSubmit() {
+    setError('');
     if (password.length < 8) {
-      setHasError(true);
-      setMessage('Le mot de passe doit contenir au moins 8 caractères.');
+      setError('Le mot de passe doit contenir au moins 8 caractères.');
       return;
     }
-
     if (password !== confirmPassword) {
-      setHasError(true);
-      setMessage('Les deux mots de passe ne correspondent pas.');
+      setError('Les deux mots de passe ne correspondent pas.');
       return;
     }
-
     try {
-      setLoading(true);
-
-      const { error } = await supabase.auth.updateUser({
-        password,
-      });
-
-      if (error) throw error;
-
-      setMessage('Mot de passe modifié avec succès.');
-
-      router.replace('/(tabs)');
-    } catch (error) {
-      setHasError(true);
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : 'Impossible de modifier le mot de passe.'
-      );
+      setSubmitting(true);
+      const { error: updateError } = await supabase.auth.updateUser({ password });
+      if (updateError) throw updateError;
+      toast.show('Mot de passe modifié avec succès.', 'success');
+      setTimeout(() => router.replace('/(tabs)'), 600);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Impossible de modifier le mot de passe.');
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.logo}>CREATORS PAY</Text>
-
-        <Text style={styles.title}>Nouveau mot de passe</Text>
-
-        <Text style={styles.subtitle}>
-          Choisis un nouveau mot de passe sécurisé pour ton compte.
-        </Text>
-
-        <Text style={styles.label}>Nouveau mot de passe</Text>
-
-        <TextInput
-          style={styles.input}
-          placeholder="Au moins 8 caractères"
-          secureTextEntry
-          autoCapitalize="none"
-          value={password}
-          onChangeText={setPassword}
-        />
-
-        <Text style={styles.label}>Confirmer le mot de passe</Text>
-
-        <TextInput
-          style={styles.input}
-          placeholder="Répète ton mot de passe"
-          secureTextEntry
-          autoCapitalize="none"
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-        />
-
-        {message !== '' && (
-          <Text
-            style={[
-              styles.message,
-              hasError ? styles.error : styles.success,
-            ]}
-          >
-            {message}
-          </Text>
-        )}
-
-        <Pressable
-          style={[
-            styles.button,
-            loading && styles.buttonDisabled,
-          ]}
-          onPress={handleUpdatePassword}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color={colors.text} />
-          ) : (
-            <Text style={styles.buttonText}>
-              Modifier mon mot de passe
-            </Text>
-          )}
-        </Pressable>
-      </View>
-    </View>
+    <TabPage contentStyle={styles.page}>
+      <TabHeader title="Nouveau mot de passe" subtitle="Choisis un mot de passe sécurisé pour protéger ton compte." />
+      <TabPanel style={styles.form}>
+        <View style={styles.fieldGroup}>
+          <Text style={styles.label}>Nouveau mot de passe</Text>
+          <TabField value={password} onChangeText={setPassword} placeholder="Au moins 8 caractères" icon="lock" secureTextEntry={!showPassword} autoCapitalize="none" autoComplete="new-password" trailing={<Pressable onPress={() => setShowPassword((value) => !value)} accessibilityRole="button" accessibilityLabel={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}><Icon name={showPassword ? 'visibility_off' : 'visibility'} size={18} color={lightTab.muted} /></Pressable>} />
+        </View>
+        <View style={styles.fieldGroup}>
+          <Text style={styles.label}>Confirmer le mot de passe</Text>
+          <TabField value={confirmPassword} onChangeText={setConfirmPassword} placeholder="Répète ton mot de passe" icon="lock" secureTextEntry={!showConfirm} autoCapitalize="none" autoComplete="new-password" returnKeyType="done" onSubmitEditing={() => void handleSubmit()} trailing={<Pressable onPress={() => setShowConfirm((value) => !value)} accessibilityRole="button" accessibilityLabel={showConfirm ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}><Icon name={showConfirm ? 'visibility_off' : 'visibility'} size={18} color={lightTab.muted} /></Pressable>} />
+        </View>
+        {error ? <Text style={styles.error} accessibilityRole="alert">{error}</Text> : null}
+        <TabButton label="Enregistrer le nouveau mot de passe" icon="lock_reset" loading={submitting} onPress={() => void handleSubmit()} />
+      </TabPanel>
+      <Link href="/(auth)/login" asChild><Pressable accessibilityRole="link" style={styles.footer}><Text style={styles.footerText}>Retour à la connexion</Text></Pressable></Link>
+    </TabPage>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.bg,
-    justifyContent: 'center',
-    padding: 24,
-  },
-  content: {
-    width: '100%',
-    maxWidth: 440,
-    alignSelf: 'center',
-  },
-  logo: {
-    color: colors.primary,
-    fontSize: 17,
-    fontWeight: '900',
-    letterSpacing: 2,
-    marginBottom: 35,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: colors.text,
-    marginBottom: 10,
-  },
-  subtitle: {
-    color: colors.textMuted,
-    fontSize: 15,
-    lineHeight: 22,
-    marginBottom: 30,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: colors.text,
-    marginBottom: 8,
-  },
-  input: {
-    height: 54,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 15,
-    marginBottom: 20,
-    color: colors.text,
-  },
-  message: {
-    fontSize: 14,
-    marginBottom: 18,
-    lineHeight: 21,
-  },
-  error: {
-    color: colors.failure,
-  },
-  success: {
-    color: colors.success,
-  },
-  button: {
-    height: 54,
-    backgroundColor: colors.primary,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonDisabled: {
-    opacity: 0.6,
-  },
-  buttonText: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: '700',
-  },
+  page: { paddingTop: 26, gap: 22 },
+  form: { gap: 16, padding: 18 },
+  fieldGroup: { gap: 7 },
+  label: { ...type.labelMd, color: lightTab.body },
+  error: { ...type.bodySm, color: lightTab.danger },
+  footer: { alignSelf: 'center', minHeight: 48, justifyContent: 'center', paddingHorizontal: 12 },
+  footerText: { ...type.labelLg, color: lightTab.ink },
 });

@@ -319,7 +319,9 @@ values
   ('avatars', 'avatars', true),
   ('banners', 'banners', true),
   ('thumbnails', 'thumbnails', true)
-on conflict (id) do nothing;
+on conflict (id) do update
+set name = excluded.name,
+    public = excluded.public;
 
 create policy "storage_public_read_media"
 on storage.objects for select

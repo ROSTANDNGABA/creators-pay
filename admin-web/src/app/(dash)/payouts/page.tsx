@@ -13,6 +13,7 @@ export default async function PayoutsPage({ searchParams }: { searchParams: Prom
   const query = parseTableQuery(sp, ['created_at', 'amount_xaf', 'status'], 'created_at');
   const [from, to] = rangeFor(query.page);
   let q = supabase.from('withdrawals').select('id, amount_xaf, payment_method, account_reference, status, created_at, creators(username)', { count: 'exact' }).order(query.sort, { ascending: query.dir === 'asc' }).range(from, to);
+  if (query.q) q = q.or(`account_reference.ilike.%${query.q}%,payment_method.ilike.%${query.q}%,creators.username.ilike.%${query.q}%`);
   if (query.status) q = q.eq('status', query.status);
   const { data, count } = await q;
   const rows = (data as unknown as (Row & Record<string, unknown>)[]) ?? [];

@@ -2,7 +2,7 @@ import { Badge, Button, Card, DataTable, FilterBar, PageHeader, inputClass, stat
 import { Flash } from '@/components/Flash';
 import { formatDateTime } from '@/lib/format';
 import { requireRole } from '@/lib/session';
-import { PAGE_SIZE, parseTableQuery, rangeFor } from '@/lib/table';
+import { parseTableQuery, rangeFor } from '@/lib/table';
 import { reviewCreatorRequest, setCreatorStatus } from '../actions';
 
 type Row = { id: string; username: string; status: string; created_at: string; profiles: { display_name: string | null } | null };
@@ -65,7 +65,6 @@ export default async function CreatorsPage({ searchParams }: { searchParams: Pro
           ) },
         ]}
       />
-      <span hidden>{PAGE_SIZE}</span>
     </>
   );
 }

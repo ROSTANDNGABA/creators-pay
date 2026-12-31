@@ -23,7 +23,7 @@ export const NAV: NavItem[] = [
 
 export function canAccess(role: AdminRole | null, pathname: string): boolean {
   if (!role) return false;
-  if (pathname === '/login' || pathname.startsWith('/_next') || pathname === '/forbidden') return true;
+  if (pathname === '/login' || pathname === '/auth/signout' || pathname.startsWith('/_next') || pathname === '/forbidden') return true;
   const item = NAV.filter((n) => (n.href === '/' ? pathname === '/' : pathname === n.href || pathname.startsWith(n.href + '/') || pathname.startsWith('/api/export/' + n.href.slice(1))))
     .sort((a, b) => b.href.length - a.href.length)[0];
   if (pathname.startsWith('/api/export/')) {

@@ -22,6 +22,8 @@
   "exclude": [
     "node_modules",
     "admin-web",
-    "supabase"
+    "supabase",
+    "__tests__",
+    "src/__tests__"
   ]
 }

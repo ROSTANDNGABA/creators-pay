@@ -64,9 +64,9 @@ describe('machine d’états du paiement côté client', () => {
 
 describe('garde de navigation', () => {
   const base = { loggedIn: false, onboardingDone: true, suspended: false, segments: [] as string[] };
-  it('non connecté => onboarding puis connexion', () => {
+  it('non connecté => onboarding puis welcome public', () => {
     expect(resolveRedirect({ ...base, onboardingDone: false, segments: ['(tabs)'] })).toBe('/onboarding');
-    expect(resolveRedirect({ ...base, segments: ['(tabs)'] })).toBe('/(auth)/login');
+    expect(resolveRedirect({ ...base, segments: ['(tabs)'] })).toBe('/');
     expect(resolveRedirect({ ...base, segments: ['(auth)', 'login'] })).toBeNull();
   });
   it('connecté => quitte l’authentification', () => {
@@ -96,11 +96,11 @@ describe('retrait', () => {
 describe('affichage des revenus', () => {
   it('convertit la série SQL sans recalcul', () => {
     const s = chartSeries([{ day: '2026-12-01', net_xaf: 4250 }, { day: '2026-12-02', net_xaf: 0 }]);
-    expect(s).toEqual([{ label: '01/12', value: 4250 }, { label: '02/12', value: 0 }]);
+    expect(s).toEqual({ labels: ['01/12', '02/12'], values: [4250, 0], peakIndex: 0 });
   });
   it('reçu texte', () => {
     const t = buildReceiptText({ amount_xaf: 5000, status: 'succeeded', paid_at: '2026-12-13T10:00:00Z', created_at: '2026-12-13T09:59:00Z', provider_reference: 'CP-1', subscriptions: { offers: { name: 'Pass 30 jours', creators: { username: 'creator_a' } } } });
-    expect(t).toContain('5 000 XAF');
+    expect(t).toContain(`Montant : 5\u202F000\u202FFCFA`);
     expect(t).toContain('Pass 30 jours (@creator_a)');
     expect(t).toContain('payé');
   });

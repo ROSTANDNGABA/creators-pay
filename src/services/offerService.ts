@@ -23,7 +23,7 @@ export async function getCreatorOffers(
 export async function getOfferById(offerId: string): Promise<Offer | null> {
   const { data, error } = await supabase
     .from('offers')
-    .select('*, creators(id, username, profiles(display_name, avatar_url))')
+    .select('*, creators(id, username, profiles!creators_user_id_fkey(display_name, avatar_url))')
     .eq('id', offerId)
     .maybeSingle();
 

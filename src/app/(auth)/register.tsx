@@ -1,302 +1,382 @@
 
-import React, { useState } from 'react';
+import { Link, router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import React, { useRef, useState } from 'react';
 import {
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  StyleSheet,
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  ActivityIndicator,
+  Pressable,
   ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type TextInputInstance,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Link, useRouter, type Href } from 'expo-router';
-import { useAuth } from '../../context/AuthContext';
-import { colors, withAlpha } from '@/theme';
+import { AuthField } from '@/components/auth/AuthKit';
+import { Icon } from '@/components/ui';
+import { useAuth } from '@/context/AuthContext';
+import { palette } from '@/theme';
 
-export default function RegisterScreen() {
-  const router = useRouter();
+type IntendedRole = 'subscriber' | 'creator';
+
+
+const ROLE_HINTS: Record<IntendedRole, string> = {
+  subscriber: 'Passeport d’accès exclusif aux masterclasses et replays privés.',
+  creator: 'Monétisez vos vidéos YouTube & recevez vos royalties instantanément.',
+};
+
+export default function Register() {
   const { signUp } = useAuth();
-
+  const emailRef = useRef<TextInputInstance>(null);
+  const phoneRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
+  const confirmPasswordRef = useRef<TextInputInstance>(null);
+  const [intendedRole, setIntendedRole] = useState<IntendedRole>('subscriber');
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const [message, setMessage] = useState('');
-  const [messageType, setMessageType] = useState<'success' | 'error' | ''>('');
+  function handleBack() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/' as never);
+  }
 
-  async function handleRegister() {
-    setMessage('');
-    setMessageType('');
+  async function handleSubmit() {
+    setError('');
 
     if (!displayName.trim() || !email.trim() || !password || !confirmPassword) {
-      setMessage('Tous les champs sont obligatoires.');
-      setMessageType('error');
+      setError('Tous les champs sont obligatoires.');
       return;
     }
-
     if (password.length < 8) {
-      setMessage('Le mot de passe doit contenir au moins 8 caractères.');
-      setMessageType('error');
+      setError('Le mot de passe doit contenir au moins 8 caractères.');
       return;
     }
-
     if (password !== confirmPassword) {
-      setMessage('Les deux mots de passe ne correspondent pas.');
-      setMessageType('error');
+      setError('Les deux mots de passe ne correspondent pas.');
       return;
     }
 
     try {
-      setLoading(true);
+      setSubmitting(true);
 
-      console.log('Tentative d’inscription :', email.trim());
-
-      await signUp(email, password, displayName, phone || undefined);
-
-      console.log('Réponse inscription Supabase reçue.');
-
+      await signUp(email, password, displayName, phone || undefined, intendedRole);
       setPassword('');
       setConfirmPassword('');
-
       router.push({
         pathname: '/(auth)/verify-otp',
         params: { email: email.trim(), mode: 'signup' },
-      } as Href);
-
-    } catch (error: unknown) {
-      console.error('Erreur inscription :', error);
-
-      const errorMessage =
-        error instanceof Error
-          ? error.message
-          : 'Une erreur inconnue est survenue.';
-
-      setMessage(errorMessage);
-      setMessageType('error');
-
+      } as never);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Une erreur inconnue est survenue.');
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
+    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+      <StatusBar style="dark" />
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        <View style={styles.content}>
-          <Text style={styles.logo}>CREATORS PAY</Text>
-
-          <Text style={styles.title}>Créer un compte</Text>
-
-          <Text style={styles.subtitle}>
-            Rejoins la communauté et découvre tes créateurs préférés.
-          </Text>
-
-          <Text style={styles.label}>Nom complet</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Ton nom"
-            value={displayName}
-            onChangeText={setDisplayName}
-            autoCapitalize="words"
-          />
-
-          <Text style={styles.label}>Adresse e-mail</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="exemple@email.com"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            value={email}
-            onChangeText={setEmail}
-          />
-
-          <Text style={styles.label}>Numéro Mobile Money (facultatif)</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="6 77 12 34 56"
-            keyboardType="phone-pad"
-            value={phone}
-            onChangeText={setPhone}
-          />
-
-          <Text style={styles.label}>Mot de passe</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="8 caractères minimum"
-            secureTextEntry
-            value={password}
-            onChangeText={setPassword}
-          />
-
-          <Text style={styles.label}>Confirmer le mot de passe</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Répète ton mot de passe"
-            secureTextEntry
-            value={confirmPassword}
-            onChangeText={setConfirmPassword}
-          />
-
-          {message !== '' && (
-            <View
-              style={[
-                styles.messageBox,
-                messageType === 'success'
-                  ? styles.successBox
-                  : styles.errorBox,
-              ]}
+        <ScrollView
+          style={styles.flex}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="always"
+          keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.header}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Retour"
+              onPress={handleBack}
+              style={styles.backButton}
             >
-              <Text
-                style={[
-                  styles.messageText,
-                  messageType === 'success'
-                    ? styles.successText
-                    : styles.errorText,
-                ]}
-              >
-                {message}
+              <Icon name="arrow_back_ios_new" size={17} color={palette.lightBlack} />
+            </Pressable>
+          </View>
+
+          <View style={styles.body}>
+            {/* ── Titre ────────────────────────────────────────────────── */}
+            <View style={styles.heroWrap}>
+              <Text style={styles.title}>Créez votre compte</Text>
+              <Text style={styles.sub}>
+                En 2 minutes, accédez aux masterclasses premium ou commencez à
+                monétiser vos contenus.
               </Text>
             </View>
-          )}
 
-          <Pressable
-            style={[styles.button, loading && styles.buttonDisabled]}
-            onPress={handleRegister}
-            disabled={loading}
-          >
-            {loading ? (
-              <ActivityIndicator color={colors.text} />
-            ) : (
-              <Text style={styles.buttonText}>Créer mon compte</Text>
-            )}
-          </Pressable>
+            {/* ── Formulaire ───────────────────────────────────────────── */}
+            <View style={styles.form}>
+              {/* Profil (système : intended_role, métadonnée sans effet métier) */}
+              <View style={styles.roleWrap}>
+                <View style={styles.roleRow}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Profil abonné"
+                    onPress={() => setIntendedRole('subscriber')}
+                    style={({ pressed }) => [
+                      styles.roleCard,
+                      intendedRole === 'subscriber' && styles.roleCardActive,
+                      pressed && styles.pressed,
+                    ]}
+                  >
+                    <Icon
+                      name="person"
+                      size={19}
+                      color={intendedRole === 'subscriber' ? palette.lightWhite : palette.lightMutedStrong}
+                    />
+                    <Text
+                      style={[
+                        styles.roleText,
+                        intendedRole === 'subscriber' && styles.roleTextActive,
+                      ]}
+                    >
+                      Abonné
+                    </Text>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Profil créateur"
+                    onPress={() => setIntendedRole('creator')}
+                    style={({ pressed }) => [
+                      styles.roleCard,
+                      intendedRole === 'creator' && styles.roleCardActive,
+                      pressed && styles.pressed,
+                    ]}
+                  >
+                    <Icon
+                      name="video_camera_front"
+                      size={19}
+                      color={intendedRole === 'creator' ? palette.lightWhite : palette.lightMutedStrong}
+                    />
+                    <Text
+                      style={[
+                        styles.roleText,
+                        intendedRole === 'creator' && styles.roleTextActive,
+                      ]}
+                    >
+                      Créateur
+                    </Text>
+                  </Pressable>
+                </View>
+                <Text style={styles.roleHint}>{ROLE_HINTS[intendedRole]}</Text>
+              </View>
 
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>Déjà inscrit ? </Text>
-            <Link href="/(auth)/login" style={styles.link}>
-              Se connecter
-            </Link>
+              <AuthField
+                label="Nom complet"
+                value={displayName}
+                onChangeText={setDisplayName}
+                placeholder="Ton nom complet"
+                icon="badge"
+                autoCapitalize="words"
+                autoComplete="name"
+                autoCorrect
+                returnKeyType="next"
+                onSubmitEditing={() => TextInput.State.focusTextInput(emailRef.current ?? undefined)}
+              />
+
+              <AuthField
+                label="Adresse e-mail"
+                value={email}
+                onChangeText={setEmail}
+                placeholder="nom@gmail.com"
+                icon="alternate_email"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoComplete="email"
+                returnKeyType="next"
+                onSubmitEditing={() => TextInput.State.focusTextInput(phoneRef.current ?? undefined)}
+                inputRef={emailRef}
+              />
+
+              <AuthField
+                label="Numéro Mobile Money (facultatif)"
+                value={phone}
+                onChangeText={setPhone}
+                placeholder="6 77 12 34 56"
+                icon="phone_android"
+                keyboardType="phone-pad"
+                autoComplete="tel"
+                returnKeyType="next"
+                onSubmitEditing={() => TextInput.State.focusTextInput(passwordRef.current ?? undefined)}
+                inputRef={phoneRef}
+              />
+
+              <AuthField
+                label="Mot de passe"
+                value={password}
+                onChangeText={setPassword}
+                placeholder="Au moins 8 caractères"
+                icon="lock"
+                secret
+                autoCapitalize="none"
+                autoComplete="new-password"
+                returnKeyType="next"
+                onSubmitEditing={() => TextInput.State.focusTextInput(confirmPasswordRef.current ?? undefined)}
+                inputRef={passwordRef}
+              />
+
+              <AuthField
+                label="Confirmer le mot de passe"
+                value={confirmPassword}
+                onChangeText={setConfirmPassword}
+                placeholder="Répète ton mot de passe"
+                icon="lock"
+                secret
+                autoCapitalize="none"
+                autoComplete="new-password"
+                returnKeyType="done"
+                onSubmitEditing={handleSubmit}
+                inputRef={confirmPasswordRef}
+              />
+
+              {error ? (
+                <View style={styles.errorRow} accessibilityRole="alert">
+                  <Icon name="warning" size={15} color={palette.lightDanger} />
+                  <Text style={styles.errorText}>{error}</Text>
+                </View>
+              ) : null}
+
+              {/* ── CTA pilule noire (écritures blanches) ───────────────── */}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Créer mon compte"
+                onPress={handleSubmit}
+                disabled={submitting}
+                style={({ pressed }) => [styles.cta, (pressed || submitting) && styles.ctaPressed]}
+              >
+                {submitting ? (
+                  <ActivityIndicator color={palette.lightWhite} />
+                ) : (
+                  <Text style={styles.ctaText}>Créer mon compte</Text>
+                )}
+              </Pressable>
+            </View>
+
+            {/* ── Footer — bascule connexion ─────────────────────────── */}
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Déjà un compte ? </Text>
+              <Link href="/(auth)/login" asChild>
+                <Text style={styles.footerLink}>Se connecter</Text>
+              </Link>
+            </View>
           </View>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.bg,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    padding: 24,
-  },
-  content: {
-    width: '100%',
-    maxWidth: 440,
-    alignSelf: 'center',
-  },
-  logo: {
-    color: colors.primary,
-    fontSize: 17,
-    fontWeight: '900',
-    letterSpacing: 2,
-    marginBottom: 25,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: colors.text,
-    marginBottom: 8,
-  },
-  subtitle: {
-    color: colors.textMuted,
-    fontSize: 14,
-    lineHeight: 21,
-    marginBottom: 24,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: colors.text,
-    marginBottom: 7,
-  },
-  input: {
-    height: 49,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 11,
-    paddingHorizontal: 14,
-    fontSize: 15,
-    color: colors.text,
-    marginBottom: 15,
-  },
-  messageBox: {
-    padding: 13,
-    borderRadius: 10,
-    marginBottom: 16,
-    borderWidth: 1,
-  },
-  successBox: {
-    backgroundColor: withAlpha(colors.success, 0.12),
-    borderColor: withAlpha(colors.success, 0.3),
-  },
-  errorBox: {
-    backgroundColor: withAlpha(colors.failure, 0.12),
-    borderColor: withAlpha(colors.failure, 0.3),
-  },
-  messageText: {
-    fontSize: 14,
-    lineHeight: 21,
-  },
-  successText: {
-    color: colors.success,
-  },
-  errorText: {
-    color: colors.failure,
-  },
-  button: {
-    height: 53,
-    backgroundColor: colors.primary,
-    borderRadius: 12,
+  safe: { flex: 1, backgroundColor: palette.lightWhite },
+  flex: { flex: 1, backgroundColor: palette.lightWhite },
+  content: { flexGrow: 1, paddingBottom: 28 },
+  header: { minHeight: 56, justifyContent: 'center', paddingHorizontal: 20 },
+  backButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 8,
+    backgroundColor: palette.lightField,
   },
-  buttonDisabled: {
-    opacity: 0.6,
+  body: { paddingHorizontal: 24, paddingTop: 14, paddingBottom: 20 },
+  pressed: { opacity: 0.85 },
+
+  heroWrap: { gap: 8, marginBottom: 18 },
+  title: {
+    fontFamily: 'Manrope_700Bold',
+    fontSize: 30,
+    lineHeight: 38,
+    letterSpacing: -0.6,
+    color: palette.lightBlack,
   },
-  buttonText: {
-    color: colors.text,
+  sub: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 14,
+    lineHeight: 20,
+    color: palette.lightMuted,
+    maxWidth: 330,
+  },
+
+  form: { gap: 14 },
+
+  // Sélecteur de profil — deux cartes, active = noire pleine
+  roleWrap: { gap: 8 },
+  roleRow: { flexDirection: 'row', gap: 12 },
+  roleCard: {
+    flex: 1,
+    height: 58,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: palette.lightBorder,
+    backgroundColor: palette.lightWhite,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 9,
+  },
+  roleCardActive: { backgroundColor: palette.lightBlack, borderColor: palette.lightBlack },
+  roleText: { fontFamily: 'Inter_600SemiBold', fontSize: 14.5, color: palette.lightTextSecondary },
+  roleTextActive: { color: palette.lightWhite },
+  roleHint: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    lineHeight: 17,
+    color: palette.lightMuted,
+    textAlign: 'center',
+  },
+
+  errorRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  errorText: {
+    flex: 1,
+    fontFamily: 'Inter_400Regular',
+    fontSize: 13,
+    lineHeight: 18,
+    color: palette.lightDanger,
+  },
+
+  cta: {
+    height: 56,
+    borderRadius: 999,
+    backgroundColor: palette.lightBlack,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+    // ombre douce : détache le CTA de la page blanche
+    shadowColor: palette.lightAction,
+    shadowOpacity: 0.16,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
+  },
+  ctaPressed: { opacity: 0.9 },
+  ctaText: {
+    fontFamily: 'Inter_600SemiBold',
     fontSize: 16,
-    fontWeight: '700',
+    letterSpacing: 0.2,
+    color: palette.lightWhite,
   },
+
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
+    alignItems: 'center',
     marginTop: 24,
+    paddingTop: 26,
   },
-  footerText: {
-    color: colors.textMuted,
-  },
-  link: {
-    color: colors.primary,
-    fontWeight: '700',
-  },
+  footerText: { fontFamily: 'Inter_400Regular', fontSize: 13.5, lineHeight: 20, color: palette.lightMuted },
+  footerLink: { fontFamily: 'Inter_600SemiBold', fontSize: 13.5, lineHeight: 20, color: palette.lightBlack },
 });

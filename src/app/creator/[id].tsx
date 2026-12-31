@@ -1,581 +1,280 @@
-import { ContentCard } from '@/components/ContentCard';
-import { Button } from '@/components/ui';
-import { getPublishedContents } from '@/services/contentService';
-import { getCreatorById } from '@/services/creatorService';
-import { getCreatorOffers } from '@/services/offerService';
-import { colors, fonts, radius, spacing } from '@/theme';
-import type { Content, Creator, Offer } from '@/types/database';
-import { formatCurrency } from '@/utils/currency';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
-import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Image, ImageBackground, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-
 /**
- * Écran Profil créateur Obsidian Kinetic :
- * - Bannière avec gradient overlay
- * - Avatar 80px avec badge vérifié
- * - Métriques (vidéos, abonnés, avis)
- * - Tabs (Offres, Contenus)
- * - Cartes offres avec dégradé violet
+ * creator/[id] — Profil créateur public (maquette Stitch « profil_cr_ateur_offres_d_abonnement »).
+ * Données réelles uniquement : useCreator + getCreatorOffers(activeOnly) +
+ * usePublishedContents({creatorId}). Aucune stat fabriquée (abonnés, avis 5.0,
+ * badge PRO, « En ligne » bannis) — seuls les compteurs d'offres et de contenus
+ * publiés, dérivés des données chargées.
+ * Bannière : ImageBackground si banner_url ; sinon approximation RN du dégradé
+ * alpha.primary12 → surface (jamais via.placeholder.com).
  */
-export default function CreatorPublicScreen() {
+import { useQuery } from '@tanstack/react-query';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { ImageBackground, StyleSheet, Text, View } from 'react-native';
+
+import { ContentCard } from '@/components/ContentCard';
+import {
+  AppHeader,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  MoneyText,
+  Screen,
+  SegmentedTabs,
+  Skeleton,
+} from '@/components/ui';
+import { usePublishedContents } from '@/features/useContents';
+import { useCreator } from '@/features/useCreators';
+import { getCreatorOffers } from '@/services/offerService';
+import { alpha, palette, spacing, type } from '@/theme';
+import type { Content, Offer } from '@/types/database';
+
+/** Initiales de repli (Avatar sans photo) : 2 premières lettres du nom affiché. */
+function initialsOf(name: string): string {
+  return name
+    .split(/\s+/)
+    .map((word) => word.charAt(0))
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+type Tab = 'offers' | 'contents';
+
+export default function CreatorScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const [tab, setTab] = useState<Tab>('offers');
 
-  const [creator, setCreator] = useState<Creator | null>(null);
-  const [offers, setOffers] = useState<Offer[]>([]);
-  const [contents, setContents] = useState<Content[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'offers' | 'contents'>('offers');
+  const creatorQuery = useCreator(id);
+  const offersQuery = useQuery({
+    queryKey: ['creator-offers', id ?? ''],
+    queryFn: () => getCreatorOffers(id as string, true),
+    enabled: !!id,
+  });
+  const contentsQuery = usePublishedContents({ creatorId: id });
 
-  const load = useCallback(async () => {
-    if (!id) return;
-    try {
-      setLoading(true);
-      const [c, offs, cnts] = await Promise.all([
-        getCreatorById(id),
-        getCreatorOffers(id, true),
-        getPublishedContents({ creatorId: id }),
-      ]);
-      setCreator(c);
-      setOffers(offs);
-      setContents(cnts);
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
+  const creator = creatorQuery.data ?? null;
+  const offers: Offer[] = offersQuery.data ?? [];
+  const contents: Content[] = contentsQuery.data ?? [];
 
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  if (loading) {
+  if (creatorQuery.isLoading) {
     return (
-      <View style={styles.centered}>
-        <ActivityIndicator size="large" color={colors.primary} />
-      </View>
+      <Screen scroll contentStyle={styles.content}>
+        <AppHeader title="Créateur" showBack onBack={() => router.back()} />
+        <Skeleton height={140} rounded="card" style={styles.bannerSkeleton} />
+        <View style={styles.identitySkeletonRow}>
+          <Skeleton width={80} height={80} rounded="pill" />
+          <View style={styles.identitySkeletonTexts}>
+            <Skeleton height={22} width={160} />
+            <Skeleton height={14} width={120} />
+          </View>
+        </View>
+        <Skeleton height={44} rounded="pill" />
+        <Skeleton height={160} rounded="card" />
+        <Skeleton height={160} rounded="card" />
+      </Screen>
+    );
+  }
+
+  if (creatorQuery.isError) {
+    return (
+      <Screen scroll contentStyle={styles.content}>
+        <AppHeader title="Créateur" showBack onBack={() => router.back()} />
+        <EmptyState
+          icon="refresh"
+          title="Chargement impossible"
+          message="Vérifiez votre connexion puis réessayez."
+          action={{ label: 'Réessayer', icon: 'refresh', onPress: () => void creatorQuery.refetch() }}
+        />
+      </Screen>
     );
   }
 
   if (!creator) {
     return (
-      <View style={styles.centered}>
-        <Text style={styles.emptyText}>Créateur introuvable.</Text>
-      </View>
+      <Screen scroll contentStyle={styles.content}>
+        <AppHeader title="Créateur" showBack onBack={() => router.back()} />
+        <EmptyState
+          icon="person"
+          title="Créateur introuvable"
+          message="Ce profil n’existe plus ou n’est pas accessible."
+          action={{ label: 'Retour', icon: 'arrow_back', onPress: () => router.back() }}
+        />
+      </Screen>
     );
   }
 
   const verified = creator.status === 'approved';
-  const displayName = creator.profiles?.display_name || creator.username;
+  const displayName = creator.profiles?.display_name ?? creator.username;
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {/* Bannière + Header */}
-      <View style={styles.bannerContainer}>
-        <ImageBackground
-          source={{ uri: creator.banner_url || 'https://via.placeholder.com/400x176/131313/7657f6?text=Banner' }}
-          style={styles.banner}
-          imageStyle={styles.bannerImage}
-        >
-          <View style={styles.bannerOverlay} />
-        </ImageBackground>
+    <Screen scroll contentStyle={styles.content}>
+      <AppHeader title="Créateur" showBack onBack={() => router.back()} />
 
-        {/* Actions top (Share, Bookmark) */}
-        <View style={styles.topActions}>
-          <Pressable style={styles.actionButton} accessibilityLabel="Partager">
-            <MaterialCommunityIcons name="share-variant" size={18} color={colors.text} />
-          </Pressable>
-          <Pressable style={styles.actionButton} accessibilityLabel="Favori">
-            <MaterialCommunityIcons name="bookmark-outline" size={18} color={colors.text} />
-          </Pressable>
-        </View>
-
-        {/* Identity overlay */}
-        <View style={styles.identityOverlay}>
-          <View style={styles.avatarRow}>
-            <View style={styles.avatarContainer}>
-              {creator.profiles?.avatar_url ? (
-                <Image source={{ uri: creator.profiles.avatar_url }} style={styles.avatar} />
-              ) : (
-                <View style={[styles.avatar, { backgroundColor: colors.card }]}>
-                  <MaterialCommunityIcons name="account" size={40} color={colors.primary} />
-                </View>
-              )}
-              {verified && (
-                <View style={styles.verifiedBadge}>
-                  <MaterialCommunityIcons name="check-decagram" size={14} color={colors.onPrimaryContainer} />
-                </View>
-              )}
-            </View>
-
-            <View style={styles.onlineBadge}>
-              <View style={styles.onlineDot} />
-              <Text style={styles.onlineText}>En ligne</Text>
-            </View>
+      <View style={styles.heroCol}>
+        {creator.banner_url ? (
+          <ImageBackground
+            source={{ uri: creator.banner_url }}
+            style={styles.banner}
+            imageStyle={styles.bannerImage}
+            accessibilityLabel="Bannière du créateur"
+          >
+            <View style={styles.bannerOverlay} />
+          </ImageBackground>
+        ) : (
+          // Approximation RN du dégradé maquette : fond alpha.primary12 fondu vers la surface.
+          <View style={styles.bannerFallback}>
+            <View style={styles.bannerFallbackFade} />
           </View>
+        )}
 
-          <View style={styles.nameRow}>
-            <Text style={styles.name}>{displayName}</Text>
-            <View style={styles.proBadge}>
-              <Text style={styles.proText}>PRO</Text>
-            </View>
-          </View>
-          <Text style={styles.username}>@{creator.username}</Text>
-          {creator.description && <Text style={styles.description}>{creator.description}</Text>}
-        </View>
-      </View>
-
-      {/* Métriques */}
-      <View style={styles.metricsContainer}>
-        <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>{contents.length}</Text>
-          <Text style={styles.metricLabel}>VIDÉOS</Text>
-        </View>
-        <View style={styles.metricCard}>
-          <Text style={[styles.metricValue, { color: colors.success }]}>0</Text>
-          <Text style={styles.metricLabel}>ABONNÉS</Text>
-        </View>
-        <View style={styles.metricCard}>
-          <View style={styles.ratingRow}>
-            <Text style={[styles.metricValue, { color: colors.pending }]}>5.0</Text>
-            <MaterialCommunityIcons name="star" size={16} color={colors.pending} />
-          </View>
-          <Text style={styles.metricLabel}>AVIS</Text>
-        </View>
-      </View>
-
-      {/* Tabs */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsRow}>
-        <Pressable
-          style={[styles.tab, activeTab === 'offers' && styles.tabActive]}
-          onPress={() => setActiveTab('offers')}
-        >
-          <MaterialCommunityIcons 
-            name="star-circle" 
-            size={16} 
-            color={activeTab === 'offers' ? colors.onPrimaryContainer : colors.textMuted} 
+        <View style={styles.identity}>
+          <Avatar
+            uri={creator.profiles?.avatar_url ?? undefined}
+            initials={initialsOf(displayName)}
+            size={80}
+            verified={verified}
           />
-          <Text style={[styles.tabText, activeTab === 'offers' && styles.tabTextActive]}>
-            Offres d'abonnement
-          </Text>
-        </Pressable>
-        <Pressable
-          style={[styles.tab, activeTab === 'contents' && styles.tabActive]}
-          onPress={() => setActiveTab('contents')}
-        >
-          <Text style={[styles.tabText, activeTab === 'contents' && styles.tabTextActive]}>
-            Contenus ({contents.length})
-          </Text>
-        </Pressable>
-      </ScrollView>
-
-      {/* Contenu onglet Offres */}
-      {activeTab === 'offers' && (
-        <View style={styles.tabContent}>
-          <View style={styles.sectionHeader}>
-            <View style={styles.sectionTitleRow}>
-              <View style={styles.sectionIndicator} />
-              <Text style={styles.sectionTitle}>Formules VIP & Accompagnement</Text>
-            </View>
-            <View style={styles.noCommitmentBadge}>
-              <Text style={styles.noCommitmentText}>Sans engagement</Text>
-            </View>
+          <View style={styles.identityTexts}>
+            <Text style={styles.username} numberOfLines={1}>
+              @{creator.username}
+            </Text>
+            <Text style={styles.displayName} numberOfLines={1}>
+              {displayName}
+            </Text>
+            {creator.description ? (
+              <Text style={styles.bio} numberOfLines={3}>
+                {creator.description}
+              </Text>
+            ) : null}
           </View>
+        </View>
 
-          {offers.length === 0 ? (
-            <View style={styles.emptyCard}>
-              <Text style={styles.emptyText}>Aucune offre active pour le moment.</Text>
-            </View>
-          ) : (
-            offers.map((offer, index) => (
-              <View key={offer.id} style={[styles.offerCard, index === 0 && styles.offerCardRecommended]}>
-                {index === 0 && <View style={styles.glowAccent} />}
-                
-                <View style={styles.offerHeader}>
-                  <View style={styles.offerTitleRow}>
-                    <MaterialCommunityIcons name="diamond" size={20} color={colors.primary} />
-                    <Text style={styles.offerName}>{offer.name}</Text>
+        {verified ? <Badge label="Créateur vérifié" tone="success" icon="verified" /> : null}
+      </View>
+
+      <SegmentedTabs
+        items={[
+          { label: 'Offres', icon: 'sell', count: offers.length },
+          { label: 'Contenus', icon: 'video_library', count: contents.length },
+        ]}
+        activeIndex={tab === 'offers' ? 0 : 1}
+        onChange={(i) => setTab(i === 0 ? 'offers' : 'contents')}
+      />
+
+      {tab === 'offers' ? (
+        offersQuery.isLoading ? (
+          <View style={styles.stack}>
+            <Skeleton height={170} rounded="card" />
+            <Skeleton height={170} rounded="card" />
+          </View>
+        ) : offersQuery.isError ? (
+          <EmptyState
+            icon="refresh"
+            title="Chargement impossible"
+            message="Les offres de ce créateur n’ont pas pu être chargées."
+            action={{ label: 'Réessayer', icon: 'refresh', onPress: () => void offersQuery.refetch() }}
+          />
+        ) : offers.length === 0 ? (
+          <EmptyState icon="sell" title="Aucune offre pour le moment" message="Ce créateur n’a pas encore publié d’offre d’abonnement." />
+        ) : (
+          <View style={styles.stack}>
+            {offers.map((offer, index) => (
+              <Card
+                key={offer.id}
+                level={index === 0 ? 'high' : 'default'}
+                glow={index === 0 ? 'primary' : 'none'}
+                padding={18}
+              >
+                <View style={styles.offerCol}>
+                  <View style={styles.offerHead}>
+                    <Text style={styles.offerName} numberOfLines={1}>
+                      {offer.name}
+                    </Text>
+                    {index === 0 ? <Badge label="Recommandé" tone="primarySolid" icon="bolt" /> : null}
                   </View>
-                  {index === 0 && (
-                    <View style={styles.recommendedBadge}>
-                      <Text style={styles.recommendedText}>Recommandé</Text>
-                    </View>
-                  )}
+                  {offer.description ? (
+                    <Text style={styles.offerDescription} numberOfLines={2}>
+                      {offer.description}
+                    </Text>
+                  ) : null}
+                  <View style={styles.priceRow}>
+                    <MoneyText amount={offer.price_xaf} size="md" />
+                    <Text style={styles.priceMeta}>/ {offer.duration_days} jours</Text>
+                  </View>
+                  <Button
+                    label="S'abonner maintenant"
+                    icon="payments"
+                    full
+                    onPress={() => router.push(`/checkout/${offer.id}` as never)}
+                  />
                 </View>
-
-                {offer.description && <Text style={styles.offerDescription}>{offer.description}</Text>}
-
-                <View style={styles.offerPriceRow}>
-                  <Text style={styles.offerPrice}>{formatCurrency(offer.price_xaf)}</Text>
-                  <Text style={styles.offerDuration}>/ {offer.duration_days} jours</Text>
-                </View>
-
-                <Button
-                  label="S'abonner maintenant"
-                  onPress={() => router.push(`/checkout/${offer.id}` as Href)}
-                  variant="primary"
-                />
-              </View>
-            ))
-          )}
-        </View>
-      )}
-
-      {/* Contenu onglet Contenus */}
-      {activeTab === 'contents' && (
-        <View style={styles.tabContent}>
-          <View style={styles.sectionHeader}>
-            <View style={styles.sectionTitleRow}>
-              <View style={styles.sectionIndicator} />
-              <Text style={styles.sectionTitle}>Contenus publiés</Text>
-            </View>
+              </Card>
+            ))}
           </View>
-
-          {contents.length === 0 ? (
-            <View style={styles.emptyCard}>
-              <Text style={styles.emptyText}>Aucun contenu publié.</Text>
-            </View>
-          ) : (
-            contents.map((item) => (
-              <ContentCard
-                key={item.id}
-                item={item}
-                onPress={() => router.push(`/content/${item.id}` as Href)}
-              />
-            ))
-          )}
+        )
+      ) : contentsQuery.isLoading ? (
+        <View style={styles.stack}>
+          <Skeleton height={100} rounded="card" />
+          <Skeleton height={100} rounded="card" />
+        </View>
+      ) : contentsQuery.isError ? (
+        <EmptyState
+          icon="refresh"
+          title="Chargement impossible"
+          message="Les contenus de ce créateur n’ont pas pu être chargés."
+          action={{ label: 'Réessayer', icon: 'refresh', onPress: () => void contentsQuery.refetch() }}
+        />
+      ) : contents.length === 0 ? (
+        <EmptyState icon="video_library" title="Aucun contenu publié" message="Les publications de ce créateur apparaîtront ici." />
+      ) : (
+        <View style={styles.stack}>
+          {contents.map((item) => (
+            <ContentCard key={item.id} item={item} onPress={() => router.push(`/content/${item.id}` as never)} />
+          ))}
         </View>
       )}
-    </ScrollView>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    backgroundColor: colors.bg,
-  },
-  content: { 
-    paddingBottom: 100,
-  },
-  centered: { 
-    flex: 1, 
-    justifyContent: 'center', 
-    alignItems: 'center', 
-    backgroundColor: colors.bg,
-  },
-  bannerContainer: {
-    position: 'relative',
-  },
-  banner: {
-    width: '100%',
-    height: 176,
-  },
-  bannerImage: {
-    resizeMode: 'cover',
-  },
-  bannerOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: `${colors.bg}99`, // gradient simulation
-  },
-  topActions: {
-    position: 'absolute',
-    top: spacing.md,
-    right: spacing.md,
-    flexDirection: 'row',
-    gap: spacing.xs,
-  },
-  actionButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: `${colors.card}CC`,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  identityOverlay: {
-    paddingHorizontal: spacing.gutterMobile,
-    marginTop: -56,
-    gap: spacing.sm,
-  },
-  avatarRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
-  },
-  avatarContainer: {
-    position: 'relative',
-  },
-  avatar: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-  },
-  verifiedBadge: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: colors.primaryContainer,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  onlineBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-    backgroundColor: `${colors.successContainer}1A`,
-    marginBottom: 4,
-  },
-  onlineDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: colors.success,
-  },
-  onlineText: {
-    fontFamily: fonts.uiMedium,
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.success,
-  },
-  nameRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginTop: spacing.sm,
-  },
-  name: {
-    fontFamily: fonts.title,
-    fontSize: 26,
-    lineHeight: 34,
-    letterSpacing: -0.26,
-    color: colors.text,
-  },
-  proBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: radius.pill,
-    backgroundColor: `${colors.primary}26`,
-  },
-  proText: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 10,
-    lineHeight: 14,
-    letterSpacing: 0.4,
-    color: colors.primary,
-  },
-  username: {
-    fontFamily: fonts.uiMedium,
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.primary,
-  },
-  description: {
-    fontFamily: fonts.ui,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.textMuted,
-    marginTop: 4,
-  },
-  metricsContainer: {
-    flexDirection: 'row',
-    gap: spacing.xs,
-    backgroundColor: colors.well,
-    padding: spacing.sm,
-    borderRadius: radius.DEFAULT,
-    marginHorizontal: spacing.gutterMobile,
-    marginTop: spacing.lg,
-  },
-  metricCard: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.sm,
-    borderRadius: radius.sm,
-    backgroundColor: `${colors.card}99`,
-  },
-  metricValue: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 24,
-    lineHeight: 32,
-    letterSpacing: -0.48,
-    color: colors.text,
-  },
-  metricLabel: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 10,
-    lineHeight: 14,
-    letterSpacing: 0.4,
-    color: colors.textMuted,
-  },
-  ratingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 2,
-  },
-  tabsRow: {
-    gap: spacing.xs,
-    paddingHorizontal: spacing.gutterMobile,
-    paddingVertical: spacing.sm,
-  },
-  tab: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: radius.pill,
-    backgroundColor: colors.card,
-  },
-  tabActive: {
-    backgroundColor: colors.primaryContainer,
-  },
-  tabText: {
-    fontFamily: fonts.uiMedium,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.textMuted,
-  },
-  tabTextActive: {
-    fontFamily: fonts.uiSemi,
-    color: colors.onPrimaryContainer,
-  },
-  tabContent: {
-    paddingHorizontal: spacing.gutterMobile,
-    gap: spacing.md,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  sectionTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  sectionIndicator: {
-    width: 6,
-    height: 16,
-    borderRadius: radius.pill,
-    backgroundColor: colors.primaryContainer,
-  },
-  sectionTitle: {
-    fontFamily: fonts.title,
-    fontSize: 18,
-    lineHeight: 24,
-    color: colors.text,
-  },
-  noCommitmentBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: radius.pill,
-    backgroundColor: `${colors.success}1A`,
-  },
-  noCommitmentText: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 10,
-    lineHeight: 14,
-    letterSpacing: 0.4,
-    color: colors.success,
-  },
-  emptyCard: {
-    padding: spacing.lg,
-    borderRadius: radius.lg,
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderStyle: 'dashed',
-    alignItems: 'center',
-  },
-  emptyText: {
-    fontFamily: fonts.ui,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.textMuted,
-  },
-  offerCard: {
-    position: 'relative',
-    padding: spacing.lg,
-    borderRadius: radius.DEFAULT,
-    backgroundColor: colors.card,
-    gap: spacing.md,
+  content: { gap: 14 },
+  heroCol: { gap: 12 },
+  banner: { height: 140, marginHorizontal: -spacing.screenH },
+  bannerImage: { resizeMode: 'cover' },
+  bannerOverlay: { ...StyleSheet.absoluteFill, backgroundColor: palette.surface, opacity: 0.35 },
+  bannerFallback: {
+    height: 120,
+    marginHorizontal: -spacing.screenH,
+    backgroundColor: alpha.primary12,
     overflow: 'hidden',
   },
-  offerCardRecommended: {
-    backgroundColor: colors.cardHigh,
-  },
-  glowAccent: {
+  bannerFallbackFade: {
     position: 'absolute',
-    top: -32,
-    right: -32,
-    width: 112,
-    height: 112,
-    borderRadius: 56,
-    backgroundColor: `${colors.primaryContainer}33`,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 48,
+    backgroundColor: palette.surface,
+    opacity: 0.45,
   },
-  offerHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  offerTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  offerName: {
-    fontFamily: fonts.title,
-    fontSize: 18,
-    lineHeight: 24,
-    color: colors.text,
-  },
-  recommendedBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-    backgroundColor: colors.primaryContainer,
-  },
-  recommendedText: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 10,
-    lineHeight: 14,
-    letterSpacing: 0.4,
-    color: colors.onPrimaryContainer,
-  },
-  offerDescription: {
-    fontFamily: fonts.ui,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.textMuted,
-  },
-  offerPriceRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: spacing.xs,
-  },
-  offerPrice: {
-    fontFamily: fonts.uiSemi,
-    fontSize: 28,
-    lineHeight: 36,
-    letterSpacing: -0.56,
-    color: colors.primary,
-  },
-  offerDuration: {
-    fontFamily: fonts.ui,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.textMuted,
-  },
+  bannerSkeleton: { marginHorizontal: -spacing.screenH },
+  identitySkeletonRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  identitySkeletonTexts: { gap: 6 },
+  identity: { marginTop: -52, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  identityTexts: { flex: 1, gap: 2 },
+  username: { ...type.headlineSm, color: palette.primary },
+  displayName: { ...type.bodyMd, color: palette.textSecondary },
+  bio: { ...type.bodyMd, color: palette.textTertiary },
+  stack: { gap: 12 },
+  offerCol: { gap: 10 },
+  offerHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  offerName: { ...type.labelLg, color: palette.textPrimary, flex: 1 },
+  offerDescription: { ...type.bodySm, color: palette.textTertiary },
+  priceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
+  priceMeta: { ...type.bodySm, color: palette.textTertiary },
 });

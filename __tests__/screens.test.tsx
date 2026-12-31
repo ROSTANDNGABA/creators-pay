@@ -46,15 +46,21 @@ const wrap = (ui: React.ReactElement) => (
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{ui}</QueryClientProvider>
 );
 
+// Contrat UI « Obsidian Kinetic » : TabChip expose son libellé comme texte,
+// TabField se repère par son placeholder, TabButton par son accessibilityLabel.
+const chooseOperator = async (label: string) => { await fireEvent.press(screen.getByText(label)); };
+const enterPhone = async (value: string) => { await fireEvent.changeText(screen.getByPlaceholderText('677 12 34 56'), value); };
+const pay = async () => { await fireEvent.press(screen.getByLabelText(/^Payer/)); };
+
 describe('Checkout (critères 3 et 4 côté client)', () => {
   beforeEach(() => { mockInitiate.mockReset(); mockState = 'pending'; mockParams = { offerId: 'o1' }; });
 
   it('affiche le montant de l’offre et refuse un numéro invalide sans appeler le serveur', async () => {
     await render(wrap(<CheckoutScreen />));
     expect((await screen.findByTestId('checkout-amount')).props.children).toContain('5');
-    await fireEvent.press(screen.getByLabelText('MTN MoMo'));
-    await fireEvent.changeText(screen.getByTestId('phone-input'), '123');
-    await fireEvent.press(screen.getByTestId('pay-button'));
+    await chooseOperator('MTN MoMo');
+    await enterPhone('123');
+    await pay();
     expect(await screen.findByText(/Numéro invalide/)).toBeTruthy();
     expect(mockInitiate).not.toHaveBeenCalled();
   });
@@ -62,18 +68,18 @@ describe('Checkout (critères 3 et 4 côté client)', () => {
   it('exige un opérateur', async () => {
     await render(wrap(<CheckoutScreen />));
     await screen.findByTestId('checkout-amount');
-    await fireEvent.changeText(screen.getByTestId('phone-input'), '677123456');
-    await fireEvent.press(screen.getByTestId('pay-button'));
-    expect(await screen.findByText(/Choisissez MTN MoMo ou Orange Money/)).toBeTruthy();
+    await enterPhone('677123456');
+    await pay();
+    expect(await screen.findByText(/Choisis MTN MoMo ou Orange Money/)).toBeTruthy();
   });
 
   it('paiement valide : appelle initiate-payment avec offre, numéro, opérateur et clé d’idempotence, puis attend', async () => {
     mockInitiate.mockResolvedValue({ payment_id: 'p1', provider_reference: 'CP-1', amount_xaf: 5000, status: 'pending' });
     await render(wrap(<CheckoutScreen />));
     await screen.findByTestId('checkout-amount');
-    await fireEvent.press(screen.getByLabelText('Orange Money'));
-    await fireEvent.changeText(screen.getByTestId('phone-input'), '6 99 00 00 03');
-    await fireEvent.press(screen.getByTestId('pay-button'));
+    await chooseOperator('Orange Money');
+    await enterPhone('6 99 00 00 03');
+    await pay();
     await waitFor(() => expect(mockInitiate).toHaveBeenCalledTimes(1));
     const arg = mockInitiate.mock.calls[0][0];
     expect(arg).toMatchObject({ offerId: 'o1', operator: 'orange_money', phone: '6 99 00 00 03' });
@@ -92,10 +98,10 @@ describe('Checkout (critères 3 et 4 côté client)', () => {
     mockInitiate.mockResolvedValue({ payment_id: 'p1', provider_reference: 'CP-1', amount_xaf: 5000, status: 'pending' });
     await render(wrap(<CheckoutScreen />));
     await screen.findByTestId('checkout-amount');
-    await fireEvent.press(screen.getByLabelText('MTN MoMo'));
-    await fireEvent.changeText(screen.getByTestId('phone-input'), '677123456');
+    await chooseOperator('MTN MoMo');
+    await enterPhone('677123456');
     mockState = state;
-    await fireEvent.press(screen.getByTestId('pay-button'));
+    await pay();
     expect(await screen.findByTestId(testId)).toBeTruthy();
     expect(screen.getByText(label)).toBeTruthy();
     if (state === 'succeeded') expect(screen.getByText('Voir le reçu')).toBeTruthy();
@@ -107,9 +113,9 @@ describe('Checkout (critères 3 et 4 côté client)', () => {
     mockInitiate.mockRejectedValue(new PaymentInitError('Trop de tentatives. Réessayez dans quelques minutes.', 'rate_limited'));
     await render(wrap(<CheckoutScreen />));
     await screen.findByTestId('checkout-amount');
-    await fireEvent.press(screen.getByLabelText('MTN MoMo'));
-    await fireEvent.changeText(screen.getByTestId('phone-input'), '677123456');
-    await fireEvent.press(screen.getByTestId('pay-button'));
+    await chooseOperator('MTN MoMo');
+    await enterPhone('677123456');
+    await pay();
     expect(await screen.findByText(/Trop de tentatives/)).toBeTruthy();
   });
 });

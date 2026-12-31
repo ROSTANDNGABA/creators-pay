@@ -1,46 +1,139 @@
-import { useLocalSearchParams } from 'expo-router';
+/**
+ * receipt/[paymentId] — Reçu de paiement (maquette Stitch « confirmation_de_paiement »).
+ * Reçu UNITAIRE via usePaymentReceipt (fixe l’ancien chargement des 100 paiements
+ * + find(), fragile juste après création). Écran de destination : le post-paiement
+ * (replace vers ici ou /(tabs)/subscriptions) est géré par le checkout — ici,
+ * Partager (Share + buildReceiptText, action unique de l’original) + Fermer.
+ */
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
-import { Share, Text, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { Badge, Button, Card, Screen, Skeleton } from '@/components/ui';
-import { useAuth } from '@/context/AuthContext';
-import { getMyPayments } from '@/services/subscriptionService';
-import { figureStyle, typography, colors } from '@/theme';
-import { formatDateTimeFr, formatXaf } from '@/utils/format';
+import { Share, StyleSheet, Text, View } from 'react-native';
+
+import {
+  AppHeader,
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  GradientRail,
+  MoneyText,
+  Screen,
+  Skeleton,
+  useToast,
+} from '@/components/ui';
+import { providerLabel, usePaymentReceipt } from '@/features/usePayments';
+import { formatDateTimeFr } from '@/lib/dates';
+import { palette, type } from '@/theme';
 import { buildReceiptText } from '@/utils/receipt';
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.row}>
+      <Text style={styles.rowLabel}>{label}</Text>
+      <Text style={styles.rowValue} numberOfLines={2} selectable>
+        {value}
+      </Text>
+    </View>
+  );
+}
 
 export default function ReceiptScreen() {
   const { paymentId } = useLocalSearchParams<{ paymentId: string }>();
-  const { user } = useAuth();
-  const { data, isLoading } = useQuery({ queryKey: ['payments', user?.id], queryFn: () => getMyPayments(user!.id), enabled: !!user });
-  const p = data?.find((x) => x.id === paymentId);
+  const router = useRouter();
+  const toast = useToast();
 
-  if (isLoading) return <Screen><Skeleton height={200} radius={24} /></Screen>;
-  if (!p) return <Screen><Text style={typography.h3}>Reçu introuvable.</Text></Screen>;
-  const offer = p.subscriptions?.offers;
-  const ok = p.status === 'succeeded';
+  const receiptQuery = usePaymentReceipt(paymentId);
+  const p = receiptQuery.data ?? null;
+
+  async function shareReceipt() {
+    if (!p) return;
+    try {
+      await Share.share({ message: buildReceiptText(p) });
+    } catch {
+      toast.show('Partage indisponible sur cet appareil.', 'danger');
+    }
+  }
+
+  if (receiptQuery.isLoading) {
+    return (
+      <Screen scroll contentStyle={styles.content}>
+        <AppHeader title="Reçu" showBack onBack={() => router.back()} />
+        <Skeleton height={230} rounded="card" />
+        <Skeleton height={56} rounded="pill" />
+        <Skeleton height={48} rounded="pill" />
+      </Screen>
+    );
+  }
+
+  if (receiptQuery.isError) {
+    return (
+      <Screen scroll contentStyle={styles.content}>
+        <AppHeader title="Reçu" showBack onBack={() => router.back()} />
+        <EmptyState
+          icon="refresh"
+          title="Chargement impossible"
+          message="Vérifiez votre connexion puis réessayez."
+          action={{ label: 'Réessayer', icon: 'refresh', onPress: () => void receiptQuery.refetch() }}
+        />
+      </Screen>
+    );
+  }
+
+  if (!p) {
+    return (
+      <Screen scroll contentStyle={styles.content}>
+        <AppHeader title="Reçu" showBack onBack={() => router.back()} />
+        <EmptyState icon="receipt_long" title="Reçu introuvable" message="Ce paiement n’existe plus ou n’est pas accessible." />
+      </Screen>
+    );
+  }
+
+  const succeeded = p.status === 'succeeded';
+  const pending = p.status === 'pending';
 
   return (
-    <Screen>
-      <Card style={{ gap: 12 }}>
-        <Badge label={ok ? 'Payé' : p.status === 'pending' ? 'En attente' : 'Non abouti'} tone={ok ? 'success' : p.status === 'pending' ? 'pending' : 'failure'} />
-        <Text style={[figureStyle, { color: colors.text, fontSize: 32 }]}>{formatXaf(p.amount_xaf)}</Text>
-        <Row k="Offre" v={offer?.name ?? '—'} />
-        <Row k="Créateur" v={offer?.creators?.username ? `@${offer.creators.username}` : '—'} />
-        <Row k="Date" v={formatDateTimeFr(p.paid_at ?? p.created_at)} />
-        <Row k="Moyen de paiement" v={p.provider === 'mtn_momo' ? 'MTN MoMo' : p.provider === 'orange_money' ? 'Orange Money' : p.provider} />
-        <Row k="Référence" v={p.provider_reference ?? '—'} />
+    <Screen scroll contentStyle={styles.content}>
+      <AppHeader title="Reçu" showBack onBack={() => router.back()} />
+
+      <Card radiusSize="cardLg" padding={20} glow={succeeded ? 'success' : 'none'}>
+        <GradientRail />
+        <View style={styles.cardCol}>
+          {succeeded ? (
+            <Badge label="Payé" tone="success" dot />
+          ) : pending ? (
+            <Badge label="En attente" tone="warning" dot />
+          ) : (
+            <Badge label="Non abouti" tone="danger" dot />
+          )}
+
+          <View testID="receipt-amount">
+            <MoneyText amount={p.amount_xaf} size="lg" />
+          </View>
+
+          <View style={styles.rows}>
+            <Row label="Offre" value={p.subscriptions?.offers?.name ?? '—'} />
+            <Row
+              label="Créateur"
+              value={p.subscriptions?.offers?.creators?.username ? `@${p.subscriptions?.offers?.creators.username}` : '—'}
+            />
+            <Row label="Date" value={formatDateTimeFr(p.paid_at ?? p.created_at)} />
+            <Row label="Moyen de paiement" value={providerLabel(p.provider)} />
+            <Row label="Référence" value={p.provider_reference ?? '—'} />
+          </View>
+        </View>
       </Card>
-      <Button label="Partager le reçu" variant="secondary" onPress={() => void Share.share({ message: buildReceiptText(p) })} />
+
+      <Button label="Partager le reçu" icon="share" variant="secondary" full onPress={() => void shareReceipt()} />
+      <Button label="Fermer" variant="ghost" full onPress={() => router.back()} />
     </Screen>
   );
 }
 
-function Row({ k, v }: { k: string; v: string }) {
-  return (
-    <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-      <Text style={typography.muted}>{k}</Text>
-      <Text style={[typography.body, { flexShrink: 1, textAlign: 'right' }]}>{v}</Text>
-    </View>
-  );
-}
+const styles = StyleSheet.create({
+  content: { gap: 14 },
+  cardCol: { gap: 12 },
+  rows: { gap: 10 },
+  row: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
+  rowLabel: { ...type.bodyMd, color: palette.textTertiary },
+  rowValue: { ...type.labelLg, color: palette.textPrimary, flexShrink: 1, textAlign: 'right' },
+});

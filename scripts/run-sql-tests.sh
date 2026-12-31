@@ -14,7 +14,9 @@ for f in supabase/migrations/*.sql; do echo "migration: $f"; $P -f "$f" 2>&1 | g
 $P -f supabase/tests/helpers.sql
 $P -f supabase/tests/01_fixtures.sql
 for f in supabase/tests/[1-9]*.sql; do echo "== $f"; $P -f "$f" 2>&1 | grep -E 'ECHEC|ERROR' || true; done
-$P -At -c "select count(*) filter (where ok) || ' réussis, ' || count(*) filter (where not ok) || ' échoués sur ' || count(*) from test.results"
-$P -At -c "select '  ECHEC: ' || name || ' -> ' || coalesce(detail,'') from test.results where not ok"
+# Libellés ASCII : psql sur Windows envoie parfois les caractères accentués
+# dans l'encodage local, ce qui casse le client UTF8 (invalid byte sequence).
+$P -At -c "select count(*) filter (where ok) || ' passed, ' || count(*) filter (where not ok) || ' failed of ' || count(*) from test.results"
+$P -At -c "select '  FAILED: ' || name || ' -> ' || coalesce(detail,'') from test.results where not ok"
 FAILED=$($P -At -c "select count(*) from test.results where not ok")
 [ "$FAILED" = "0" ]
